@@ -127,6 +127,7 @@ export default function App() {
   const [amalModalOpen, setAmalModalOpen] = useState<boolean>(false)
   const [editingAmal, setEditingAmal] = useState<AmalItem | null>(null)
   const [showStreakModal, setShowStreakModal] = useState<boolean>(false)
+  const [streakModalSource, setStreakModalSource] = useState<'prayer' | 'general'>('general')
 
   // Prayer Reminder state
   const [reminderSettings, setReminderSettings] = useState<PrayerReminderSettings>(
@@ -336,7 +337,8 @@ export default function App() {
   // streak celebration ONLY ignites for today's first completed amal (never past backfill edits)
   const updateDateEntries = (
     targetIso: string,
-    updater: (prevDayLog: Record<string, DailyLogEntry>) => Record<string, DailyLogEntry>
+    updater: (prevDayLog: Record<string, DailyLogEntry>) => Record<string, DailyLogEntry>,
+    triggerSource: 'prayer' | 'general' = 'general'
   ) => {
     const prevDayLog = dailyLogs[targetIso] || {}
     const wasActive = hasCompletedAny(prevDayLog)
@@ -359,9 +361,11 @@ export default function App() {
       try {
         if (localStorage.getItem(STREAK_CELEBRATED_KEY) !== todayIso) {
           localStorage.setItem(STREAK_CELEBRATED_KEY, todayIso)
+          setStreakModalSource(triggerSource)
           setTimeout(() => setShowStreakModal(true), 180)
         }
       } catch {
+        setStreakModalSource(triggerSource)
         setTimeout(() => setShowStreakModal(true), 180)
       }
     }
@@ -544,20 +548,24 @@ export default function App() {
   }
 
   const handleTogglePrayer = (prayer: MandatoryPrayerKey) => {
-    updateDateEntries(selectedChecklistDate, (dayLog) => {
-      const prev = dayLog.sholat || {}
-      const current = { ...EMPTY_PRAYER_CHECKS, ...(prev.prayers || {}) }
-      return {
-        ...dayLog,
-        sholat: {
-          ...prev,
-          prayers: {
-            ...current,
-            [prayer]: !current[prayer],
+    updateDateEntries(
+      selectedChecklistDate,
+      (dayLog) => {
+        const prev = dayLog.sholat || {}
+        const current = { ...EMPTY_PRAYER_CHECKS, ...(prev.prayers || {}) }
+        return {
+          ...dayLog,
+          sholat: {
+            ...prev,
+            prayers: {
+              ...current,
+              [prayer]: !current[prayer],
+            },
           },
-        },
-      }
-    })
+        }
+      },
+      'prayer'
+    )
   }
 
   const handleToggleCheck = (id: string) => {
@@ -1035,6 +1043,10 @@ export default function App() {
         isOpen={showStreakModal}
         streakDays={streakDays}
         last7DaysActive={last7DaysActive}
+        triggerSource={streakModalSource}
+        prayersDoneToday={
+          Object.values(todayLog.sholat?.prayers || {}).filter(Boolean).length
+        }
         onClose={() => setShowStreakModal(false)}
       />
 
@@ -1105,7 +1117,10 @@ export default function App() {
                   last7DaysActive={last7DaysActive}
                   onNavigate={(tab) => setActiveTab(tab)}
                   onScrollToChecklist={() => scrollToSection('checklist-section')}
-                  onOpenStreak={() => setShowStreakModal(true)}
+                  onOpenStreak={() => {
+                    setStreakModalSource('general')
+                    setShowStreakModal(true)
+                  }}
                 />
 
                 <PrayerRow

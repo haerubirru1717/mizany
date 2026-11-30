@@ -82,6 +82,8 @@ interface StreakCelebrationProps {
   isOpen: boolean
   streakDays: number
   last7DaysActive: boolean[]
+  triggerSource?: 'prayer' | 'general'
+  prayersDoneToday?: number
   onClose: () => void
 }
 
@@ -110,6 +112,8 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
   isOpen,
   streakDays,
   last7DaysActive,
+  triggerSource = 'general',
+  prayersDoneToday = 0,
   onClose,
 }) => {
   useEffect(() => {
@@ -124,6 +128,15 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
   if (!isOpen) return null
 
   const dayLabels = getLast7DayLabels()
+  const isTodayActive = last7DaysActive[last7DaysActive.length - 1]
+
+  const message = !isTodayActive
+    ? 'Catatan ibadah hari ini belum dimulai. Tandai sholat atau amalan yang sudah kamu tunaikan hari ini.'
+    : triggerSource === 'prayer'
+      ? prayersDoneToday >= 5
+        ? 'Alhamdulillah, sholat 5 waktu hari ini sudah lengkap tercatat. Semoga Allah menerima ibadahmu dan menjaga istiqamah.'
+        : 'Alhamdulillah, catatan sholat hari ini sudah dimulai. Semoga Allah memudahkanmu menyempurnakan 5 waktu hari ini.'
+      : 'Alhamdulillah, catatan ibadah hari ini sudah dimulai. Semoga Allah meneguhkan niat dan memudahkanmu menjaganya setiap hari.'
 
   return (
     <div
@@ -131,7 +144,7 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Perayaan streak istiqamah"
+      aria-label="Ringkasan catatan ibadah harian"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -178,11 +191,7 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
             </span>
             <span className="text-base font-bold text-[#B45309]">hari beruntun</span>
           </div>
-          <p className="text-xs font-medium text-[#475467] mt-2 leading-relaxed">
-            {last7DaysActive[last7DaysActive.length - 1]
-              ? 'MasyaAllah, amal hari ini sudah tercatat. Amalan terbaik adalah yang konsisten meski sedikit.'
-              : 'Jangan putus rantai kebaikanmu — centang minimal 1 amal hari ini untuk menjaga streak.'}
-          </p>
+          <p className="text-xs font-medium text-[#475467] mt-2 leading-relaxed">{message}</p>
         </div>
 
         {/* Flat 7-day consistency strip (no nested card) */}
