@@ -64,15 +64,22 @@ const NIGHT_STARS: StarSpec[] = [
 interface HeroSkySceneProps {
   theme: SkyThemeSpec
   paused?: boolean
+  compact?: boolean
 }
 
-export const HeroSkyScene: React.FC<HeroSkySceneProps> = ({ theme, paused = false }) => {
-  const flock = theme.birds !== 'none' ? BIRD_FLOCKS[theme.birds] : []
+export const HeroSkyScene: React.FC<HeroSkySceneProps> = ({
+  theme,
+  paused = false,
+  compact = false,
+}) => {
+  const flock = !compact && theme.birds !== 'none' ? BIRD_FLOCKS[theme.birds] : []
   const visibleStars =
     theme.stars === 'night'
-      ? NIGHT_STARS
-      : theme.stars === 'fading'
+      ? compact
         ? NIGHT_STARS.slice(0, 6)
+        : NIGHT_STARS
+      : theme.stars === 'fading'
+        ? NIGHT_STARS.slice(0, compact ? 4 : 6)
         : []
 
   return (
@@ -88,7 +95,7 @@ export const HeroSkyScene: React.FC<HeroSkySceneProps> = ({ theme, paused = fals
       )}
 
       {/* Subtle Drifting High Clouds (Pagi / Siang / Sore) */}
-      {theme.clouds && (
+      {!compact && theme.clouds && (
         <>
           <div
             className="sky-cloud-drift absolute top-[20%] left-0 w-36 h-6 rounded-full bg-white/[0.07] blur-[10px]"
@@ -121,7 +128,7 @@ export const HeroSkyScene: React.FC<HeroSkySceneProps> = ({ theme, paused = fals
       ))}
 
       {/* Delicate Crescent Moon (Maghrib / Malam) */}
-      {theme.crescent && (
+      {!compact && theme.crescent && (
         <svg
           viewBox="0 0 28 28"
           className="absolute top-[25%] left-[7%] w-6 h-6 text-[#FEF3C7] opacity-40 drop-shadow-[0_0_8px_rgba(254,243,199,0.45)]"

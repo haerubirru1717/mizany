@@ -23,6 +23,8 @@ import {
   formatLeadLabel,
 } from '../services/reminderService'
 import type { RamadanContext, RamadanPhaseInfo } from '../utils/ramadan'
+import { HeroSkyScene } from '../components/HeroSkyScene'
+import { SKY_THEMES, type SkyThemeSpec } from '../utils/skyTheme'
 
 interface PrayerViewProps {
   city: string
@@ -31,6 +33,7 @@ interface PrayerViewProps {
   notificationPermission: NotificationPermissionState
   ramadan?: RamadanContext
   ramadanPhase?: RamadanPhaseInfo | null
+  skyTheme?: SkyThemeSpec
   onToggleMasterReminder: () => void
   onTogglePrayerReminder: (prayerId: ReminderPrayerId) => void
   onChangeLeadMinutes: (minutes: ReminderLeadMinutes) => void
@@ -48,6 +51,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
   notificationPermission,
   ramadan,
   ramadanPhase,
+  skyTheme,
   onToggleMasterReminder,
   onTogglePrayerReminder,
   onChangeLeadMinutes,
@@ -55,6 +59,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
   onTestReminder,
   onBack,
 }) => {
+  const activeSky = skyTheme || SKY_THEMES.classic
   const t = prayerSchedule?.timings
   const nextId = prayerSchedule?.nextPrayer?.id
   const includeImsak = Boolean(ramadan?.isActive)
@@ -102,15 +107,24 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
         </div>
       </div>
 
-      {/* Rich Tazkirah Blue Next Prayer Highlight Card */}
-      <div className="bg-gradient-to-r from-[#0F50BD] to-[#1941B5] text-white p-5 rounded-[22px] shadow-[0_8px_24px_rgba(25,65,181,0.2)] flex items-center justify-between gap-3">
-        <div>
+      {/* Rich Living-Sky Next Prayer Highlight Card */}
+      <div
+        style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
+        className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500 flex items-center justify-between gap-3"
+      >
+        <HeroSkyScene theme={activeSky} compact />
+        <div className="relative z-10">
           <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/18 border border-white/25 text-white text-xs font-bold">
             {nextName} berikutnya
           </span>
-          <p className="text-xs text-[#DBEAFE] font-medium mt-2">{nextRemaining}</p>
+          <p
+            className="text-xs font-medium mt-2"
+            style={{ color: activeSky.secondaryTextColor }}
+          >
+            {nextRemaining}
+          </p>
         </div>
-        <div className="text-3xl font-extrabold text-white tabular-nums tracking-tight shrink-0">
+        <div className="relative z-10 text-3xl font-extrabold text-white tabular-nums tracking-tight shrink-0">
           {nextTime}
         </div>
       </div>

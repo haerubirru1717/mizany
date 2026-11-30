@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { AmalItem } from '../types'
 import { MosqueSkyline } from '../components/MosqueSkyline'
+import { HeroSkyScene } from '../components/HeroSkyScene'
 import {
   fetchAllIndonesianCities,
   IndonesianCityOption,
@@ -45,6 +46,7 @@ import type { RamadanContext } from '../utils/ramadan'
 import {
   SKY_PHASE_ORDER,
   SKY_THEMES,
+  getActiveSkyTheme,
   type SkyPhase,
   type SkyThemeMode,
   type SkyThemePreference,
@@ -217,6 +219,8 @@ export const AturView: React.FC<AturViewProps> = ({
     }, 60)
   }
 
+  const activeSky = getActiveSkyTheme(skyThemePref, liveSkyPhase)
+
   return (
     <div className="space-y-5 pb-28">
       {/* Page Title */}
@@ -225,13 +229,18 @@ export const AturView: React.FC<AturViewProps> = ({
         <p className="text-xs text-[#475467] mt-0.5">Sesuaikan Mizany dengan kebiasaan ibadahmu</p>
       </div>
 
-      {/* Compact Tazkirah Blue Setup Summary Banner */}
+      {/* Compact Living-Sky Setup Summary Banner */}
       <section
         aria-label="Ringkasan pengaturan aktif"
-        className="relative overflow-hidden bg-gradient-to-br from-[#0F50BD] to-[#1941B5] text-white p-5 rounded-[22px] shadow-[0_8px_24px_rgba(25,65,181,0.2)]"
+        style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
+        className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500"
       >
-        <div className="absolute inset-x-0 bottom-0 pointer-events-none opacity-20">
-          <MosqueSkyline className="w-full h-auto max-h-[76px]" />
+        <HeroSkyScene theme={activeSky} compact />
+        <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-22">
+          <MosqueSkyline
+            className="w-full h-auto max-h-[76px]"
+            windowFill={activeSky.mosqueWindowFill}
+          />
         </div>
 
         <div className="relative z-10">
@@ -245,7 +254,10 @@ export const AturView: React.FC<AturViewProps> = ({
                 <div className="text-base font-extrabold text-white leading-tight truncate">
                   {city}
                 </div>
-                <div className="text-xs font-medium text-[#DBEAFE] mt-0.5 truncate">
+                <div
+                  className="text-xs font-medium mt-0.5 truncate"
+                  style={{ color: activeSky.secondaryTextColor }}
+                >
                   Jadwal Bimas Islam Kemenag RI
                 </div>
               </div>
@@ -260,9 +272,11 @@ export const AturView: React.FC<AturViewProps> = ({
               className="shrink-0 min-h-[32px] px-2.5 py-1 rounded-full bg-white/16 border border-white/25 text-white text-[11px] font-bold inline-flex items-center gap-1.5 hover:bg-white/24 active:scale-95 transition-all cursor-pointer"
             >
               <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  cityMode === 'auto' ? 'bg-[#5EEAD4]' : 'bg-[#DBEAFE]'
-                }`}
+                className="w-1.5 h-1.5 rounded-full"
+                style={{
+                  backgroundColor:
+                    cityMode === 'auto' ? activeSky.accentTextColor : activeSky.secondaryTextColor,
+                }}
                 aria-hidden="true"
               />
               <span>{cityMode === 'auto' ? 'GPS' : 'Manual'}</span>
@@ -276,10 +290,19 @@ export const AturView: React.FC<AturViewProps> = ({
               onClick={onOpenPrayerReminders}
               className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
             >
-              <div className="text-[11px] font-medium text-[#DBEAFE]">Pengingat</div>
+              <div
+                className="text-[11px] font-medium"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                Pengingat
+              </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-white tabular-nums">
                 {isReminderActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4] shrink-0" aria-hidden="true" />
+                  <span
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: activeSky.accentTextColor }}
+                    aria-hidden="true"
+                  />
                 )}
                 <span className="truncate">
                   {isReminderActive ? `${activeReminderCount} waktu` : 'Nonaktif'}
@@ -295,7 +318,12 @@ export const AturView: React.FC<AturViewProps> = ({
               }}
               className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
             >
-              <div className="text-[11px] font-medium text-[#DBEAFE]">Tilawah</div>
+              <div
+                className="text-[11px] font-medium"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                Tilawah
+              </div>
               <div className="text-xs font-bold text-white mt-0.5 tabular-nums truncate">
                 {tilawahTarget} hal/hr
               </div>
@@ -306,10 +334,19 @@ export const AturView: React.FC<AturViewProps> = ({
               onClick={() => scrollToElement('setting-ramadan')}
               className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
             >
-              <div className="text-[11px] font-medium text-[#DBEAFE]">Ramadan</div>
+              <div
+                className="text-[11px] font-medium"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                Ramadan
+              </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-white">
                 {ramadan.isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4] shrink-0" aria-hidden="true" />
+                  <span
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
+                    style={{ backgroundColor: activeSky.accentTextColor }}
+                    aria-hidden="true"
+                  />
                 )}
                 <span className="truncate">
                   {ramadan.isRealRamadan

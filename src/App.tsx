@@ -1064,7 +1064,9 @@ export default function App() {
   return (
     <div className="min-h-screen bg-transparent relative">
       {/* Onboarding Overlay */}
-      {showOnboarding && <Onboarding onComplete={handleCompleteOnboarding} />}
+      {showOnboarding && (
+        <Onboarding skyTheme={activeSkyTheme} onComplete={handleCompleteOnboarding} />
+      )}
 
       {/* Add / Edit Amal Modal */}
       <AmalFormModal
@@ -1097,13 +1099,23 @@ export default function App() {
           aria-live="polite"
           className="fixed top-[calc(12px+env(safe-area-inset-top))] inset-x-0 z-50 px-4 pointer-events-none"
         >
-          <div className="max-w-md mx-auto pointer-events-auto rounded-2xl bg-gradient-to-r from-[#0F50BD] to-[#1941B5] text-white p-4 shadow-[0_12px_32px_rgba(15,80,189,0.35)] border border-white/20 flex items-start gap-3">
+          <div
+            style={{ background: activeSkyTheme.gradient }}
+            className="max-w-md mx-auto pointer-events-auto rounded-2xl text-white p-4 shadow-[0_12px_32px_rgba(15,80,189,0.35)] border border-white/20 flex items-start gap-3"
+          >
             <div className="w-9 h-9 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center shrink-0">
-              <BellRing size={18} className="text-[#5EEAD4]" aria-hidden="true" />
+              <BellRing
+                size={18}
+                style={{ color: activeSkyTheme.accentTextColor }}
+                aria-hidden="true"
+              />
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-sm font-bold leading-snug">{activeReminderAlert.title}</div>
-              <p className="text-xs text-[#DBEAFE] mt-0.5 leading-relaxed">
+              <p
+                className="text-xs mt-0.5 leading-relaxed"
+                style={{ color: activeSkyTheme.secondaryTextColor }}
+              >
                 {activeReminderAlert.body}
               </p>
             </div>
@@ -1197,6 +1209,7 @@ export default function App() {
                 hijriDateLabel={hijriData?.formattedDate}
                 linkedAmalName={linkedQuranAmal?.name}
                 ramadan={ramadan}
+                skyTheme={activeSkyTheme}
                 onChangePagesToday={handleChangeQuranPages}
                 onChangeDailyTarget={handleChangeTilawahTarget}
                 onAddToChecklist={handleAddQuranToChecklist}
@@ -1211,6 +1224,7 @@ export default function App() {
                 dailyLogs={dailyLogs}
                 customAmalItems={customAmalItems}
                 effectiveQuranTarget={effectiveQuranTarget}
+                skyTheme={activeSkyTheme}
                 onOpenChecklistForDate={handleOpenChecklistForDate}
               />
             )}
@@ -1259,6 +1273,7 @@ export default function App() {
                 notificationPermission={notificationPermission}
                 ramadan={ramadan}
                 ramadanPhase={ramadanPhase}
+                skyTheme={activeSkyTheme}
                 onToggleMasterReminder={() => void handleToggleMasterReminder(false)}
                 onTogglePrayerReminder={(id) => void handleTogglePrayerReminder(id)}
                 onChangeLeadMinutes={handleChangeReminderLead}

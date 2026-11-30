@@ -28,6 +28,8 @@ import {
   getLocalIsoDate,
   hasCompletedAny,
 } from '../utils/recapStats'
+import { HeroSkyScene } from '../components/HeroSkyScene'
+import { SKY_THEMES, type SkyThemeSpec } from '../utils/skyTheme'
 
 interface KalenderViewProps {
   hijriData?: HijriHeroData | null
@@ -35,6 +37,7 @@ interface KalenderViewProps {
   dailyLogs?: DailyLogsByDate
   customAmalItems?: AmalItem[]
   effectiveQuranTarget?: number
+  skyTheme?: SkyThemeSpec
   onOpenChecklistForDate?: (isoDate: string) => void
 }
 
@@ -75,8 +78,10 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
   dailyLogs = {},
   customAmalItems = [],
   effectiveQuranTarget = 20,
+  skyTheme,
   onOpenChecklistForDate,
 }) => {
+  const activeSky = skyTheme || SKY_THEMES.classic
   const todayIso = useMemo(
     () => todayIsoProp || hijriData?.today?.gregorian || getLocalIsoDate(0),
     [todayIsoProp, hijriData?.today?.gregorian]
@@ -244,9 +249,13 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
 
   return (
     <div className="space-y-4 pb-28">
-      {/* Top Active Date Banner (rich Tazkirah Blue anchor, zero truncation) */}
-      <div className="bg-gradient-to-r from-[#0F50BD] to-[#1941B5] text-white p-4 rounded-[22px] shadow-[0_8px_22px_rgba(25,65,181,0.2)] flex items-center justify-between gap-2.5">
-        <div className="flex items-center gap-3 min-w-0">
+      {/* Top Active Date Banner (rich living-sky anchor, zero truncation) */}
+      <div
+        style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
+        className="relative overflow-hidden text-white p-4 rounded-[22px] transition-[box-shadow] duration-500 flex items-center justify-between gap-2.5"
+      >
+        <HeroSkyScene theme={activeSky} compact />
+        <div className="relative z-10 flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center shrink-0">
             <CalendarIcon size={19} aria-hidden="true" />
           </div>
@@ -254,13 +263,16 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             <div className="text-[14px] font-bold text-white leading-snug">
               {headerGregorianLine}
             </div>
-            <div className="text-xs text-[#DBEAFE] font-medium mt-0.5 truncate">
+            <div
+              className="text-xs font-medium mt-0.5 truncate"
+              style={{ color: activeSky.secondaryTextColor }}
+            >
               {headerHijriLine}
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="relative z-10 flex items-center gap-1.5 shrink-0">
           {selectedCanEditChecklist && selectedDay && onOpenChecklistForDate && (
             <button
               type="button"

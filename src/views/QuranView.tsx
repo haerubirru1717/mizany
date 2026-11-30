@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Plus, Minus, Bookmark, Link2, Check, ExternalLink, Moon } from 'lucide-react'
 import { MosqueSkyline } from '../components/MosqueSkyline'
+import { HeroSkyScene } from '../components/HeroSkyScene'
 import {
   SURAHS,
   TOTAL_MUSHAF_PAGES,
@@ -13,6 +14,7 @@ import {
   kemenagReaderUrl,
 } from '../data/quranMeta'
 import { computeKhatamPagesPerDay, type RamadanContext } from '../utils/ramadan'
+import { SKY_THEMES, type SkyThemeSpec } from '../utils/skyTheme'
 
 interface QuranViewProps {
   dailyTarget: number
@@ -22,6 +24,7 @@ interface QuranViewProps {
   hijriDateLabel?: string
   linkedAmalName?: string
   ramadan?: RamadanContext
+  skyTheme?: SkyThemeSpec
   onChangePagesToday: (nextPages: number) => void
   onChangeDailyTarget?: (nextTarget: number) => void
   onAddToChecklist?: () => void
@@ -63,10 +66,12 @@ export const QuranView: React.FC<QuranViewProps> = ({
   hijriDateLabel,
   linkedAmalName,
   ramadan,
+  skyTheme,
   onChangePagesToday,
   onChangeDailyTarget,
   onAddToChecklist,
 }) => {
+  const activeSky = skyTheme || SKY_THEMES.classic
   // ---------- Penanda terakhir dibaca ----------
   const [lastRead, setLastRead] = useState<LastRead | null>(null)
   const [ayahInput, setAyahInput] = useState('')
@@ -220,17 +225,29 @@ export const QuranView: React.FC<QuranViewProps> = ({
         )}
       </div>
 
-      {/* Rich Tazkirah Blue Khatam Progress Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#0F50BD] to-[#1941B5] text-white p-5 rounded-[22px] shadow-[0_8px_24px_rgba(25,65,181,0.2)]">
-        <div className="absolute inset-x-0 bottom-0 pointer-events-none opacity-20">
-          <MosqueSkyline className="w-full h-auto max-h-[84px]" />
+      {/* Rich Living-Sky Khatam Progress Banner */}
+      <div
+        style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
+        className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500"
+      >
+        <HeroSkyScene theme={activeSky} compact />
+        <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-22">
+          <MosqueSkyline
+            className="w-full h-auto max-h-[84px]"
+            windowFill={activeSky.mosqueWindowFill}
+          />
         </div>
 
         <div className="relative z-10">
           <div className="flex items-baseline justify-between gap-2">
             <div className="text-3xl font-extrabold text-white tabular-nums tracking-tight">
               {completedJuz}{' '}
-              <span className="text-base font-semibold text-[#DBEAFE]">/ 30 Juz</span>
+              <span
+                className="text-base font-semibold"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                / 30 Juz
+              </span>
             </div>
             <span className="px-2.5 py-1 rounded-full bg-white/18 border border-white/25 text-white text-xs font-bold tabular-nums">
               {khatamCycle > 1 ? `Khatam ke-${khatamCycle} · ` : ''}
@@ -238,7 +255,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
             </span>
           </div>
 
-          <p className="text-xs text-[#DBEAFE] font-medium mt-1 tabular-nums">
+          <p
+            className="text-xs font-medium mt-1 tabular-nums"
+            style={{ color: activeSky.secondaryTextColor }}
+          >
             {displayPages} dari {TOTAL_MUSHAF_PAGES} halaman Mushaf
           </p>
 
@@ -257,7 +277,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
               </div>
             ))}
           </div>
-          <div className="flex justify-between text-[11px] font-semibold text-[#DBEAFE] mt-1.5 tabular-nums">
+          <div
+            className="flex justify-between text-[11px] font-semibold mt-1.5 tabular-nums"
+            style={{ color: activeSky.secondaryTextColor }}
+          >
             <span>Juz 1</span>
             <span>Juz 15</span>
             <span>Juz 30</span>
@@ -266,11 +289,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
           {/* Position & khatam estimate */}
           <div className="grid grid-cols-2 gap-2.5 mt-3.5">
             <div className="rounded-2xl bg-white/12 border border-white/15 px-3 py-2.5">
-              <div className="text-[11px] font-semibold text-[#DBEAFE]">Posisi sekarang</div>
+              <div
+                className="text-[11px] font-semibold"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                Posisi sekarang
+              </div>
               <div className="text-sm font-bold text-white mt-0.5 tabular-nums">
                 {cycleComplete ? 'Khatam!' : `Juz ${currentJuz}`}
               </div>
-              <div className="text-[11px] font-medium text-[#DBEAFE] mt-0.5 tabular-nums">
+              <div
+                className="text-[11px] font-medium mt-0.5 tabular-nums"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
                 {cycleComplete
                   ? 'Alhamdulillah, lanjut putaran baru'
                   : currentJuz < TOTAL_JUZ
@@ -279,11 +310,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
               </div>
             </div>
             <div className="rounded-2xl bg-white/12 border border-white/15 px-3 py-2.5">
-              <div className="text-[11px] font-semibold text-[#DBEAFE]">Perkiraan khatam</div>
+              <div
+                className="text-[11px] font-semibold"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                Perkiraan khatam
+              </div>
               <div className="text-sm font-bold text-white mt-0.5 tabular-nums">
                 {cycleComplete ? 'Selesai' : daysToKhatam !== null ? `± ${daysToKhatam} hari lagi` : '–'}
               </div>
-              <div className="text-[11px] font-medium text-[#DBEAFE] mt-0.5 tabular-nums">
+              <div
+                className="text-[11px] font-medium mt-0.5 tabular-nums"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
                 {cycleComplete ? `${TOTAL_MUSHAF_PAGES} halaman tuntas` : `dengan ${dailyTarget} hal/hari`}
               </div>
             </div>

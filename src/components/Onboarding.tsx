@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react'
 import { MosqueSkyline } from './MosqueSkyline'
+import { HeroSkyScene } from './HeroSkyScene'
+import { SKY_THEMES, type SkyThemeSpec } from '../utils/skyTheme'
 import { Scale, BookOpen, Clock, ArrowRight } from 'lucide-react'
 
 interface OnboardingProps {
+  skyTheme?: SkyThemeSpec
   onComplete: () => void
 }
 
-export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
+export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) => {
+  const activeSky = skyTheme || SKY_THEMES.classic
   const [currentSlide, setCurrentSlide] = useState(0)
 
   // Lock background scroll while onboarding is visible so Beranda never bleeds through
@@ -79,18 +83,28 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
           </div>
         </div>
 
-        {/* Rich Blue Visual Hero + Editorial Copy */}
+        {/* Rich Living-Sky Visual Hero + Editorial Copy */}
         <div className="my-auto py-6">
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#0F50BD] to-[#1941B5] text-white p-8 rounded-[28px] shadow-[0_12px_32px_rgba(25,65,181,0.24)] flex flex-col items-center justify-center text-center min-h-[216px]">
-            <div className="absolute inset-x-0 bottom-0 pointer-events-none opacity-25">
-              <MosqueSkyline className="w-full h-auto" />
+          <div
+            style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
+            className="relative overflow-hidden text-white p-8 rounded-[28px] transition-[box-shadow] duration-500 flex flex-col items-center justify-center text-center min-h-[216px]"
+          >
+            <HeroSkyScene theme={activeSky} compact />
+            <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-25">
+              <MosqueSkyline
+                className="w-full h-auto"
+                windowFill={activeSky.mosqueWindowFill}
+              />
             </div>
 
             <div className="w-16 h-16 rounded-2xl bg-white/20 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white mb-3 relative z-10">
               <SlideIcon size={32} strokeWidth={2} aria-hidden="true" />
             </div>
 
-            <span className="text-xs font-bold text-[#DBEAFE] relative z-10">
+            <span
+              className="text-xs font-bold relative z-10"
+              style={{ color: activeSky.secondaryTextColor }}
+            >
               Langkah {currentSlide + 1} dari 3
             </span>
           </div>
