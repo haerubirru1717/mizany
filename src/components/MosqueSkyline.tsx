@@ -1,6 +1,9 @@
 import React from 'react'
 
-export const MosqueSkyline: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const MosqueSkyline: React.FC<{ className?: string; windowFill?: string }> = ({
+  className = '',
+  windowFill = '#1941B5',
+}) => {
   return (
     <svg viewBox="0 0 800 180" className={className} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <g fill="#FFFFFF" opacity="0.15">
@@ -47,7 +50,7 @@ export const MosqueSkyline: React.FC<{ className?: string }> = ({ className = ''
         <rect x="398.4" y="14" width="3.2" height="18" />
         <path fillRule="evenodd" d="M389 11a11 11 0 1 0 22 0 11 11 0 1 0-22 0Zm6.1 0a8.4 8.4 0 1 0 16.8 0 8.4 8.4 0 1 0-16.8 0Z" />
       </g>
-      <g fill="#1941B5" opacity="0.5">
+      <g fill={windowFill} opacity="0.52">
         <path d="M386 172v-26a14 14 0 0 1 28 0v26Z" />
         <path d="M318 172v-20a9 9 0 0 1 18 0v20Z" />
         <path d="M350 172v-20a9 9 0 0 1 18 0v20Z" />

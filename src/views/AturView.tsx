@@ -31,6 +31,7 @@ import {
   Utensils,
   Heart,
   Compass,
+  CloudSun,
 } from 'lucide-react'
 import {
   NotificationPermissionState,
@@ -41,6 +42,13 @@ import {
   formatLeadLabel,
 } from '../services/reminderService'
 import type { RamadanContext } from '../utils/ramadan'
+import {
+  SKY_PHASE_ORDER,
+  SKY_THEMES,
+  type SkyPhase,
+  type SkyThemeMode,
+  type SkyThemePreference,
+} from '../utils/skyTheme'
 
 interface AturViewProps {
   city: string
@@ -57,6 +65,11 @@ interface AturViewProps {
   onOpenPrayerReminders: () => void
   ramadan: RamadanContext
   onToggleRamadanPreview: () => void
+  skyThemePref: SkyThemePreference
+  liveSkyPhase: SkyPhase
+  onChangeSkyThemeMode: (mode: SkyThemeMode) => void
+  onSelectSkyPreviewPhase: (phase: SkyPhase | null) => void
+  onOpenHomePreview?: () => void
   tilawahTarget: number
   onChangeTilawahTarget: (newTarget: number) => void
   customAmalItems: AmalItem[]
@@ -131,6 +144,11 @@ export const AturView: React.FC<AturViewProps> = ({
   onOpenPrayerReminders,
   ramadan,
   onToggleRamadanPreview,
+  skyThemePref,
+  liveSkyPhase,
+  onChangeSkyThemeMode,
+  onSelectSkyPreviewPhase,
+  onOpenHomePreview,
   tilawahTarget,
   onChangeTilawahTarget,
   customAmalItems,
@@ -145,6 +163,7 @@ export const AturView: React.FC<AturViewProps> = ({
   const [allCities, setAllCities] = useState<IndonesianCityOption[]>(POPULAR_CITIES)
   const [cityQuery, setCityQuery] = useState('')
   const [showLocationDrawer, setShowLocationDrawer] = useState(false)
+  const [showSkyDrawer, setShowSkyDrawer] = useState(false)
   const [showTilawahDrawer, setShowTilawahDrawer] = useState(false)
   const [showStreakInfo, setShowStreakInfo] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
@@ -588,6 +607,161 @@ export const AturView: React.FC<AturViewProps> = ({
                 </button>
               )}
             </div>
+          </div>
+
+          {/* Row 1D: Tema Langit Hero (Otomatis ikut waktu sholat + Pratinjau 6 fase) */}
+          <div id="setting-sky-theme">
+            <div className="px-4 py-3.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-white shadow-sm"
+                  style={{
+                    background:
+                      skyThemePref.mode === 'classic'
+                        ? SKY_THEMES.classic.swatchGradient
+                        : SKY_THEMES[skyThemePref.previewPhase || liveSkyPhase].swatchGradient,
+                  }}
+                >
+                  <CloudSun size={18} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-sm font-bold text-[#101828]">Tema Langit</span>
+                    {skyThemePref.mode === 'auto' && skyThemePref.previewPhase && (
+                      <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#0F50BD] text-[11px] font-bold">
+                        Pratinjau
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs text-[#475467] truncate mt-0.5">
+                    {skyThemePref.mode === 'classic'
+                      ? 'Biru Klasik Mizany'
+                      : skyThemePref.previewPhase
+                        ? `${SKY_THEMES[skyThemePref.previewPhase].label} · pratinjau aktif`
+                        : `Otomatis · ${SKY_THEMES[liveSkyPhase].label}`}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowSkyDrawer((v) => !v)}
+                aria-expanded={showSkyDrawer}
+                aria-controls="sky-theme-drawer"
+                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] hover:bg-[#EFF6FF] text-xs font-bold text-[#0F50BD] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
+              >
+                <span>{showSkyDrawer ? 'Tutup' : 'Ubah'}</span>
+                <ChevronDown
+                  size={14}
+                  aria-hidden="true"
+                  className={`transition-transform duration-200 ${
+                    showSkyDrawer ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+
+            {showSkyDrawer && (
+              <div
+                id="sky-theme-drawer"
+                className="px-4 pb-4 pt-3 bg-[#F8FAFC] border-t border-[#EEF2F6] space-y-3"
+              >
+                {/* Mode selector: Otomatis vs Biru Klasik */}
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => onChangeSkyThemeMode('auto')}
+                    aria-pressed={skyThemePref.mode === 'auto'}
+                    className={`min-h-[38px] px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                      skyThemePref.mode === 'auto'
+                        ? 'bg-[#0F50BD] text-white'
+                        : 'bg-white border border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9]'
+                    }`}
+                  >
+                    Ikuti Waktu
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onChangeSkyThemeMode('classic')}
+                    aria-pressed={skyThemePref.mode === 'classic'}
+                    className={`min-h-[38px] px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                      skyThemePref.mode === 'classic'
+                        ? 'bg-[#0F50BD] text-white'
+                        : 'bg-white border border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9]'
+                    }`}
+                  >
+                    Biru Klasik
+                  </button>
+                </div>
+
+                {/* 6-Phase Preview Swatches (shown when Otomatis is active) */}
+                {skyThemePref.mode === 'auto' && (
+                  <div className="space-y-2 pt-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#475467]">
+                        Pratinjau suasana langit
+                      </span>
+                      {skyThemePref.previewPhase && (
+                        <button
+                          type="button"
+                          onClick={() => onSelectSkyPreviewPhase(null)}
+                          className="text-[11px] font-bold text-[#0F50BD] hover:underline cursor-pointer"
+                        >
+                          Ikuti waktu asli
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {SKY_PHASE_ORDER.map((phase) => {
+                        const spec = SKY_THEMES[phase]
+                        const isSelected = skyThemePref.previewPhase === phase
+                        const isLiveNow = !skyThemePref.previewPhase && liveSkyPhase === phase
+                        return (
+                          <button
+                            key={phase}
+                            type="button"
+                            onClick={() =>
+                              onSelectSkyPreviewPhase(isSelected ? null : phase)
+                            }
+                            aria-pressed={isSelected}
+                            className={`min-h-[38px] px-2.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#0F50BD] border-[#0F50BD] text-white'
+                                : isLiveNow
+                                  ? 'bg-[#EFF6FF] border-[#BFDBFE] text-[#0F50BD]'
+                                  : 'bg-white border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9]'
+                            }`}
+                          >
+                            <span
+                              className="w-3.5 h-3.5 rounded-full shrink-0 border border-white/50 shadow-sm"
+                              style={{ background: spec.swatchGradient }}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate">{spec.shortLabel}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    <p className="text-[11px] text-[#475467] leading-relaxed">
+                      {SKY_THEMES[skyThemePref.previewPhase || liveSkyPhase].description}.
+                    </p>
+
+                    {skyThemePref.previewPhase && onOpenHomePreview && (
+                      <button
+                        type="button"
+                        onClick={onOpenHomePreview}
+                        className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[#EFF6FF] text-[#0F50BD] text-xs font-bold inline-flex items-center justify-center gap-1.5 hover:bg-[#DBEAFE] active:scale-[0.99] transition-all cursor-pointer"
+                      >
+                        <span>Lihat langit {SKY_THEMES[skyThemePref.previewPhase].shortLabel} di Beranda</span>
+                        <ChevronRight size={14} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </section>

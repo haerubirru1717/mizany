@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { MosqueSkyline } from './MosqueSkyline'
+import { HeroSkyScene } from './HeroSkyScene'
 import { HijriHeroData, toArabicIndic } from '../services/hijriService'
 import type { RamadanContext, RamadanPhaseInfo } from '../utils/ramadan'
+import { SKY_THEMES, type SkyThemeSpec } from '../utils/skyTheme'
 import {
   MapPin,
   Clock,
@@ -33,6 +35,7 @@ interface HeroPrayerProps {
   reminderActiveCount?: number
   ramadan?: RamadanContext
   ramadanPhase?: RamadanPhaseInfo | null
+  skyTheme?: SkyThemeSpec
   onToggleReminder?: () => void
   onRetryPrayer?: () => void
   onOpenPrayerDetail?: () => void
@@ -56,11 +59,13 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
   reminderActiveCount = 0,
   ramadan,
   ramadanPhase,
+  skyTheme,
   onToggleReminder,
   onRetryPrayer,
   onOpenPrayerDetail,
   onOpenCalendar,
 }) => {
+  const activeSky = skyTheme || SKY_THEMES.classic
   const hasRealProgress = typeof arcProgress === 'number'
   const clampedProgress = hasRealProgress ? Math.max(0, Math.min(1, arcProgress)) : 0
   const targetOffset = hasRealProgress
@@ -69,8 +74,15 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
   const [animatedOffset, setAnimatedOffset] = useState(ARC_LENGTH)
   const [isSettled, setIsSettled] = useState(false)
   const [isFlipped, setIsFlipped] = useState(false)
+  const [isPageHidden, setIsPageHidden] = useState(false)
   const latestTargetOffsetRef = useRef(targetOffset)
   latestTargetOffsetRef.current = targetOffset
+
+  useEffect(() => {
+    const onVisibility = () => setIsPageHidden(document.visibilityState === 'hidden')
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
 
   // One-shot initial entrance sweep & settle timer (React StrictMode-safe)
   useEffect(() => {
@@ -124,7 +136,11 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
         {/* ================= FRONT FACE: PRAYER HERO ================= */}
         <div
           aria-hidden={isFlipped}
-          className={`hero-flip-face group relative overflow-hidden bg-gradient-to-b from-[#1941B5] to-[#0F50BD] text-white pt-[calc(18px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] shadow-[0_10px_28px_rgba(25,65,181,0.22)] flex flex-col justify-between ${
+          style={{
+            background: activeSky.gradient,
+            boxShadow: activeSky.shadow,
+          }}
+          className={`hero-flip-face group relative overflow-hidden text-white pt-[calc(18px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] transition-[box-shadow] duration-700 flex flex-col justify-between ${
             isFlipped ? 'pointer-events-none' : ''
           }`}
         >
@@ -137,17 +153,23 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
             className="absolute inset-0 z-0 w-full h-full cursor-pointer rounded-b-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/80"
           />
 
+          {/* Living Sky Atmosphere (Horizon glow, drifting clouds, twinkling stars, flying birds) */}
+          <HeroSkyScene theme={activeSky} paused={isFlipped || isPageHidden} />
+
           {/* Top row: Date/Location, Reminder Bell & Hijri Flip Indicator */}
           <div className="flex items-start justify-between gap-2 relative z-10 pointer-events-none">
             <div className="min-w-0">
               <div className="text-[15px] font-bold text-white leading-tight truncate">
                 {displayHijriDate}
               </div>
-              <div className="flex items-center gap-1.5 text-[12.5px] font-medium text-[#DBEAFE] leading-tight mt-1">
+              <div
+                className="flex items-center gap-1.5 text-[12.5px] font-medium leading-tight mt-1"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
                 <span className="shrink-0">{displayGregorianDate}</span>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1 min-w-0">
-                  <MapPin size={12} className="text-[#DBEAFE] shrink-0" aria-hidden="true" />
+                  <MapPin size={12} className="shrink-0" aria-hidden="true" />
                   <span className="truncate">{city}</span>
                 </span>
               </div>
@@ -201,8 +223,11 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
           </div>
 
           {/* Mosque Skyline Horizon */}
-          <div className="absolute inset-x-0 bottom-0 pointer-events-none opacity-30">
-            <MosqueSkyline className="w-full h-auto max-h-[135px]" />
+          <div className={`absolute inset-x-0 bottom-0 z-[3] pointer-events-none ${activeSky.mosqueOpacityClass}`}>
+            <MosqueSkyline
+              className="w-full h-auto max-h-[135px]"
+              windowFill={activeSky.mosqueWindowFill}
+            />
           </div>
 
           {/* Wide Lush Semicircular Arc Gauge */}
@@ -331,13 +356,19 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
             <div className="mt-1.5 px-1.5 flex items-center justify-between text-[11px] leading-tight">
               <div className="flex flex-col items-start">
                 <span className="font-semibold text-white">{currentPrayerName || '--'}</span>
-                <span className="font-medium text-[#DBEAFE] tabular-nums">
+                <span
+                  className="font-medium tabular-nums"
+                  style={{ color: activeSky.secondaryTextColor }}
+                >
                   {currentPrayerTime || '--:--'}
                 </span>
               </div>
               <div className="flex flex-col items-end">
                 <span className="font-semibold text-white">{nextPrayerName || '--'}</span>
-                <span className="font-semibold text-[#5EEAD4] tabular-nums">
+                <span
+                  className="font-semibold tabular-nums"
+                  style={{ color: activeSky.accentTextColor }}
+                >
                   {nextPrayerTime || '--:--'}
                 </span>
               </div>
@@ -356,13 +387,19 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
                       : `Ramadan Hari ${ramadan.dayOfRamadan}`}
                   </span>
                   {ramadan.isPreview && (
-                    <span className="text-[11px] font-medium text-[#DBEAFE] shrink-0">
+                    <span
+                      className="text-[11px] font-medium shrink-0"
+                      style={{ color: activeSky.secondaryTextColor }}
+                    >
                       (Pratinjau)
                     </span>
                   )}
                 </div>
                 {ramadanPhase && (
-                  <span className="text-[11px] font-bold text-[#5EEAD4] tabular-nums shrink-0 whitespace-nowrap">
+                  <span
+                    className="text-[11px] font-bold tabular-nums shrink-0 whitespace-nowrap"
+                    style={{ color: activeSky.accentTextColor }}
+                  >
                     {ramadanPhase.targetLabel} · {ramadanPhase.countdown}
                   </span>
                 )}
@@ -371,12 +408,21 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
               {ramadanPhase && (
                 <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-white/15 text-xs">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[#DBEAFE] font-medium">Imsak</span>
+                    <span className="font-medium" style={{ color: activeSky.secondaryTextColor }}>
+                      Imsak
+                    </span>
                     <span className="font-bold text-white tabular-nums">{ramadanPhase.imsakTime}</span>
                   </div>
                   <div className="flex items-center justify-between gap-1 pl-2 border-l border-white/15">
-                    <span className="text-[#DBEAFE] font-medium">Berbuka</span>
-                    <span className="font-bold text-[#5EEAD4] tabular-nums">{ramadanPhase.maghribTime}</span>
+                    <span className="font-medium" style={{ color: activeSky.secondaryTextColor }}>
+                      Berbuka
+                    </span>
+                    <span
+                      className="font-bold tabular-nums"
+                      style={{ color: activeSky.accentTextColor }}
+                    >
+                      {ramadanPhase.maghribTime}
+                    </span>
                   </div>
                 </div>
               )}
@@ -386,13 +432,15 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
           {/* Live Clock Strip & Full Schedule Link */}
           <div className="relative z-10 mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-white pointer-events-none">
             <div className="flex items-center gap-1.5 tabular-nums">
-              <Clock size={15} className="text-[#DBEAFE]" aria-hidden="true" />
+              <Clock size={15} style={{ color: activeSky.secondaryTextColor }} aria-hidden="true" />
               <span className="font-semibold">
                 {displayCurrentTime}
                 {tzLabel ? ` ${tzLabel}` : ''}
               </span>
-              <span className="text-[#DBEAFE]/70" aria-hidden="true">·</span>
-              <span className="text-[#DBEAFE]">Kemenag RI</span>
+              <span style={{ color: activeSky.secondaryTextColor, opacity: 0.7 }} aria-hidden="true">
+                ·
+              </span>
+              <span style={{ color: activeSky.secondaryTextColor }}>Kemenag RI</span>
             </div>
             <button
               type="button"
@@ -403,7 +451,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
               }`}
             >
               <span>Jadwal Lengkap</span>
-              <ChevronRight size={14} className="text-[#DBEAFE]" aria-hidden="true" />
+              <ChevronRight size={14} style={{ color: activeSky.secondaryTextColor }} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -411,7 +459,11 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
         {/* ================= BACK FACE: KALENDER HIJRIAH (MABIMS) ================= */}
         <div
           aria-hidden={!isFlipped}
-          className={`hero-flip-face hero-flip-back group relative overflow-hidden bg-gradient-to-b from-[#1941B5] to-[#0F50BD] text-white pt-[calc(18px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] shadow-[0_10px_28px_rgba(25,65,181,0.22)] flex flex-col justify-between ${
+          style={{
+            background: activeSky.gradient,
+            boxShadow: activeSky.shadow,
+          }}
+          className={`hero-flip-face hero-flip-back group relative overflow-hidden text-white pt-[calc(18px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] transition-[box-shadow] duration-700 flex flex-col justify-between ${
             !isFlipped ? 'pointer-events-none' : ''
           }`}
         >
@@ -430,7 +482,10 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
               <div className="text-[15px] font-bold text-white leading-tight">
                 Kalender Hijriah
               </div>
-              <div className="text-[12.5px] font-medium text-[#DBEAFE] leading-tight mt-1 truncate">
+              <div
+                className="text-[12.5px] font-medium leading-tight mt-1 truncate"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
                 {hijriData
                   ? `${hijriData.today.monthName} ${hijriData.today.year} H · ${hijriData.monthCount} hari`
                   : displayHijriDate}
@@ -448,7 +503,10 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
 
           {/* Mosque Skyline Horizon */}
           <div className="absolute inset-x-0 bottom-0 pointer-events-none opacity-25">
-            <MosqueSkyline className="w-full h-auto max-h-[135px]" />
+            <MosqueSkyline
+              className="w-full h-auto max-h-[135px]"
+              windowFill={activeSky.mosqueWindowFill}
+            />
           </div>
 
           {/* Center: Today Hijri Highlight + 7-Day MABIMS Strip + Next Event */}

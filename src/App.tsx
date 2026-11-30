@@ -67,6 +67,16 @@ import {
   buildRamadanContext,
   computeRamadanPhase,
 } from './utils/ramadan'
+import {
+  DEFAULT_SKY_THEME_PREF,
+  SkyPhase,
+  SkyThemeMode,
+  SkyThemePreference,
+  getActiveSkyTheme,
+  loadSkyThemePreference,
+  resolveSkyPhase,
+  saveSkyThemePreference,
+} from './utils/skyTheme'
 import { BellRing, X } from 'lucide-react'
 
 interface BeforeInstallPromptEvent extends Event {
@@ -144,6 +154,7 @@ export default function App() {
     showAction?: boolean
   } | null>(null)
   const [ramadanPreview, setRamadanPreview] = useState<boolean>(false)
+  const [skyThemePref, setSkyThemePref] = useState<SkyThemePreference>(DEFAULT_SKY_THEME_PREF)
 
   const hasAutoLocatedRef = useRef<boolean>(false)
   const prevTodayIsoRef = useRef<string>(todayIso)
@@ -179,6 +190,7 @@ export default function App() {
       const storedRamadanPreview = localStorage.getItem(RAMADAN_PREVIEW_STORAGE_KEY)
       if (storedRamadanPreview === 'true') setRamadanPreview(true)
 
+      setSkyThemePref(loadSkyThemePreference())
       setReminderSettings(loadReminderSettings())
       setNotificationPermission(getNotificationPermission())
     } catch {
@@ -1019,6 +1031,34 @@ export default function App() {
     showQuickReminderToast(`${suggestion.name} ditambahkan ke checklist`)
   }
 
+  const handleChangeSkyThemeMode = (mode: SkyThemeMode) => {
+    const next: SkyThemePreference = {
+      mode,
+      previewPhase: mode === 'classic' ? null : skyThemePref.previewPhase,
+    }
+    setSkyThemePref(next)
+    saveSkyThemePreference(next)
+  }
+
+  const handleSelectSkyPreviewPhase = (phase: SkyPhase | null) => {
+    const next: SkyThemePreference = {
+      mode: 'auto',
+      previewPhase: phase,
+    }
+    setSkyThemePref(next)
+    saveSkyThemePreference(next)
+  }
+
+  const liveSkyPhase = useMemo(
+    () => resolveSkyPhase(prayerSchedule?.timings, prayerSchedule?.timeZone, new Date()),
+    [prayerSchedule?.timings, prayerSchedule?.timeZone, prayerSchedule?.currentTime]
+  )
+
+  const activeSkyTheme = useMemo(
+    () => getActiveSkyTheme(skyThemePref, liveSkyPhase),
+    [skyThemePref, liveSkyPhase]
+  )
+
   const reminderActiveCount = countActiveReminderPrayers(reminderSettings, ramadan.isActive)
 
   return (
@@ -1106,6 +1146,7 @@ export default function App() {
                   reminderActiveCount={reminderActiveCount}
                   ramadan={ramadan}
                   ramadanPhase={ramadanPhase}
+                  skyTheme={activeSkyTheme}
                   onToggleReminder={() => void handleToggleMasterReminder(true)}
                   onRetryPrayer={() => setPrayerRetryTick((t) => t + 1)}
                   onOpenPrayerDetail={() => setActiveTab('prayer')}
@@ -1191,6 +1232,11 @@ export default function App() {
                 onOpenPrayerReminders={() => setActiveTab('prayer')}
                 ramadan={ramadan}
                 onToggleRamadanPreview={handleToggleRamadanPreview}
+                skyThemePref={skyThemePref}
+                liveSkyPhase={liveSkyPhase}
+                onChangeSkyThemeMode={handleChangeSkyThemeMode}
+                onSelectSkyPreviewPhase={handleSelectSkyPreviewPhase}
+                onOpenHomePreview={() => setActiveTab('beranda')}
                 tilawahTarget={effectiveQuranTarget}
                 onChangeTilawahTarget={handleChangeTilawahTarget}
                 customAmalItems={customAmalItems}

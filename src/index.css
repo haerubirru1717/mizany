@@ -405,6 +405,138 @@ textarea,
   animation: tasbihHoldFill 400ms linear forwards;
 }
 
+/* ================= HERO LIVING SKY & BIRDS ANIMATIONS ================= */
+@keyframes skyBirdDriftLtr {
+  0% {
+    transform: translate3d(-32px, 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--bird-opacity, 0.38);
+  }
+  90% {
+    opacity: var(--bird-opacity, 0.38);
+  }
+  100% {
+    transform: translate3d(480px, -10px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes skyBirdDriftRtl {
+  0% {
+    transform: translate3d(480px, -6px, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--bird-opacity, 0.38);
+  }
+  90% {
+    opacity: var(--bird-opacity, 0.38);
+  }
+  100% {
+    transform: translate3d(-32px, 4px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes skyBirdBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes skyBirdWingLeft {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes skyBirdWingRight {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes skyStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: var(--star-max-opacity, 0.78);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes skyCloudDrift {
+  0% {
+    transform: translate3d(-160px, 0, 0);
+  }
+  100% {
+    transform: translate3d(480px, 0, 0);
+  }
+}
+
+.sky-bird-ltr {
+  animation-name: skyBirdDriftLtr;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sky-bird-rtl {
+  animation-name: skyBirdDriftRtl;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sky-bird-bob {
+  animation-name: skyBirdBob;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.sky-bird-wing-l {
+  animation-name: skyBirdWingLeft;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.sky-bird-wing-r {
+  animation-name: skyBirdWingRight;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.sky-star-twinkle {
+  animation-name: skyStarTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.sky-cloud-drift {
+  animation-name: skyCloudDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sky-scene-paused * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .view-enter,
   .hero-flip-inner,
@@ -422,8 +554,24 @@ textarea,
   .streak-count-roll,
   .streak-check-pop,
   .tasbih-touch-ripple,
-  .tasbih-hold-bar {
+  .tasbih-hold-bar,
+  .sky-bird-ltr,
+  .sky-bird-rtl,
+  .sky-bird-bob,
+  .sky-bird-wing-l,
+  .sky-bird-wing-r,
+  .sky-star-twinkle,
+  .sky-cloud-drift {
     animation: none !important;
     transition: none !important;
+  }
+
+  .sky-bird-ltr,
+  .sky-bird-rtl {
+    display: none !important;
+  }
+
+  .sky-star-twinkle {
+    opacity: var(--star-max-opacity, 0.55) !important;
   }
 }
