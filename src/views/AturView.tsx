@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { AmalItem } from '../types'
+import { MosqueSkyline } from '../components/MosqueSkyline'
 import {
   fetchAllIndonesianCities,
   IndonesianCityOption,
@@ -20,7 +21,16 @@ import {
   BellRing,
   BellOff,
   ChevronRight,
+  ChevronDown,
   Moon,
+  BookOpen,
+  Sun,
+  Gift,
+  CircleDot,
+  Star,
+  Utensils,
+  Heart,
+  Compass,
 } from 'lucide-react'
 import {
   NotificationPermissionState,
@@ -85,6 +95,27 @@ function formatAmalSubtitle(item: AmalItem): string {
   return 'Ceklist'
 }
 
+function renderAmalIcon(iconName: string) {
+  switch (iconName) {
+    case 'sun':
+      return <Sun size={16} className="text-[#B45309]" aria-hidden="true" />
+    case 'moon':
+      return <Moon size={16} className="text-[#0F50BD]" aria-hidden="true" />
+    case 'star':
+      return <Star size={16} className="text-[#B45309]" aria-hidden="true" />
+    case 'book':
+      return <BookOpen size={16} className="text-[#0F50BD]" aria-hidden="true" />
+    case 'gift':
+      return <Gift size={16} className="text-[#0F766E]" aria-hidden="true" />
+    case 'bowl':
+      return <Utensils size={16} className="text-[#B45309]" aria-hidden="true" />
+    case 'beads':
+      return <CircleDot size={16} className="text-[#0F50BD]" aria-hidden="true" />
+    default:
+      return <Heart size={16} className="text-[#0F50BD]" aria-hidden="true" />
+  }
+}
+
 export const AturView: React.FC<AturViewProps> = ({
   city,
   cityMode,
@@ -113,7 +144,9 @@ export const AturView: React.FC<AturViewProps> = ({
 }) => {
   const [allCities, setAllCities] = useState<IndonesianCityOption[]>(POPULAR_CITIES)
   const [cityQuery, setCityQuery] = useState('')
-  const [showCitySearch, setShowCitySearch] = useState(false)
+  const [showLocationDrawer, setShowLocationDrawer] = useState(false)
+  const [showTilawahDrawer, setShowTilawahDrawer] = useState(false)
+  const [showStreakInfo, setShowStreakInfo] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
 
   useEffect(() => {
@@ -127,6 +160,13 @@ export const AturView: React.FC<AturViewProps> = ({
       active = false
     }
   }, [])
+
+  // Keep location drawer visible when GPS returns a fresh status or error
+  useEffect(() => {
+    if (locationError) {
+      setShowLocationDrawer(true)
+    }
+  }, [locationError])
 
   const filteredCities = useMemo(() => {
     const q = cityQuery.trim().toLowerCase()
@@ -149,149 +189,268 @@ export const AturView: React.FC<AturViewProps> = ({
   )
   const tilawahStep = linkedJuzAmal ? 20 : 1
 
+  const activeReminderCount = countActiveReminderPrayers(reminderSettings, ramadan.isActive)
+  const isReminderActive = reminderSettings.enabled && activeReminderCount > 0
+
+  const scrollToElement = (id: string) => {
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 60)
+  }
+
   return (
-    <div className="space-y-4 pb-28">
-      {/* Title */}
+    <div className="space-y-5 pb-28">
+      {/* Page Title */}
       <div className="px-0.5">
         <h1 className="text-xl font-extrabold text-[#101828] tracking-tight">Pengaturan</h1>
         <p className="text-xs text-[#475467] mt-0.5">Sesuaikan Mizany dengan kebiasaan ibadahmu</p>
       </div>
 
-      {/* 1. Lokasi & Kota Jadwal Sholat (flat, zero nested cards) */}
-      <section className="glass-card p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-[#101828]">Lokasi Jadwal Sholat</h2>
-          <span
-            className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-              cityMode === 'auto'
-                ? 'bg-[#F0FDFA] text-[#0F766E]'
-                : 'bg-[#EFF6FF] text-[#0F50BD]'
-            }`}
-          >
-            {cityMode === 'auto' ? 'Otomatis' : 'Manual'}
-          </span>
+      {/* Compact Tazkirah Blue Setup Summary Banner */}
+      <section
+        aria-label="Ringkasan pengaturan aktif"
+        className="relative overflow-hidden bg-gradient-to-br from-[#0F50BD] to-[#1941B5] text-white p-5 rounded-[22px] shadow-[0_8px_24px_rgba(25,65,181,0.2)]"
+      >
+        <div className="absolute inset-x-0 bottom-0 pointer-events-none opacity-20">
+          <MosqueSkyline className="w-full h-auto max-h-[76px]" />
         </div>
 
-        {/* Active City Row (flat, no inner card border) */}
-        <div className="flex items-center justify-between gap-2.5 pt-2 border-t border-[#EEF2F6]">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#0F50BD] flex items-center justify-center shrink-0">
-              <MapPin size={18} aria-hidden="true" />
+        <div className="relative z-10">
+          {/* Active City Header */}
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-white/16 border border-white/25 flex items-center justify-center shrink-0">
+                <MapPin size={18} className="text-white" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base font-extrabold text-white leading-tight truncate">
+                  {city}
+                </div>
+                <div className="text-xs font-medium text-[#DBEAFE] mt-0.5 truncate">
+                  Jadwal Bimas Islam Kemenag RI
+                </div>
+              </div>
             </div>
-            <div className="min-w-0">
-              <div className="text-sm font-bold text-[#101828] truncate">{city}</div>
-              <div className="text-xs text-[#475467] truncate">Bimas Islam Kemenag RI</div>
-            </div>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => setShowCitySearch((v) => !v)}
-            className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-bold text-[#0F50BD] hover:bg-[#EFF6FF] cursor-pointer shrink-0 transition-colors"
-          >
-            {showCitySearch ? 'Tutup' : 'Ganti'}
-          </button>
-        </div>
-
-        {/* GPS trigger: secondary when auto is active, primary when manual */}
-        <button
-          type="button"
-          onClick={onDetectLocation}
-          disabled={isLocatingCity}
-          className={`w-full min-h-[42px] py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-65 transition-colors cursor-pointer ${
-            cityMode === 'auto'
-              ? 'border border-[#CBD5E1] bg-[#F8FAFC] text-[#101828] hover:bg-[#F1F5F9]'
-              : 'bg-[#0F50BD] text-white hover:bg-[#1941B5]'
-          }`}
-        >
-          {isLocatingCity ? (
-            <>
-              <Loader2 size={15} className="animate-spin" aria-hidden="true" />
-              <span>Mendeteksi lokasi...</span>
-            </>
-          ) : (
-            <>
-              <LocateFixed size={15} aria-hidden="true" />
-              <span>
-                {cityMode === 'auto'
-                  ? 'Perbarui Lokasi Otomatis (GPS)'
-                  : 'Gunakan Lokasi Otomatis (GPS)'}
-              </span>
-            </>
-          )}
-        </button>
-
-        {locationMessage && !locationError && (
-          <p className="text-xs font-medium text-[#0F766E] bg-[#F0FDFA] border border-[#CCFBF1] rounded-xl px-3 py-2">
-            {locationMessage}
-          </p>
-        )}
-
-        {locationError && (
-          <p className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
-            {locationError}
-          </p>
-        )}
-
-        {/* Expandable Search across 518 Indonesian Kab/Kota */}
-        {showCitySearch && (
-          <div className="pt-3 border-t border-[#EEF2F6] space-y-2.5">
-            <div className="relative">
-              <Search
-                size={15}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-[#475467] pointer-events-none"
+            <button
+              type="button"
+              onClick={() => {
+                setShowLocationDrawer(true)
+                scrollToElement('setting-location')
+              }}
+              className="shrink-0 min-h-[32px] px-2.5 py-1 rounded-full bg-white/16 border border-white/25 text-white text-[11px] font-bold inline-flex items-center gap-1.5 hover:bg-white/24 active:scale-95 transition-all cursor-pointer"
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  cityMode === 'auto' ? 'bg-[#5EEAD4]' : 'bg-[#DBEAFE]'
+                }`}
                 aria-hidden="true"
               />
-              <input
-                type="text"
-                value={cityQuery}
-                onChange={(e) => setCityQuery(e.target.value)}
-                placeholder="Cari dari 518 kota/kabupaten..."
-                aria-label="Cari kota atau kabupaten Indonesia"
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-medium text-[#101828] focus:outline-none focus:border-[#0F50BD]"
-              />
-            </div>
-
-            <div className="max-h-48 overflow-y-auto divide-y divide-[#EEF2F6]">
-              {filteredCities.length > 0 ? (
-                filteredCities.map((c) => {
-                  const selected = c.label.toLowerCase() === city.toLowerCase()
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      onClick={() => {
-                        onChangeCity(c.label)
-                        setShowCitySearch(false)
-                        setCityQuery('')
-                      }}
-                      className={`w-full px-2 py-2.5 text-left text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors rounded-lg ${
-                        selected
-                          ? 'bg-[#EFF6FF] text-[#0F50BD] font-bold'
-                          : 'text-[#101828] hover:bg-[#F8FAFC] font-medium'
-                      }`}
-                    >
-                      <span className="truncate">{c.label}</span>
-                      {selected && <Check size={14} strokeWidth={2.8} className="shrink-0" />}
-                    </button>
-                  )
-                })
-              ) : (
-                <div className="py-4 text-center text-xs text-[#475467]">
-                  Kota &ldquo;{cityQuery}&rdquo; tidak ditemukan
-                </div>
-              )}
-            </div>
+              <span>{cityMode === 'auto' ? 'GPS' : 'Manual'}</span>
+            </button>
           </div>
-        )}
+
+          {/* 3 Quick-Status Tiles */}
+          <div className="grid grid-cols-3 gap-2 mt-4">
+            <button
+              type="button"
+              onClick={onOpenPrayerReminders}
+              className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <div className="text-[11px] font-medium text-[#DBEAFE]">Pengingat</div>
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-white tabular-nums">
+                {isReminderActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4] shrink-0" aria-hidden="true" />
+                )}
+                <span className="truncate">
+                  {isReminderActive ? `${activeReminderCount} waktu` : 'Nonaktif'}
+                </span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setShowTilawahDrawer(true)
+                scrollToElement('setting-tilawah')
+              }}
+              className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <div className="text-[11px] font-medium text-[#DBEAFE]">Tilawah</div>
+              <div className="text-xs font-bold text-white mt-0.5 tabular-nums truncate">
+                {tilawahTarget} hal/hr
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToElement('setting-ramadan')}
+              className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <div className="text-[11px] font-medium text-[#DBEAFE]">Ramadan</div>
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-white">
+                {ramadan.isActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4] shrink-0" aria-hidden="true" />
+                )}
+                <span className="truncate">
+                  {ramadan.isRealRamadan
+                    ? `Hari ${ramadan.dayOfRamadan}`
+                    : ramadan.isPreview
+                      ? 'Pratinjau'
+                      : 'Otomatis'}
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
       </section>
 
-      {/* 1b. Pengingat Waktu Sholat */}
-      {(() => {
-        const activeCount = countActiveReminderPrayers(reminderSettings, ramadan.isActive)
-        const isReminderActive = reminderSettings.enabled && activeCount > 0
-        return (
-          <section className="glass-card p-4 sm:p-5 space-y-3.5">
+      {/* GROUP 1: JADWAL & PENGINGAT */}
+      <section aria-labelledby="group-jadwal-heading">
+        <h2 id="group-jadwal-heading" className="text-[13px] font-bold text-[#334155] px-1 mb-2">
+          Jadwal &amp; Pengingat
+        </h2>
+
+        <div className="glass-card overflow-hidden divide-y divide-[#EEF2F6]">
+          {/* Row 1A: Lokasi Jadwal Sholat (Expandable Drawer) */}
+          <div id="setting-location">
+            <div className="px-4 py-3.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#0F50BD] flex items-center justify-center shrink-0">
+                  <MapPin size={18} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-[#101828]">Lokasi Jadwal Sholat</div>
+                  <div className="text-xs text-[#475467] truncate mt-0.5">
+                    {city} · {cityMode === 'auto' ? 'Otomatis' : 'Manual'}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowLocationDrawer((v) => !v)}
+                aria-expanded={showLocationDrawer}
+                aria-controls="location-drawer"
+                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] hover:bg-[#EFF6FF] text-xs font-bold text-[#0F50BD] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
+              >
+                <span>{showLocationDrawer ? 'Tutup' : 'Ubah'}</span>
+                <ChevronDown
+                  size={14}
+                  aria-hidden="true"
+                  className={`transition-transform duration-200 ${
+                    showLocationDrawer ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+
+            {locationMessage && !locationError && !showLocationDrawer && (
+              <div className="px-4 pb-3.5">
+                <p className="text-xs font-medium text-[#0F766E] bg-[#F0FDFA] border border-[#CCFBF1] rounded-xl px-3 py-2">
+                  {locationMessage}
+                </p>
+              </div>
+            )}
+
+            {showLocationDrawer && (
+              <div
+                id="location-drawer"
+                className="px-4 pb-4 pt-3 bg-[#F8FAFC] border-t border-[#EEF2F6] space-y-3"
+              >
+                <button
+                  type="button"
+                  onClick={onDetectLocation}
+                  disabled={isLocatingCity}
+                  className={`w-full min-h-[42px] py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 active:scale-[0.99] disabled:opacity-65 transition-colors cursor-pointer ${
+                    cityMode === 'auto'
+                      ? 'border border-[#CBD5E1] bg-white text-[#101828] hover:bg-[#F1F5F9]'
+                      : 'bg-[#0F50BD] text-white hover:bg-[#1941B5]'
+                  }`}
+                >
+                  {isLocatingCity ? (
+                    <>
+                      <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+                      <span>Mendeteksi lokasi...</span>
+                    </>
+                  ) : (
+                    <>
+                      <LocateFixed size={15} aria-hidden="true" />
+                      <span>
+                        {cityMode === 'auto'
+                          ? 'Perbarui Lokasi Otomatis (GPS)'
+                          : 'Gunakan Lokasi Otomatis (GPS)'}
+                      </span>
+                    </>
+                  )}
+                </button>
+
+                {locationMessage && !locationError && (
+                  <p className="text-xs font-medium text-[#0F766E] bg-[#F0FDFA] border border-[#CCFBF1] rounded-xl px-3 py-2">
+                    {locationMessage}
+                  </p>
+                )}
+
+                {locationError && (
+                  <p className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+                    {locationError}
+                  </p>
+                )}
+
+                <div className="space-y-2">
+                  <div className="relative">
+                    <Search
+                      size={15}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#475467] pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="text"
+                      value={cityQuery}
+                      onChange={(e) => setCityQuery(e.target.value)}
+                      placeholder="Cari dari 518 kota/kabupaten..."
+                      aria-label="Cari kota atau kabupaten Indonesia"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-xs font-medium text-[#101828] placeholder:text-[#667085] focus:outline-none focus:border-[#0F50BD] focus:ring-2 focus:ring-[#0F50BD]/20"
+                    />
+                  </div>
+
+                  <div className="max-h-48 overflow-y-auto divide-y divide-[#EEF2F6] bg-white rounded-xl border border-[#E2E8F0] px-1.5">
+                    {filteredCities.length > 0 ? (
+                      filteredCities.map((c) => {
+                        const selected = c.label.toLowerCase() === city.toLowerCase()
+                        return (
+                          <button
+                            key={c.id}
+                            type="button"
+                            onClick={() => {
+                              onChangeCity(c.label)
+                              setShowLocationDrawer(false)
+                              setCityQuery('')
+                            }}
+                            className={`w-full px-2.5 py-2.5 text-left text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors rounded-lg ${
+                              selected
+                                ? 'bg-[#EFF6FF] text-[#0F50BD] font-bold'
+                                : 'text-[#101828] hover:bg-[#F8FAFC] font-medium'
+                            }`}
+                          >
+                            <span className="truncate">{c.label}</span>
+                            {selected && <Check size={14} strokeWidth={2.8} className="shrink-0" />}
+                          </button>
+                        )
+                      })
+                    ) : (
+                      <div className="py-4 text-center text-xs text-[#475467]">
+                        Kota &ldquo;{cityQuery}&rdquo; tidak ditemukan
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Row 1B: Pengingat Waktu Sholat */}
+          <div className="px-4 py-3.5 space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div
@@ -308,12 +467,12 @@ export const AturView: React.FC<AturViewProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-sm font-bold text-[#101828]">Pengingat Waktu Sholat</h2>
-                  <p className="text-xs text-[#475467] truncate">
+                  <div className="text-sm font-bold text-[#101828]">Pengingat Waktu Sholat</div>
+                  <div className="text-xs text-[#475467] truncate mt-0.5">
                     {isReminderActive
-                      ? `${activeCount} waktu aktif · ${formatLeadLabel(reminderSettings.leadMinutes)}`
+                      ? `${activeReminderCount} waktu aktif · ${formatLeadLabel(reminderSettings.leadMinutes)}`
                       : 'Nonaktif'}
-                  </p>
+                  </div>
                 </div>
               </div>
 
@@ -342,296 +501,396 @@ export const AturView: React.FC<AturViewProps> = ({
             )}
 
             {isReminderActive && (
-              <div className="pt-3 border-t border-[#EEF2F6] space-y-2.5">
-                <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-1.5">
-                  {REMINDER_LEAD_OPTIONS.map((opt) => {
-                    const selected = reminderSettings.leadMinutes === opt.value
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => onChangeReminderLead(opt.value)}
-                        aria-pressed={selected}
-                        className={`min-h-[34px] px-2 py-1 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
-                          selected
-                            ? 'bg-[#0F50BD] text-white'
-                            : 'bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]'
-                        }`}
-                      >
-                        {opt.shortLabel}
-                      </button>
-                    )
-                  })}
-                </div>
+              <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-1.5">
+                {REMINDER_LEAD_OPTIONS.map((opt) => {
+                  const selected = reminderSettings.leadMinutes === opt.value
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => onChangeReminderLead(opt.value)}
+                      aria-pressed={selected}
+                      className={`min-h-[34px] px-2 py-1 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                        selected
+                          ? 'bg-[#0F50BD] text-white'
+                          : 'bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]'
+                      }`}
+                    >
+                      {opt.shortLabel}
+                    </button>
+                  )
+                })}
               </div>
             )}
 
             <button
               type="button"
               onClick={onOpenPrayerReminders}
-              className="w-full pt-3 border-t border-[#EEF2F6] flex items-center justify-between text-xs font-bold text-[#0F50BD] hover:text-[#1941B5] cursor-pointer"
+              className="w-full pt-2.5 border-t border-[#EEF2F6] flex items-center justify-between text-xs font-bold text-[#0F50BD] hover:text-[#1941B5] cursor-pointer"
             >
               <span>Atur per waktu sholat &amp; uji notifikasi</span>
               <ChevronRight size={15} aria-hidden="true" />
             </button>
-          </section>
-        )
-      })()}
-
-      {/* 1c. Mode Ramadan */}
-      <section className="glass-card p-4 sm:p-5 space-y-2.5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div
-              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                ramadan.isActive
-                  ? 'bg-[#EFF6FF] text-[#0F50BD]'
-                  : 'bg-[#F1F5F9] text-[#475467]'
-              }`}
-            >
-              <Moon size={18} aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <h2 className="text-sm font-bold text-[#101828]">Mode Ramadan</h2>
-                {ramadan.isRealRamadan ? (
-                  <span className="px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-[11px] font-bold">
-                    Aktif Otomatis
-                  </span>
-                ) : ramadan.isPreview ? (
-                  <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#0F50BD] text-[11px] font-bold">
-                    Pratinjau
-                  </span>
-                ) : null}
-              </div>
-              <p className="text-xs text-[#475467] mt-0.5">
-                {ramadan.isRealRamadan
-                  ? `Ramadan Hari ke-${ramadan.dayOfRamadan} dari ${ramadan.totalDays} hari`
-                  : ramadan.isPreview
-                    ? 'Aktif sementara untuk pratinjau di luar bulan Ramadan'
-                    : 'Aktif otomatis saat masuk bulan Ramadan (Hijriah)'}
-              </p>
-            </div>
           </div>
 
-          {!ramadan.isRealRamadan && (
-            <button
-              type="button"
-              role="switch"
-              aria-checked={ramadan.isPreview}
-              aria-label="Aktifkan pratinjau Mode Ramadan"
-              onClick={onToggleRamadanPreview}
-              className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F50BD]/40 ${
-                ramadan.isPreview ? 'bg-[#0F50BD]' : 'bg-[#CBD5E1]'
-              }`}
-            >
-              <span
-                className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
-                  ramadan.isPreview ? 'translate-x-6' : 'translate-x-1'
-                }`}
-              />
-            </button>
-          )}
-        </div>
+          {/* Row 1C: Mode Ramadan */}
+          <div id="setting-ramadan" className="px-4 py-3.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                    ramadan.isActive
+                      ? 'bg-[#EFF6FF] text-[#0F50BD]'
+                      : 'bg-[#F1F5F9] text-[#475467]'
+                  }`}
+                >
+                  <Moon size={18} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-sm font-bold text-[#101828]">Mode Ramadan</span>
+                    {ramadan.isRealRamadan ? (
+                      <span className="px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[#0F766E] text-[11px] font-bold">
+                        Aktif Otomatis
+                      </span>
+                    ) : ramadan.isPreview ? (
+                      <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#0F50BD] text-[11px] font-bold">
+                        Pratinjau
+                      </span>
+                    ) : null}
+                  </div>
+                  <p className="text-xs text-[#475467] mt-0.5 leading-snug">
+                    {ramadan.isRealRamadan
+                      ? `Hari ke-${ramadan.dayOfRamadan} dari ${ramadan.totalDays} · Imsak, Berbuka & target khatam aktif`
+                      : ramadan.isPreview
+                        ? 'Aktif sementara: Imsak, Berbuka, Puasa & target khatam 30 hari'
+                        : 'Otomatis saat Ramadan · ketuk saklar untuk pratinjau'}
+                  </p>
+                </div>
+              </div>
 
-        <p className="text-xs text-[#475467] leading-relaxed pt-2 border-t border-[#EEF2F6]">
-          Menampilkan sorotan Imsak &amp; Berbuka, checklist Puasa Ramadan, saran amal Ramadan, pengingat Imsak, dan kalkulator khatam 30 hari.
-        </p>
-      </section>
-
-      {/* 2. Pasang Aplikasi (PWA) */}
-      {!isPwaInstalled && (canInstallPwa || isIosBrowser) && (
-        <section className="glass-card p-4 sm:p-5">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#0F50BD] flex items-center justify-center shrink-0">
-              <Smartphone size={20} aria-hidden="true" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="text-sm font-bold text-[#101828]">Pasang Mizany di HP</h2>
-              <p className="text-xs text-[#475467] mt-0.5 leading-relaxed">
-                {canInstallPwa
-                  ? 'Akses cepat layar penuh dari beranda HP dan tetap terbuka saat offline.'
-                  : 'Di Safari iPhone/iPad: ketuk Bagikan lalu pilih "Tambahkan ke Layar Utama".'}
-              </p>
-              {canInstallPwa && (
+              {!ramadan.isRealRamadan && (
                 <button
                   type="button"
-                  onClick={onInstallPwa}
-                  className="mt-3 min-h-[40px] px-4 py-2 rounded-xl bg-[#0F50BD] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#1941B5] active:scale-95 transition-all cursor-pointer"
+                  role="switch"
+                  aria-checked={ramadan.isPreview}
+                  aria-label="Aktifkan pratinjau Mode Ramadan"
+                  onClick={onToggleRamadanPreview}
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F50BD]/40 ${
+                    ramadan.isPreview ? 'bg-[#0F50BD]' : 'bg-[#CBD5E1]'
+                  }`}
                 >
-                  <Download size={14} aria-hidden="true" />
-                  <span>Pasang Aplikasi</span>
+                  <span
+                    className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                      ramadan.isPreview ? 'translate-x-6' : 'translate-x-1'
+                    }`}
+                  />
                 </button>
               )}
             </div>
           </div>
-        </section>
-      )}
-
-      {/* 3. Target Tilawah Harian */}
-      <section className="glass-card p-4 sm:p-5 space-y-3">
-        <h2 className="text-sm font-bold text-[#101828]">Target Tilawah Harian</h2>
-        <div className="flex items-center justify-between pt-1">
-          <button
-            type="button"
-            onClick={() => onChangeTilawahTarget(Math.max(tilawahStep, tilawahTarget - tilawahStep))}
-            className="w-11 h-11 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-center text-[#334155] hover:bg-[#EEF2F6] active:scale-95 cursor-pointer"
-            aria-label="Kurangi target tilawah"
-          >
-            <Minus size={18} strokeWidth={2.5} />
-          </button>
-
-          <div className="text-center">
-            <span className="text-2xl font-extrabold text-[#0F50BD] tabular-nums">
-              {tilawahTarget}
-            </span>
-            <span className="text-xs text-[#475467] block font-medium mt-0.5">
-              {linkedJuzAmal
-                ? `halaman (${linkedJuzAmal.target || 1} juz · ${linkedJuzAmal.name})`
-                : 'halaman per hari'}
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onChangeTilawahTarget(tilawahTarget + tilawahStep)}
-            className="w-11 h-11 rounded-xl bg-[#0F50BD] text-white flex items-center justify-center active:scale-95 cursor-pointer hover:bg-[#1941B5]"
-            aria-label="Tambah target tilawah"
-          >
-            <Plus size={18} strokeWidth={2.5} />
-          </button>
-        </div>
-
-        <div className="flex items-center justify-center gap-2 pt-2 border-t border-[#EEF2F6]">
-          {[4, 10, 20].map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => onChangeTilawahTarget(preset)}
-              className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold tabular-nums cursor-pointer transition-colors ${
-                tilawahTarget === preset
-                  ? 'bg-[#0F50BD] text-white'
-                  : 'bg-[#F1F5F9] text-[#334155] hover:bg-[#E2E8F0]'
-              }`}
-            >
-              {preset} hal
-            </button>
-          ))}
         </div>
       </section>
 
-      {/* 4. Kelola Amal Tambahan (flat divider rows + 2-tap delete guard) */}
-      <section className="glass-card overflow-hidden">
-        <div className="px-4 sm:px-5 pt-4 pb-3 flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-[#101828]">Amal Tambahan Saya</h2>
-          <span className="text-xs font-semibold text-[#475467] tabular-nums">
-            {customAmalItems.length} amal
-          </span>
-        </div>
+      {/* GROUP 2: IBADAH & TARGET HARIAN */}
+      <section aria-labelledby="group-ibadah-heading">
+        <h2 id="group-ibadah-heading" className="text-[13px] font-bold text-[#334155] px-1 mb-2">
+          Ibadah &amp; Target Harian
+        </h2>
 
-        {customAmalItems.length > 0 ? (
-          <div className="divide-y divide-[#EEF2F6] border-t border-[#EEF2F6]">
-            {customAmalItems.map((item) => {
-              const confirming = confirmDeleteId === item.id
-              return (
-                <div
-                  key={item.id}
-                  className="px-4 sm:px-5 py-3 flex items-center justify-between gap-2"
-                >
-                  <div className="min-w-0">
-                    <div className="text-sm font-bold text-[#101828] truncate">{item.name}</div>
-                    <div className="text-xs text-[#475467]">{formatAmalSubtitle(item)}</div>
-                  </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    {item.type === 'target' && !confirming && (
-                      <button
-                        type="button"
-                        onClick={() => onEditAmal(item)}
-                        className="w-9 h-9 rounded-xl text-[#0F50BD] hover:bg-[#EFF6FF] flex items-center justify-center cursor-pointer transition-colors"
-                        aria-label={`Ubah target ${item.name}`}
-                        title="Ubah target"
-                      >
-                        <Pencil size={16} />
-                      </button>
-                    )}
-                    {confirming ? (
-                      <div className="flex items-center gap-1">
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDeleteId(null)}
-                          className="min-h-[36px] px-2.5 rounded-lg bg-[#F1F5F9] text-xs font-semibold text-[#334155] cursor-pointer"
-                        >
-                          Batal
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onDeleteCustomAmal(item.id)
-                            setConfirmDeleteId(null)
-                          }}
-                          className="min-h-[36px] px-2.5 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer"
-                        >
-                          Hapus
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(item.id)}
-                        className="w-9 h-9 rounded-xl text-red-700 hover:bg-red-50 flex items-center justify-center cursor-pointer transition-colors"
-                        aria-label={`Hapus ${item.name}`}
-                      >
-                        <Trash2 size={16} />
-                      </button>
-                    )}
+        <div className="glass-card overflow-hidden divide-y divide-[#EEF2F6]">
+          {/* Row 2A: Target Tilawah Harian (Expandable Drawer) */}
+          <div id="setting-tilawah">
+            <div className="px-4 py-3.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#0F50BD] flex items-center justify-center shrink-0">
+                  <BookOpen size={18} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-[#101828]">Target Tilawah Harian</div>
+                  <div className="text-xs text-[#475467] truncate mt-0.5 tabular-nums">
+                    {linkedJuzAmal
+                      ? `${tilawahTarget} hal/hari (${linkedJuzAmal.target || 1} juz · ${linkedJuzAmal.name})`
+                      : `${tilawahTarget} halaman per hari`}
                   </div>
                 </div>
-              )
-            })}
-          </div>
-        ) : (
-          <p className="px-4 sm:px-5 pb-3 text-xs text-[#475467] leading-relaxed">
-            Secara bawaan hanya amalan wajib Sholat 5 waktu (dan Puasa saat Ramadan). Tambahkan kebiasaan ibadahmu di bawah.
-          </p>
-        )}
+              </div>
 
-        <div className="px-4 sm:px-5 py-3 border-t border-[#EEF2F6] bg-[#F8FAFC]">
+              <button
+                type="button"
+                onClick={() => setShowTilawahDrawer((v) => !v)}
+                aria-expanded={showTilawahDrawer}
+                aria-controls="tilawah-drawer"
+                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] hover:bg-[#EFF6FF] text-xs font-bold text-[#0F50BD] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
+              >
+                <span>{showTilawahDrawer ? 'Tutup' : 'Ubah'}</span>
+                <ChevronDown
+                  size={14}
+                  aria-hidden="true"
+                  className={`transition-transform duration-200 ${
+                    showTilawahDrawer ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+
+            {showTilawahDrawer && (
+              <div
+                id="tilawah-drawer"
+                className="px-4 pb-4 pt-3.5 bg-[#F8FAFC] border-t border-[#EEF2F6] space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeTilawahTarget(Math.max(tilawahStep, tilawahTarget - tilawahStep))
+                    }
+                    className="w-11 h-11 rounded-xl border border-[#CBD5E1] bg-white flex items-center justify-center text-[#334155] hover:bg-[#F1F5F9] active:scale-95 cursor-pointer"
+                    aria-label="Kurangi target tilawah"
+                  >
+                    <Minus size={18} strokeWidth={2.5} />
+                  </button>
+
+                  <div className="text-center">
+                    <span className="text-2xl font-extrabold text-[#0F50BD] tabular-nums">
+                      {tilawahTarget}
+                    </span>
+                    <span className="text-xs text-[#475467] block font-medium mt-0.5">
+                      {linkedJuzAmal
+                        ? `halaman (${linkedJuzAmal.target || 1} juz · ${linkedJuzAmal.name})`
+                        : 'halaman per hari'}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onChangeTilawahTarget(tilawahTarget + tilawahStep)}
+                    className="w-11 h-11 rounded-xl bg-[#0F50BD] text-white flex items-center justify-center active:scale-95 cursor-pointer hover:bg-[#1941B5]"
+                    aria-label="Tambah target tilawah"
+                  >
+                    <Plus size={18} strokeWidth={2.5} />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-center gap-2 pt-2.5 border-t border-[#E2E8F0]">
+                  {[4, 10, 20].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => onChangeTilawahTarget(preset)}
+                      aria-pressed={tilawahTarget === preset}
+                      className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold tabular-nums whitespace-nowrap cursor-pointer transition-colors ${
+                        tilawahTarget === preset
+                          ? 'bg-[#0F50BD] text-white'
+                          : 'bg-white border border-[#E2E8F0] text-[#334155] hover:bg-[#F1F5F9]'
+                      }`}
+                    >
+                      {preset} hal
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Row 2B: Amal Tambahan Saya */}
+          <div>
+            <div className="px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
+              <div className="text-sm font-bold text-[#101828]">Amal Tambahan Saya</div>
+              <span className="px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[11px] font-bold text-[#475467] tabular-nums">
+                {customAmalItems.length} amal
+              </span>
+            </div>
+
+            {customAmalItems.length > 0 ? (
+              <div className="divide-y divide-[#EEF2F6] border-t border-[#EEF2F6]">
+                {customAmalItems.map((item) => {
+                  const confirming = confirmDeleteId === item.id
+                  return (
+                    <div
+                      key={item.id}
+                      className="px-4 py-3 flex items-center justify-between gap-2.5"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-[#F1F5F9] flex items-center justify-center shrink-0">
+                          {renderAmalIcon(item.icon)}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-[#101828] truncate">
+                            {item.name}
+                          </div>
+                          <div className="text-xs text-[#475467]">{formatAmalSubtitle(item)}</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        {item.type === 'target' && !confirming && (
+                          <button
+                            type="button"
+                            onClick={() => onEditAmal(item)}
+                            className="w-9 h-9 rounded-xl text-[#0F50BD] hover:bg-[#EFF6FF] flex items-center justify-center cursor-pointer transition-colors"
+                            aria-label={`Ubah target ${item.name}`}
+                            title="Ubah target"
+                          >
+                            <Pencil size={16} />
+                          </button>
+                        )}
+                        {confirming ? (
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="min-h-[36px] px-2.5 rounded-lg bg-[#F1F5F9] text-xs font-semibold text-[#334155] cursor-pointer"
+                            >
+                              Batal
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onDeleteCustomAmal(item.id)
+                                setConfirmDeleteId(null)
+                              }}
+                              className="min-h-[36px] px-2.5 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer"
+                            >
+                              Hapus
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(item.id)}
+                            className="w-9 h-9 rounded-xl text-red-700 hover:bg-red-50 flex items-center justify-center cursor-pointer transition-colors"
+                            aria-label={`Hapus ${item.name}`}
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <p className="px-4 pb-3.5 text-xs text-[#475467] leading-relaxed">
+                Secara bawaan hanya amalan wajib Sholat 5 waktu (dan Puasa saat Ramadan). Tambahkan kebiasaan ibadahmu di bawah.
+              </p>
+            )}
+
+            <div className="px-4 py-3 border-t border-[#EEF2F6] bg-[#F8FAFC]">
+              <button
+                type="button"
+                onClick={onOpenAddAmal}
+                className="w-full min-h-[42px] py-2 px-4 rounded-xl bg-[#0F50BD] text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#1941B5] active:scale-[0.99] transition-all cursor-pointer"
+              >
+                <Plus size={15} strokeWidth={2.5} aria-hidden="true" />
+                <span>Tambah Amal Baru</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GROUP 3: APLIKASI & TENTANG */}
+      <section aria-labelledby="group-app-heading">
+        <h2 id="group-app-heading" className="text-[13px] font-bold text-[#334155] px-1 mb-2">
+          Aplikasi &amp; Tentang
+        </h2>
+
+        <div className="glass-card overflow-hidden divide-y divide-[#EEF2F6]">
+          {/* Row 3A: Pasang Aplikasi (PWA) */}
+          {!isPwaInstalled && (canInstallPwa || isIosBrowser) && (
+            <div className="px-4 py-3.5 flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#0F50BD] flex items-center justify-center shrink-0 mt-0.5">
+                  <Smartphone size={18} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-[#101828]">Pasang Mizany di HP</div>
+                  <p className="text-xs text-[#475467] mt-0.5 leading-relaxed">
+                    {canInstallPwa
+                      ? 'Akses cepat layar penuh dari beranda HP dan tetap terbuka saat offline.'
+                      : 'Di Safari iPhone/iPad: ketuk Bagikan lalu pilih "Tambahkan ke Layar Utama".'}
+                  </p>
+                </div>
+              </div>
+
+              {canInstallPwa && (
+                <button
+                  type="button"
+                  onClick={onInstallPwa}
+                  className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0F50BD] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#1941B5] active:scale-95 transition-all cursor-pointer shrink-0"
+                >
+                  <Download size={13} aria-hidden="true" />
+                  <span>Pasang</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Row 3B: Tentang Streak & Skor (Accordion) */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setShowStreakInfo((v) => !v)}
+              aria-expanded={showStreakInfo}
+              aria-controls="streak-info-panel"
+              className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] text-[#0F50BD] flex items-center justify-center shrink-0">
+                  <Info size={18} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-[#101828]">Tentang Streak &amp; Skor</div>
+                  <div className="text-xs text-[#475467] truncate mt-0.5">
+                    Catatan niat, ikhlas &amp; konsistensi
+                  </div>
+                </div>
+              </div>
+              <ChevronDown
+                size={16}
+                aria-hidden="true"
+                className={`text-[#475467] shrink-0 transition-transform duration-200 ${
+                  showStreakInfo ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {showStreakInfo && (
+              <div
+                id="streak-info-panel"
+                className="px-4 py-3.5 bg-[#F5F9FF] border-t border-[#EEF2F6]"
+              >
+                <p className="text-xs text-[#334155] leading-relaxed">
+                  Streak dan skor di Mizany <b>hanya alat bantu menjaga konsistensi</b> — bukan ukuran nilai amal, apalagi tanda diterimanya amal di sisi Allah. Hari yang terlewat bukan kegagalan; yang terpenting adalah niat, keikhlasan, dan kemauan untuk mulai lagi.
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Row 3C: Panduan Awal Aplikasi */}
           <button
             type="button"
-            onClick={onOpenAddAmal}
-            className="w-full min-h-[42px] py-2 px-4 rounded-xl bg-[#0F50BD] text-white text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#1941B5] transition-colors cursor-pointer"
+            onClick={onReplayOnboarding}
+            className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] transition-colors cursor-pointer"
           >
-            <Plus size={15} strokeWidth={2.5} aria-hidden="true" />
-            <span>Tambah Amal Baru</span>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[#F1F5F9] text-[#334155] flex items-center justify-center shrink-0">
+                <Compass size={18} aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-[#101828]">Panduan Awal Aplikasi</div>
+                <div className="text-xs text-[#475467] truncate mt-0.5">
+                  Lihat kembali pengenalan singkat Mizany
+                </div>
+              </div>
+            </div>
+            <ChevronRight size={16} className="text-[#475467] shrink-0" aria-hidden="true" />
           </button>
         </div>
       </section>
 
-      {/* 5. Disclaimer Kejujuran */}
-      <section className="rounded-[18px] p-4 sm:p-5 bg-[#EFF6FF] border border-[#DBEAFE]">
-        <div className="flex items-start gap-2.5">
-          <Info size={18} className="text-[#0F50BD] shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
-            <h2 className="text-sm font-bold text-[#101828]">Tentang Streak &amp; Skor</h2>
-            <p className="text-xs text-[#334155] mt-1.5 leading-relaxed">
-              Streak dan skor di Mizany <b>hanya alat bantu menjaga konsistensi</b> — bukan ukuran nilai amal, apalagi tanda diterimanya amal di sisi Allah. Hari yang terlewat bukan kegagalan; yang terpenting adalah niat, keikhlasan, dan kemauan untuk mulai lagi.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Replay Panduan Awal */}
-      <div className="text-center pt-1">
-        <button
-          type="button"
-          onClick={onReplayOnboarding}
-          className="min-h-[40px] px-3 py-2 text-xs font-bold text-[#0F50BD] hover:underline cursor-pointer"
-        >
-          Lihat panduan awal aplikasi
-        </button>
-      </div>
-
-      <p className="text-xs text-center text-[#475467] pb-2">
+      <p className="text-xs text-center text-[#475467] pt-1 pb-2">
         Mizany — Timbang Amal Harian · Gratis, tanpa iklan
       </p>
     </div>
