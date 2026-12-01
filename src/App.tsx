@@ -1206,7 +1206,6 @@ export default function App() {
                 pagesReadToday={pagesReadToday}
                 totalPagesRead={totalTilawahPages}
                 last7Pages={last7TilawahPages}
-                hijriDateLabel={hijriData?.formattedDate}
                 linkedAmalName={linkedQuranAmal?.name}
                 ramadan={ramadan}
                 skyTheme={activeSkyTheme}

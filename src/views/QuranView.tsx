@@ -21,7 +21,6 @@ interface QuranViewProps {
   pagesReadToday: number
   totalPagesRead: number
   last7Pages?: { iso: string; pages: number }[]
-  hijriDateLabel?: string
   linkedAmalName?: string
   ramadan?: RamadanContext
   skyTheme?: SkyThemeSpec
@@ -63,7 +62,6 @@ export const QuranView: React.FC<QuranViewProps> = ({
   pagesReadToday,
   totalPagesRead,
   last7Pages,
-  hijriDateLabel,
   linkedAmalName,
   ramadan,
   skyTheme,
@@ -210,28 +208,13 @@ export const QuranView: React.FC<QuranViewProps> = ({
 
   return (
     <div className="space-y-4 pb-28">
-      {/* Page Title */}
-      <div className="flex items-baseline justify-between gap-2 px-0.5">
-        <div>
-          <h1 className="text-xl font-extrabold text-[#101828] tracking-tight">
-            Qur&apos;an &amp; Tilawah
-          </h1>
-          <p className="text-xs text-[#475467] mt-0.5">
-            Pantau bacaan harian dan progres khatam
-          </p>
-        </div>
-        {hijriDateLabel && (
-          <span className="text-xs font-semibold text-[#0F50BD] shrink-0">{hijriDateLabel}</span>
-        )}
-      </div>
-
       {/* Rich Living-Sky Khatam Progress Banner */}
       <div
         style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
         className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500"
       >
         <HeroSkyScene theme={activeSky} compact />
-        <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-22">
+        <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-45">
           <MosqueSkyline
             className="w-full h-auto max-h-[84px]"
             windowFill={activeSky.mosqueWindowFill}
@@ -239,6 +222,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
         </div>
 
         <div className="relative z-10">
+          <h1 className="sr-only">Qur&apos;an &amp; Tilawah</h1>
           <div className="flex items-baseline justify-between gap-2">
             <div className="text-3xl font-extrabold text-white tabular-nums tracking-tight">
               {completedJuz}{' '}
@@ -286,9 +270,9 @@ export const QuranView: React.FC<QuranViewProps> = ({
             <span>Juz 30</span>
           </div>
 
-          {/* Position & khatam estimate */}
-          <div className="grid grid-cols-2 gap-2.5 mt-3.5">
-            <div className="rounded-2xl bg-white/12 border border-white/15 px-3 py-2.5">
+          {/* Position & khatam estimate — frosted glass over skyline for crisp readability */}
+          <div className="grid grid-cols-2 gap-2.5 mt-4">
+            <div className="rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-3.5 py-3">
               <div
                 className="text-[11px] font-semibold"
                 style={{ color: activeSky.secondaryTextColor }}
@@ -309,7 +293,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
                     : `${pagesLeftInJuz} hal lagi menuju khatam`}
               </div>
             </div>
-            <div className="rounded-2xl bg-white/12 border border-white/15 px-3 py-2.5">
+            <div className="rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-3.5 py-3">
               <div
                 className="text-[11px] font-semibold"
                 style={{ color: activeSky.secondaryTextColor }}
