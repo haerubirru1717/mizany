@@ -77,6 +77,12 @@ import {
   resolveSkyPhase,
   saveSkyThemePreference,
 } from './utils/skyTheme'
+import {
+  AppearanceMode,
+  loadAppearanceMode,
+  resolveIsDarkMode,
+  saveAppearanceMode,
+} from './utils/appearance'
 import { BellRing, X } from 'lucide-react'
 
 interface BeforeInstallPromptEvent extends Event {
@@ -155,6 +161,12 @@ export default function App() {
   } | null>(null)
   const [ramadanPreview, setRamadanPreview] = useState<boolean>(false)
   const [skyThemePref, setSkyThemePref] = useState<SkyThemePreference>(DEFAULT_SKY_THEME_PREF)
+  const [appearanceMode, setAppearanceMode] = useState<AppearanceMode>(() => loadAppearanceMode())
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false
+  )
 
   const hasAutoLocatedRef = useRef<boolean>(false)
   const prevTodayIsoRef = useRef<string>(todayIso)
@@ -162,6 +174,16 @@ export default function App() {
   const firedReminderKeysRef = useRef<Set<string>>(new Set())
   const reminderAlertTimerRef = useRef<number | null>(null)
   const reminderToastTimerRef = useRef<number | null>(null)
+
+  // Listen for OS light/dark theme changes
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    setSystemPrefersDark(mq.matches)
+    const onChange = (e: MediaQueryListEvent) => setSystemPrefersDark(e.matches)
+    mq.addEventListener?.('change', onChange)
+    return () => mq.removeEventListener?.('change', onChange)
+  }, [])
 
   // Initialize persisted settings & real daily logs from localStorage
   useEffect(() => {
@@ -191,6 +213,7 @@ export default function App() {
       if (storedRamadanPreview === 'true') setRamadanPreview(true)
 
       setSkyThemePref(loadSkyThemePreference())
+      setAppearanceMode(loadAppearanceMode())
       setReminderSettings(loadReminderSettings())
       setNotificationPermission(getNotificationPermission())
     } catch {
@@ -1049,6 +1072,11 @@ export default function App() {
     saveSkyThemePreference(next)
   }
 
+  const handleChangeAppearanceMode = (mode: AppearanceMode) => {
+    setAppearanceMode(mode)
+    saveAppearanceMode(mode)
+  }
+
   const liveSkyPhase = useMemo(
     () => resolveSkyPhase(prayerSchedule?.timings, prayerSchedule?.timeZone, new Date()),
     [prayerSchedule?.timings, prayerSchedule?.timeZone, prayerSchedule?.currentTime]
@@ -1058,6 +1086,19 @@ export default function App() {
     () => getActiveSkyTheme(skyThemePref, liveSkyPhase),
     [skyThemePref, liveSkyPhase]
   )
+
+  const isDark = useMemo(
+    () => resolveIsDarkMode(appearanceMode, activeSkyTheme.id, systemPrefersDark),
+    [appearanceMode, activeSkyTheme.id, systemPrefersDark]
+  )
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark)
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]')
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', isDark ? '#0B0F1A' : '#1941B5')
+    }
+  }, [isDark])
 
   const reminderActiveCount = countActiveReminderPrayers(reminderSettings, ramadan.isActive)
 
@@ -1250,6 +1291,9 @@ export default function App() {
                 onChangeSkyThemeMode={handleChangeSkyThemeMode}
                 onSelectSkyPreviewPhase={handleSelectSkyPreviewPhase}
                 onOpenHomePreview={() => setActiveTab('beranda')}
+                appearanceMode={appearanceMode}
+                isDark={isDark}
+                onChangeAppearanceMode={handleChangeAppearanceMode}
                 tilawahTarget={effectiveQuranTarget}
                 onChangeTilawahTarget={handleChangeTilawahTarget}
                 customAmalItems={customAmalItems}
@@ -1293,7 +1337,7 @@ export default function App() {
           className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] inset-x-0 z-40 px-4 pointer-events-none"
         >
           <div className="max-w-md mx-auto flex justify-center">
-            <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#101828] text-white text-xs font-semibold shadow-lg">
+            <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#101828] dark:bg-[#1E293B] dark:border dark:border-white/10 text-white text-xs font-medium shadow-floating">
               <span>{reminderToast.message}</span>
               {reminderToast.showAction && (
                 <button
@@ -1302,7 +1346,7 @@ export default function App() {
                     setReminderToast(null)
                     setActiveTab('prayer')
                   }}
-                  className="text-[#5EEAD4] font-bold hover:underline cursor-pointer shrink-0"
+                  className="text-[#5EEAD4] font-semibold hover:underline cursor-pointer shrink-0"
                 >
                   Atur
                 </button>

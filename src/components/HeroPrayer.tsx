@@ -259,8 +259,8 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
                     isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
                   } ${
                     reminderEnabled && reminderActiveCount > 0
-                      ? 'bg-[#0B1220]/38 border-white/35 text-white hover:bg-[#0B1220]/48'
-                      : 'bg-[#0B1220]/26 border-white/20 text-[#DBEAFE] hover:bg-[#0B1220]/38 hover:text-white'
+                      ? 'bg-[#0B1220]/40 border-white/35 text-white hover:bg-[#0B1220]/50'
+                      : 'bg-[#0B1220]/25 border-white/20 text-[#DBEAFE] hover:bg-[#0B1220]/40 hover:text-white'
                   }`}
                 >
                   {reminderEnabled && reminderActiveCount > 0 ? (
@@ -279,7 +279,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
 
               <span
                 aria-hidden="true"
-                className="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0B1220]/28 border border-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#0B1220]/40 transition-colors duration-150"
+                className="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0B1220]/30 border border-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#0B1220]/40 transition-colors duration-150"
               >
                 <CalendarDays size={16} strokeWidth={1.75} />
                 <span>Hijriah</span>
@@ -562,7 +562,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
 
             <span
               aria-hidden="true"
-              className="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0B1220]/28 border border-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#0B1220]/40 transition-colors duration-150"
+              className="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0B1220]/30 border border-white/20 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#0B1220]/40 transition-colors duration-150"
             >
               <RotateCw size={16} strokeWidth={1.75} />
               <span>Jadwal</span>

@@ -392,19 +392,19 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
       onContextMenu={(e) => e.preventDefault()}
       onKeyDown={handleSurfaceKeyDown}
       style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none' }}
-      className="fixed inset-0 z-30 flex flex-col justify-between overflow-hidden select-none touch-none cursor-pointer bg-gradient-to-b from-[#F2F6FF] via-white to-[#F4F8FF]"
+      className="fixed inset-0 z-30 flex flex-col justify-between overflow-hidden select-none touch-none cursor-pointer bg-[#F5F7FA] dark:bg-[#0B0F1A]"
     >
       {/* Touch-point ripple feedback */}
       {ripple && (
         <span
           key={ripple.id}
           style={{ left: ripple.x, top: ripple.y }}
-          className="tasbih-touch-ripple pointer-events-none fixed z-10 w-28 h-28 rounded-full border-2 border-[#0F50BD]/25 bg-[#0F50BD]/8"
+          className="tasbih-touch-ripple pointer-events-none fixed z-10 w-28 h-28 rounded-full border-2 border-[#0F50BD]/25 dark:border-[#60A5FA]/35 bg-[#0F50BD]/10 dark:bg-[#60A5FA]/10"
         />
       )}
 
       {/* ================= TOP AREA: BACK BUTTON + REVEALED MINIMALIST CONTROLS ================= */}
-      <div className="relative z-20 max-w-md w-full mx-auto px-4 pt-[calc(14px+env(safe-area-inset-top))] space-y-3">
+      <div className="relative z-20 max-w-md w-full mx-auto px-4 pt-[calc(16px+env(safe-area-inset-top))] space-y-3">
         {/* Top Row: Back + Round / Hide button */}
         <div className="flex items-center justify-between gap-2">
           <button
@@ -414,14 +414,14 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
               e.stopPropagation()
               onBack()
             }}
-            className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[#101828] hover:border-[#CBD5E1] active:scale-95 transition-all cursor-pointer"
+            className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[#101828] dark:text-[#F1F5F9] hover:border-[#101828]/15 dark:hover:border-white/15 active:scale-[0.97] transition-[border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             aria-label="Kembali ke Beranda"
           >
-            <ArrowLeft size={19} />
+            <ArrowLeft size={18} strokeWidth={1.75} />
           </button>
 
           <div className="flex items-center gap-2">
-            <div className="pointer-events-none px-3 py-1.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-xs font-bold text-[#0F50BD] tabular-nums">
+            <div className="pointer-events-none px-3 py-1.5 rounded-full bg-[#EFF6FF] dark:bg-[#2563EB]/20 border border-[#DBEAFE] dark:border-[#60A5FA]/30 text-xs font-semibold text-[#0F50BD] dark:text-[#93C5FD] tabular-nums">
               Putaran ke-{rounds}
             </div>
 
@@ -435,10 +435,10 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                   setConfirmReset(false)
                   closeSubPopovers()
                 }}
-                className="min-h-[36px] px-3 py-1.5 rounded-full glass-card text-xs font-bold text-[#334155] hover:text-[#101828] inline-flex items-center gap-1 cursor-pointer active:scale-95 transition-all"
+                className="min-h-[36px] px-3 py-1.5 rounded-full glass-card text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] hover:text-[#101828] dark:hover:text-white inline-flex items-center gap-1.5 cursor-pointer active:scale-[0.97] transition-[color,transform] duration-150"
                 aria-label="Sembunyikan konfigurasi"
               >
-                <EyeOff size={14} aria-hidden="true" />
+                <EyeOff size={14} strokeWidth={1.75} aria-hidden="true" />
                 <span>Sembunyikan</span>
               </button>
             )}
@@ -447,7 +447,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
 
         {/* Minimalist Top Config (revealed in-place via press & hold) */}
         {showControls && (
-          <div {...stopSurfaceEvents} className="space-y-2.5 view-enter">
+          <div {...stopSurfaceEvents} className="space-y-3 view-enter">
             {/* Selector Lafadz Dzikir */}
             <div className="relative max-w-sm mx-auto">
               <button
@@ -457,29 +457,30 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                   setShowAddForm(false)
                   setShowCustomTarget(false)
                 }}
-                className="w-full glass-card px-4 py-3 flex items-center justify-between text-left cursor-pointer hover:border-[#CBD5E1] transition-all"
+                className="w-full glass-card px-4 py-3 flex items-center justify-between text-left cursor-pointer hover:border-[#101828]/15 dark:hover:border-white/15 transition-colors duration-150"
               >
                 <div className="min-w-0 pr-2">
                   {activeDhikr.arabic && (
-                    <div className="font-arabic text-lg font-bold text-[#0F50BD] leading-snug">
+                    <div className="font-arabic text-lg font-semibold text-[#0F50BD] dark:text-[#60A5FA] leading-snug">
                       {activeDhikr.arabic}
                     </div>
                   )}
-                  <div className="text-xs font-bold text-[#101828] mt-0.5 truncate">
+                  <div className="text-xs font-semibold text-[#101828] dark:text-[#F1F5F9] mt-0.5 truncate">
                     {activeDhikr.latin}
                   </div>
-                  <div className="text-xs text-[#475467] truncate">{activeDhikr.meaning}</div>
+                  <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate">{activeDhikr.meaning}</div>
                 </div>
                 <ChevronDown
                   size={18}
-                  className={`text-[#0F50BD] shrink-0 transition-transform duration-200 ${
+                  strokeWidth={1.75}
+                  className={`text-[#475467] dark:text-[#94A3B8] shrink-0 transition-transform duration-200 ${
                     isDhikrOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
 
               {isDhikrOpen && (
-                <div className="absolute top-full left-0 right-0 mt-2 z-30 bg-white border border-[#E2E8F0] rounded-[18px] p-2.5 shadow-floating space-y-1 text-left max-h-[320px] overflow-y-auto touch-pan-y select-text">
+                <div className="absolute top-full left-0 right-0 mt-2 z-30 bg-white dark:bg-[#121826] border border-[#E2E8F0] dark:border-white/15 rounded-[18px] p-2.5 shadow-floating space-y-1 text-left max-h-[320px] overflow-y-auto touch-pan-y select-text">
                   {!showAddForm ? (
                     <>
                       {allDhikr.map((item) => (
@@ -491,26 +492,26 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                           onKeyDown={(e) => {
                             if (e.key === 'Enter' || e.key === ' ') handleSelectDhikr(item)
                           }}
-                          className={`w-full p-2.5 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                          className={`w-full p-2.5 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition-colors duration-150 ${
                             item.id === activeDhikr.id
-                              ? 'bg-[#EFF6FF] text-[#0F50BD]'
-                              : 'hover:bg-[#F8FAFC]'
+                              ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD]'
+                              : 'hover:bg-[#F8FAFC] dark:hover:bg-[#1B2336]'
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-sm font-bold text-[#101828] truncate flex items-center gap-1.5">
+                            <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9] truncate flex items-center gap-1.5">
                               <span>{item.latin}</span>
                               {item.isCustom && (
-                                <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#0F50BD]">
+                                <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD]">
                                   Khusus
                                 </span>
                               )}
                             </div>
-                            <div className="text-xs text-[#475467] truncate">{item.meaning}</div>
+                            <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate">{item.meaning}</div>
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {item.arabic && (
-                              <span className="font-arabic text-base font-bold text-[#0F50BD]">
+                              <span className="font-arabic text-base font-semibold text-[#0F50BD] dark:text-[#60A5FA]">
                                 {item.arabic}
                               </span>
                             )}
@@ -518,10 +519,10 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                               <button
                                 type="button"
                                 onClick={(e) => handleDeleteCustomDhikr(e, item.id)}
-                                className="w-8 h-8 rounded-lg text-red-700 hover:bg-red-50 flex items-center justify-center cursor-pointer"
+                                className="w-8 h-8 rounded-lg text-red-700 dark:text-[#FCA5A5] hover:bg-red-50 dark:hover:bg-red-500/15 flex items-center justify-center cursor-pointer"
                                 aria-label={`Hapus ${item.latin}`}
                               >
-                                <Trash2 size={14} />
+                                <Trash2 size={14} strokeWidth={1.75} />
                               </button>
                             )}
                           </div>
@@ -531,23 +532,23 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                       <button
                         type="button"
                         onClick={() => setShowAddForm(true)}
-                        className="w-full min-h-[40px] mt-1.5 py-2 px-3 rounded-xl border border-dashed border-[#0F50BD]/35 text-[#0F50BD] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#EFF6FF] cursor-pointer transition-colors"
+                        className="w-full min-h-[40px] mt-1.5 py-2 px-3 rounded-xl border border-dashed border-[#CBD5E1] dark:border-white/15 text-[#101828] dark:text-[#F1F5F9] text-xs font-semibold flex items-center justify-center gap-1.5 hover:border-[#0F50BD]/45 dark:hover:border-[#60A5FA]/50 hover:text-[#0F50BD] dark:hover:text-[#93C5FD] cursor-pointer transition-colors duration-150"
                       >
-                        <Plus size={15} strokeWidth={2.5} aria-hidden="true" />
+                        <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
                         <span>Tambah Bacaan Sendiri</span>
                       </button>
                     </>
                   ) : (
                     <form onSubmit={handleAddCustomDhikr} className="p-1.5 space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#101828]">Bacaan Dzikir Sendiri</span>
+                        <span className="text-xs font-semibold text-[#101828] dark:text-[#F1F5F9]">Bacaan Dzikir Sendiri</span>
                         <button
                           type="button"
                           onClick={() => setShowAddForm(false)}
-                          className="w-8 h-8 rounded-lg text-[#475467] hover:bg-[#F1F5F9] flex items-center justify-center cursor-pointer"
+                          className="w-8 h-8 rounded-lg text-[#475467] dark:text-[#94A3B8] hover:bg-[#F1F5F9] dark:hover:bg-[#1B2336] flex items-center justify-center cursor-pointer"
                           aria-label="Batal"
                         >
-                          <X size={15} />
+                          <X size={16} strokeWidth={1.75} />
                         </button>
                       </div>
 
@@ -558,7 +559,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                         value={newLatin}
                         onChange={(e) => setNewLatin(e.target.value)}
                         placeholder="Bacaan latin, mis. Sholawat Nabi"
-                        className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-xs select-text focus:outline-none focus:border-[#0F50BD]"
+                        className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-xs text-[#101828] dark:text-[#F1F5F9] placeholder:text-[#667085] dark:placeholder:text-[#64748B] select-text focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA]"
                       />
 
                       <input
@@ -568,7 +569,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                         value={newArabic}
                         onChange={(e) => setNewArabic(e.target.value)}
                         placeholder="Teks Arab (opsional)"
-                        className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-xs font-arabic select-text focus:outline-none focus:border-[#0F50BD]"
+                        className="w-full px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-xs text-[#101828] dark:text-[#F1F5F9] placeholder:text-[#667085] dark:placeholder:text-[#64748B] font-arabic select-text focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA]"
                       />
 
                       <div className="grid grid-cols-3 gap-2">
@@ -578,7 +579,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                           value={newMeaning}
                           onChange={(e) => setNewMeaning(e.target.value)}
                           placeholder="Arti / catatan"
-                          className="col-span-2 px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-xs select-text focus:outline-none focus:border-[#0F50BD]"
+                          className="col-span-2 px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-xs text-[#101828] dark:text-[#F1F5F9] placeholder:text-[#667085] dark:placeholder:text-[#64748B] select-text focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA]"
                         />
                         <input
                           type="number"
@@ -589,13 +590,13 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                           onChange={(e) => setNewTarget(e.target.value)}
                           placeholder="Jumlah"
                           aria-label="Target jumlah dzikir"
-                          className="px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-xs font-semibold text-center tabular-nums select-text focus:outline-none focus:border-[#0F50BD]"
+                          className="px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-xs font-semibold text-[#101828] dark:text-[#F1F5F9] text-center tabular-nums select-text focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA]"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="w-full min-h-[40px] py-2 rounded-xl bg-[#0F50BD] text-white text-xs font-bold hover:bg-[#1941B5] cursor-pointer transition-colors"
+                        className="w-full min-h-[40px] py-2 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] cursor-pointer transition-colors duration-150"
                       >
                         Simpan &amp; Pakai Bacaan
                       </button>
@@ -607,7 +608,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
 
             {/* Minimalist Target Pill Bar */}
             <div className="flex items-center justify-center">
-              <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] text-xs font-semibold text-[#475467]">
+              <div className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#121826] border border-[#E2E8F0] dark:border-white/10 text-xs font-medium text-[#475467] dark:text-[#94A3B8]">
                 <span className="pr-1">Target:</span>
                 {PRESET_TARGETS.map((t) => (
                   <button
@@ -619,10 +620,10 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                       setShowCustomTarget(false)
                       if (count >= t) setCount(0)
                     }}
-                    className={`min-h-[30px] px-2.5 py-0.5 rounded-full tabular-nums cursor-pointer transition-colors ${
+                    className={`min-h-[30px] px-2.5 py-0.5 rounded-full tabular-nums cursor-pointer transition-colors duration-150 ${
                       target === t && !showCustomTarget
-                        ? 'bg-[#0F50BD] text-white font-bold'
-                        : 'hover:text-[#101828]'
+                        ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white font-semibold'
+                        : 'hover:text-[#101828] dark:hover:text-[#F1F5F9]'
                     }`}
                   >
                     {t}
@@ -635,10 +636,10 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                     setShowCustomTarget((v) => !v)
                     setIsDhikrOpen(false)
                   }}
-                  className={`min-h-[30px] px-2.5 py-0.5 rounded-full cursor-pointer transition-colors ${
+                  className={`min-h-[30px] px-2.5 py-0.5 rounded-full cursor-pointer transition-colors duration-150 ${
                     !isPresetTarget || showCustomTarget
-                      ? 'bg-[#0F50BD] text-white font-bold'
-                      : 'hover:text-[#101828]'
+                      ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white font-semibold'
+                      : 'hover:text-[#101828] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
                   {!isPresetTarget ? `${target}` : 'Khusus'}
@@ -662,13 +663,13 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                   onChange={(e) => setCustomTargetInput(e.target.value)}
                   placeholder="Jumlah target, mis. 500"
                   aria-label="Target jumlah khusus"
-                  className="flex-1 px-3 py-2 rounded-xl border border-[#CBD5E1] bg-white text-sm font-bold text-[#101828] tabular-nums select-text focus:outline-none focus:border-[#0F50BD]"
+                  className="flex-1 px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-sm font-semibold text-[#101828] dark:text-[#F1F5F9] tabular-nums select-text focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA]"
                 />
                 <button
                   type="submit"
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0F50BD] text-white text-xs font-bold flex items-center gap-1 hover:bg-[#1941B5] cursor-pointer"
+                  className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold flex items-center gap-1 hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] cursor-pointer"
                 >
-                  <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+                  <Check size={14} strokeWidth={2} aria-hidden="true" />
                   <span>Atur</span>
                 </button>
               </form>
@@ -682,29 +683,29 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
         {!showControls && (
           <div className="mb-6 max-w-xs">
             {activeDhikr.arabic && (
-              <div className="font-arabic text-3xl font-bold text-[#0F50BD] leading-relaxed">
+              <div className="font-arabic text-3xl font-semibold text-[#0F50BD] dark:text-[#60A5FA] leading-relaxed">
                 {activeDhikr.arabic}
               </div>
             )}
-            <div className="text-base font-bold text-[#101828] mt-1">{activeDhikr.latin}</div>
-            <div className="text-xs text-[#475467] mt-0.5">{activeDhikr.meaning}</div>
+            <div className="text-base font-semibold text-[#101828] dark:text-[#F1F5F9] mt-1">{activeDhikr.latin}</div>
+            <div className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5">{activeDhikr.meaning}</div>
           </div>
         )}
 
         {/* Circular Progress Counter */}
         <div
-          className={`relative rounded-full flex items-center justify-center transition-all duration-150 ${
+          className={`relative rounded-full flex items-center justify-center transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             showControls ? 'w-56 h-56' : 'w-64 h-64'
           } ${isPressed ? 'scale-[0.95]' : 'scale-100'}`}
         >
           <svg
-            className="w-full h-full -rotate-90 drop-shadow-[0_10px_28px_rgba(15,80,189,0.12)]"
+            className="w-full h-full -rotate-90 drop-shadow-[0_10px_28px_rgba(16,24,40,0.08)] dark:drop-shadow-[0_12px_28px_rgba(0,0,0,0.4)]"
             viewBox="0 0 240 240"
             aria-hidden="true"
           >
             <defs>
               <linearGradient id="tasbihGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#0F50BD" />
+                <stop offset="0%" stopColor="#2563EB" />
                 <stop offset="100%" stopColor="#14B8A6" />
               </linearGradient>
             </defs>
@@ -712,9 +713,8 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
               cx="120"
               cy="120"
               r={radius}
-              stroke="#E2EBFA"
               strokeWidth="12"
-              fill="#FFFFFF"
+              className="stroke-[#E2E8F0] dark:stroke-[#1E293B] fill-white dark:fill-[#121826]"
             />
             <circle
               cx="120"
@@ -731,10 +731,10 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
           </svg>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-6xl font-extrabold text-[#0F50BD] tracking-tight tabular-nums leading-none">
+            <span className="text-6xl font-semibold text-[#0F50BD] dark:text-[#60A5FA] tracking-tight tabular-nums leading-none">
               {count}
             </span>
-            <span className="text-sm font-bold text-[#475467] mt-2 tabular-nums">
+            <span className="text-sm font-medium text-[#475467] dark:text-[#94A3B8] mt-2 tabular-nums">
               / {target}
             </span>
           </div>
@@ -744,12 +744,12 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
       {/* ================= BOTTOM AREA: REVEALED CONTROLS OR WHISPER HINT ================= */}
       <div className="relative z-20 max-w-md w-full mx-auto px-6 pb-[calc(24px+env(safe-area-inset-bottom))] flex flex-col items-center gap-3">
         {isHolding ? (
-          <div className="pointer-events-none w-52 px-3.5 py-2.5 rounded-2xl bg-white border border-[#E2E8F0] shadow-glass text-center">
-            <div className="text-xs font-bold text-[#0F50BD]">
+          <div className="pointer-events-none w-52 px-4 py-3 rounded-2xl bg-white dark:bg-[#121826] border border-[#E2E8F0] dark:border-white/10 shadow-glass text-center">
+            <div className="text-xs font-semibold text-[#0F50BD] dark:text-[#60A5FA]">
               {showControls ? 'Menyembunyikan menu...' : 'Menampilkan konfigurasi...'}
             </div>
-            <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#EFF6FF] overflow-hidden">
-              <div className="tasbih-hold-bar h-full w-full rounded-full bg-[#0F50BD]" />
+            <div className="mt-2 h-1.5 w-full rounded-full bg-[#EFF6FF] dark:bg-[#1B2336] overflow-hidden">
+              <div className="tasbih-hold-bar h-full w-full rounded-full bg-[#0F50BD] dark:bg-[#3B82F6]" />
             </div>
           </div>
         ) : showControls ? (
@@ -763,14 +763,14 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                     setHapticEnabled(next)
                     if (next) vibrateDevice(60)
                   }}
-                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer active:scale-95 transition-colors touch-manipulation ${
+                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer active:scale-[0.97] transition-colors duration-150 touch-manipulation ${
                     hapticEnabled
-                      ? 'bg-[#EFF6FF] text-[#0F50BD] border border-[#BFDBFE]'
-                      : 'glass-card text-[#334155]'
+                      ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-[#60A5FA]/35'
+                      : 'glass-card text-[#334155] dark:text-[#CBD5E1]'
                   }`}
                   aria-pressed={hapticEnabled}
                 >
-                  <Vibrate size={14} aria-hidden="true" />
+                  <Vibrate size={14} strokeWidth={1.75} aria-hidden="true" />
                   <span>Getar: {hapticEnabled ? 'Aktif' : 'Mati'}</span>
                 </button>
               )}
@@ -778,26 +778,26 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
               <button
                 type="button"
                 onClick={handleReset}
-                className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer active:scale-95 transition-colors touch-manipulation ${
+                className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer active:scale-[0.97] transition-colors duration-150 touch-manipulation ${
                   confirmReset
                     ? 'bg-red-600 text-white border border-red-600'
-                    : 'glass-card text-[#334155] hover:text-[#101828]'
+                    : 'glass-card text-[#334155] dark:text-[#CBD5E1] hover:text-[#101828] dark:hover:text-white'
                 }`}
               >
-                <RotateCcw size={14} aria-hidden="true" />
+                <RotateCcw size={14} strokeWidth={1.75} aria-hidden="true" />
                 <span>{confirmReset ? 'Ketuk lagi: Reset ke 0?' : 'Mulai dari 0'}</span>
               </button>
             </div>
-            <p className="pointer-events-none text-xs text-[#475467]">
+            <p className="pointer-events-none text-xs text-[#475467] dark:text-[#94A3B8]">
               Tahan layar lagi untuk menyembunyikan
             </p>
           </div>
         ) : (
           <div className="pointer-events-none text-center space-y-1">
-            <p className="text-xs font-semibold text-[#334155]">
+            <p className="text-xs font-medium text-[#334155] dark:text-[#CBD5E1]">
               Ketuk di mana saja untuk hitung
             </p>
-            <p className="text-xs text-[#475467]">
+            <p className="text-xs text-[#475467] dark:text-[#94A3B8]">
               Tekan &amp; tahan layar untuk tampilkan konfigurasi
             </p>
           </div>

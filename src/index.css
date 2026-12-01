@@ -16,15 +16,30 @@
   --amber: #B45309;
 }
 
+html.dark {
+  color-scheme: dark;
+  --bg: #0B0F1A;
+  --card-solid: #121826;
+  --line: #1E293B;
+  --line-subtle: rgba(255, 255, 255, 0.07);
+  --blue: #3B82F6;
+  --blue-deep: #2563EB;
+  --ink: #F1F5F9;
+  --muted: #94A3B8;
+  --teal: #2DD4BF;
+  --amber: #FBBF24;
+}
+
 body {
   margin: 0;
   padding: 0;
   min-height: 100dvh;
-  background: #F5F7FA;
-  color: #101828;
+  background: var(--bg);
+  color: var(--ink);
   font-family: "Poppins", system-ui, -apple-system, sans-serif;
-  caret-color: #0F50BD;
+  caret-color: var(--blue);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 p {
@@ -34,6 +49,11 @@ p {
 /* Browser surface polish: selection, focus rings, underline offset, scrollbars */
 ::selection {
   background-color: #0F50BD;
+  color: #FFFFFF;
+}
+
+html.dark ::selection {
+  background-color: #2563EB;
   color: #FFFFFF;
 }
 
@@ -49,6 +69,10 @@ textarea,
 :focus-visible {
   outline: 2px solid #0F50BD;
   outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline-color: #60A5FA;
 }
 
 .scrollbar-none {
@@ -72,11 +96,27 @@ textarea,
   border-radius: 20px;
 }
 
+html.dark .glass-card {
+  background: #121826;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
 .glass-card-sm {
   background: #FFFFFF;
   border: 1px solid rgba(16, 24, 40, 0.08);
   box-shadow: 0 3px 10px rgba(16, 24, 40, 0.04), 0 1px 2px rgba(16, 24, 40, 0.03);
   border-radius: 16px;
+}
+
+html.dark .glass-card-sm {
+  background: #121826;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html.dark .shadow-floating {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 /* Smooth view transition */

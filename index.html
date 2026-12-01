@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#1941B5" />
     <meta name="description" content="Catat sholat 5 waktu, jadwal sholat resmi Kemenag RI, kalender Hijriah MABIMS, tilawah Al-Qur'an, dan tasbih digital. Gratis tanpa iklan." />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -21,8 +21,38 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('mizany_appearance_v1') || 'sky';
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = false;
+          if (mode === 'dark') {
+            dark = true;
+          } else if (mode === 'system') {
+            dark = sysDark;
+          } else if (mode === 'sky') {
+            var skyRaw = localStorage.getItem('mizany_sky_theme_v1');
+            var sky = skyRaw ? JSON.parse(skyRaw) : null;
+            if (sky && sky.mode === 'classic') {
+              dark = sysDark;
+            } else if (sky && sky.previewPhase) {
+              dark = sky.previewPhase === 'subuh' || sky.previewPhase === 'maghrib' || sky.previewPhase === 'malam';
+            } else {
+              var h = new Date().getHours();
+              dark = h < 6 || h >= 18;
+            }
+          }
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0B0F1A');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="font-poppins antialiased bg-[#F5F7FA] text-[#101828] selection:bg-[#0F50BD] selection:text-white">
+  <body class="font-poppins antialiased bg-[#F5F7FA] dark:bg-[#0B0F1A] text-[#101828] dark:text-[#F1F5F9] selection:bg-[#0F50BD] dark:selection:bg-[#2563EB] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
