@@ -97,7 +97,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
               />
             </div>
 
-            <div className="w-16 h-16 rounded-2xl bg-white/20 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white mb-3 relative z-10">
+            <div className="w-16 h-16 rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center text-white mb-3 relative z-10">
               <SlideIcon size={32} strokeWidth={2} aria-hidden="true" />
             </div>
 

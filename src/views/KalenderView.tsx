@@ -256,7 +256,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
       >
         <HeroSkyScene theme={activeSky} compact />
         <div className="relative z-10 flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0">
             <CalendarIcon size={19} aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -287,7 +287,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             <button
               type="button"
               onClick={handleJumpToday}
-              className="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-white/18 border border-white/25 text-[11px] font-bold text-white hover:bg-white/28 cursor-pointer"
+              className="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-[11px] font-bold text-white hover:bg-[#0B1220]/42 cursor-pointer transition-colors"
             >
               Hari ini
             </button>

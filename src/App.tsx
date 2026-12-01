@@ -1103,7 +1103,7 @@ export default function App() {
             style={{ background: activeSkyTheme.gradient }}
             className="max-w-md mx-auto pointer-events-auto rounded-2xl text-white p-4 shadow-[0_12px_32px_rgba(15,80,189,0.35)] border border-white/20 flex items-start gap-3"
           >
-            <div className="w-9 h-9 rounded-xl bg-white/18 border border-white/25 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0">
               <BellRing
                 size={18}
                 style={{ color: activeSkyTheme.accentTextColor }}

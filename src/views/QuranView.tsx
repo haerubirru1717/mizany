@@ -233,7 +233,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
                 / 30 Juz
               </span>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-white/18 border border-white/25 text-white text-xs font-bold tabular-nums">
+            <span className="px-2.5 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-xs font-bold tabular-nums">
               {khatamCycle > 1 ? `Khatam ke-${khatamCycle} · ` : ''}
               {khatamPercent}%
             </span>

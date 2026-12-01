@@ -236,7 +236,7 @@ export const AturView: React.FC<AturViewProps> = ({
         className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500"
       >
         <HeroSkyScene theme={activeSky} compact />
-        <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-22">
+        <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-45">
           <MosqueSkyline
             className="w-full h-auto max-h-[76px]"
             windowFill={activeSky.mosqueWindowFill}
@@ -247,7 +247,7 @@ export const AturView: React.FC<AturViewProps> = ({
           {/* Active City Header */}
           <div className="flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-white/16 border border-white/25 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0">
                 <MapPin size={18} className="text-white" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -269,7 +269,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 setShowLocationDrawer(true)
                 scrollToElement('setting-location')
               }}
-              className="shrink-0 min-h-[32px] px-2.5 py-1 rounded-full bg-white/16 border border-white/25 text-white text-[11px] font-bold inline-flex items-center gap-1.5 hover:bg-white/24 active:scale-95 transition-all cursor-pointer"
+              className="shrink-0 min-h-[32px] px-2.5 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-[11px] font-bold inline-flex items-center gap-1.5 hover:bg-[#0B1220]/42 active:scale-[0.97] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             >
               <span
                 className="w-1.5 h-1.5 rounded-full"
@@ -283,12 +283,12 @@ export const AturView: React.FC<AturViewProps> = ({
             </button>
           </div>
 
-          {/* 3 Quick-Status Tiles */}
+          {/* 3 Quick-Status Tiles — frosted glass over skyline */}
           <div className="grid grid-cols-3 gap-2 mt-4">
             <button
               type="button"
               onClick={onOpenPrayerReminders}
-              className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
+              className="rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-3 py-2.5 text-left hover:bg-[#0B1220]/42 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             >
               <div
                 className="text-[11px] font-medium"
@@ -316,7 +316,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 setShowTilawahDrawer(true)
                 scrollToElement('setting-tilawah')
               }}
-              className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
+              className="rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-3 py-2.5 text-left hover:bg-[#0B1220]/42 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             >
               <div
                 className="text-[11px] font-medium"
@@ -332,7 +332,7 @@ export const AturView: React.FC<AturViewProps> = ({
             <button
               type="button"
               onClick={() => scrollToElement('setting-ramadan')}
-              className="rounded-2xl bg-white/12 border border-white/16 px-3 py-2.5 text-left hover:bg-white/18 active:scale-[0.98] transition-all cursor-pointer"
+              className="rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-3 py-2.5 text-left hover:bg-[#0B1220]/42 active:scale-[0.98] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             >
               <div
                 className="text-[11px] font-medium"

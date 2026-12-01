@@ -182,29 +182,45 @@ textarea,
   animation: arcTipForwardEcho 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* 3D Hero Card Flip (Prayer <-> Kalender Hijriah MABIMS) */
-.hero-flip-scene {
+/* 3D Hero Card Flip (Prayer <-> Kalender Hijriah MABIMS)
+   3D perspective & preserve-3d activate only during the flip transition so
+   resting faces allow full GPU backdrop-filter frosted glass over MosqueSkyline. */
+.hero-flip-scene.is-3d {
   perspective: 1400px;
 }
 
 .hero-flip-inner {
   display: grid;
+}
+
+.hero-flip-inner.is-3d {
   transform-style: preserve-3d;
+}
+
+.hero-flip-inner.is-3d-animate {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-flip-inner.is-flipped {
+.hero-flip-inner.is-3d.is-flipped {
   transform: rotateY(180deg);
 }
 
 .hero-flip-face {
   grid-area: 1 / 1;
+}
+
+.hero-flip-inner.is-3d .hero-flip-face {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
-.hero-flip-back {
+.hero-flip-inner.is-3d .hero-flip-back {
   transform: rotateY(180deg);
+}
+
+.hero-flip-face.is-resting-hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* ================= STREAK ANIMATIONS ================= */

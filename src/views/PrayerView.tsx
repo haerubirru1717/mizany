@@ -114,7 +114,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
       >
         <HeroSkyScene theme={activeSky} compact />
         <div className="relative z-10">
-          <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/18 border border-white/25 text-white text-xs font-bold">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-xs font-semibold">
             {nextName} berikutnya
           </span>
           <p
