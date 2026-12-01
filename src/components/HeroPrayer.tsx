@@ -116,16 +116,24 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
     ? 'transition-[stroke-dashoffset] duration-700 ease-out'
     : 'transition-[stroke-dashoffset] duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)]'
 
-  const fallbackTodayGreg = new Date().toLocaleDateString('id-ID', {
+  const now = new Date()
+  const fallbackTodayGreg = now.toLocaleDateString('id-ID', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
   })
-  const displayHijriDate = hijriData?.formattedDate || 'Kalender Hijriah'
+  const fallbackTodayWeekday = now.toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+  const hasHijriDate = Boolean(hijriData?.formattedDate)
+  const displayHijriDate = hijriData?.formattedDate || fallbackTodayWeekday
   const displayGregorianDate = hijriData?.today?.gregorianLabel || gregorianDate || fallbackTodayGreg
   const displayCurrentTime =
     currentTime ||
-    `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`
+    `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
 
   return (
     <section
@@ -140,7 +148,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
             background: activeSky.gradient,
             boxShadow: activeSky.shadow,
           }}
-          className={`hero-flip-face group relative overflow-hidden text-white pt-[calc(18px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] transition-[box-shadow] duration-700 flex flex-col justify-between ${
+          className={`hero-flip-face group relative overflow-hidden text-white pt-[calc(20px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] transition-[box-shadow] duration-700 flex flex-col justify-between ${
             isFlipped ? 'pointer-events-none' : ''
           }`}
         >
@@ -159,23 +167,27 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
           {/* Top row: Date/Location, Reminder Bell & Hijri Flip Indicator */}
           <div className="flex items-start justify-between gap-2 relative z-10 pointer-events-none">
             <div className="min-w-0">
-              <div className="text-[15px] font-bold text-white leading-tight truncate">
+              <div className="text-sm font-semibold text-white leading-tight truncate">
                 {displayHijriDate}
               </div>
               <div
-                className="flex items-center gap-1.5 text-[12.5px] font-medium leading-tight mt-1"
+                className="flex items-center gap-1.5 text-xs font-normal leading-tight mt-1"
                 style={{ color: activeSky.secondaryTextColor }}
               >
-                <span className="shrink-0">{displayGregorianDate}</span>
-                <span aria-hidden="true">·</span>
+                {hasHijriDate && (
+                  <>
+                    <span className="shrink-0">{displayGregorianDate}</span>
+                    <span aria-hidden="true">·</span>
+                  </>
+                )}
                 <span className="inline-flex items-center gap-1 min-w-0">
-                  <MapPin size={12} className="shrink-0" aria-hidden="true" />
+                  <MapPin size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
                   <span className="truncate">{city}</span>
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {onToggleReminder && (
                 <button
                   type="button"
@@ -190,7 +202,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
                       ? `Pengingat sholat aktif (${reminderActiveCount} waktu). Ketuk untuk mematikan`
                       : 'Aktifkan pengingat waktu sholat'
                   }
-                  className={`relative z-20 min-w-[36px] min-h-[36px] rounded-xl border backdrop-blur-sm inline-flex items-center justify-center active:scale-95 transition-all cursor-pointer ${
+                  className={`relative z-20 min-w-[36px] min-h-[36px] rounded-xl border backdrop-blur-sm inline-flex items-center justify-center active:scale-[0.97] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                     isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
                   } ${
                     reminderEnabled && reminderActiveCount > 0
@@ -200,23 +212,23 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
                 >
                   {reminderEnabled && reminderActiveCount > 0 ? (
                     <>
-                      <BellRing size={15} strokeWidth={2.2} aria-hidden="true" />
+                      <BellRing size={16} strokeWidth={1.75} aria-hidden="true" />
                       <span
                         className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-[#5EEAD4]"
                         aria-hidden="true"
                       />
                     </>
                   ) : (
-                    <BellOff size={15} strokeWidth={2.1} aria-hidden="true" />
+                    <BellOff size={16} strokeWidth={1.75} aria-hidden="true" />
                   )}
                 </button>
               )}
 
               <span
                 aria-hidden="true"
-                className="shrink-0 min-h-[36px] px-2.5 py-1.5 rounded-xl bg-white/18 border border-white/30 backdrop-blur-sm text-white text-xs font-semibold inline-flex items-center gap-1.5 group-hover:bg-white/25 transition-colors"
+                className="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-white/18 border border-white/30 backdrop-blur-sm text-white text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-white/25 transition-colors duration-150"
               >
-                <CalendarDays size={14} />
+                <CalendarDays size={16} strokeWidth={1.75} />
                 <span>Hijriah</span>
               </span>
             </div>
@@ -231,11 +243,11 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
           </div>
 
           {/* Wide Lush Semicircular Arc Gauge */}
-          <div className="relative z-10 mt-0.5 max-w-[304px] mx-auto w-full pointer-events-none">
+          <div className="relative z-10 mt-1 max-w-[304px] mx-auto w-full pointer-events-none">
             <div className="relative">
               <svg
                 viewBox="0 0 300 168"
-                className="w-full h-auto drop-shadow-sm"
+                className="w-full h-auto"
                 fill="none"
                 aria-hidden="true"
                 style={
@@ -319,10 +331,13 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
 
               {/* Text inside arc */}
               <div className="absolute inset-x-0 bottom-1 text-center pointer-events-none flex flex-col items-center">
-                <div className="text-3xl font-extrabold tracking-tight leading-tight text-white">
+                <div className="text-3xl font-semibold tracking-[-0.015em] leading-tight text-white">
                   {prayerLoadFailed ? 'Jadwal Offline' : nextPrayerName || 'Memuat...'}
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-[#DBEAFE] mt-0.5 tabular-nums">
+                <div
+                  className="text-xs font-normal mt-0.5 tabular-nums"
+                  style={{ color: activeSky.secondaryTextColor }}
+                >
                   {prayerLoadFailed ? (
                     'Gagal terhubung ke Kemenag RI'
                   ) : (
@@ -337,15 +352,15 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
                     type="button"
                     tabIndex={isFlipped ? -1 : 0}
                     onClick={onRetryPrayer}
-                    className={`relative z-20 mt-2 px-3.5 py-1 rounded-full bg-white text-[#0F50BD] text-xs font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-blue-50 shadow-sm ${
+                    className={`relative z-20 mt-2 px-4 py-1.5 rounded-full bg-white text-[#0F50BD] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#F1F5F9] active:scale-[0.97] transition-[background-color,transform] duration-150 ${
                       isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
                     }`}
                   >
-                    <RefreshCw size={12} />
+                    <RefreshCw size={14} strokeWidth={1.75} />
                     <span>Muat Ulang</span>
                   </button>
                 ) : (
-                  <span className="inline-block mt-2 px-3.5 py-1 bg-white/20 border border-white/30 backdrop-blur-sm rounded-full text-xs font-bold tracking-wider tabular-nums text-white">
+                  <span className="inline-block mt-2 px-4 py-1 bg-white/20 border border-white/30 backdrop-blur-sm rounded-full text-xs font-semibold tracking-[0.04em] tabular-nums text-white">
                     {remainingTime || '--:--:--'}
                   </span>
                 )}
@@ -353,18 +368,18 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
             </div>
 
             {/* Start -> End cycle endpoints */}
-            <div className="mt-1.5 px-1.5 flex items-center justify-between text-[11px] leading-tight">
+            <div className="mt-2 px-2 flex items-center justify-between text-[11px] leading-tight">
               <div className="flex flex-col items-start">
-                <span className="font-semibold text-white">{currentPrayerName || '--'}</span>
+                <span className="font-medium text-white">{currentPrayerName || '--'}</span>
                 <span
-                  className="font-medium tabular-nums"
+                  className="font-normal tabular-nums"
                   style={{ color: activeSky.secondaryTextColor }}
                 >
                   {currentPrayerTime || '--:--'}
                 </span>
               </div>
               <div className="flex flex-col items-end">
-                <span className="font-semibold text-white">{nextPrayerName || '--'}</span>
+                <span className="font-medium text-white">{nextPrayerName || '--'}</span>
                 <span
                   className="font-semibold tabular-nums"
                   style={{ color: activeSky.accentTextColor }}
@@ -377,18 +392,18 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
 
           {/* Ramadan Highlight Strip: Day badge + Imsak & Berbuka + live phase countdown */}
           {ramadan?.isActive && (
-            <div className="relative z-10 mt-3 rounded-2xl bg-white/14 border border-white/22 backdrop-blur-sm px-3.5 py-2.5 pointer-events-none">
+            <div className="relative z-10 mt-3 rounded-2xl bg-white/14 border border-white/22 backdrop-blur-sm px-4 py-3 pointer-events-none">
               <div className="flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1.5 min-w-0">
-                  <Moon size={13} className="text-[#5EEAD4] shrink-0" aria-hidden="true" />
-                  <span className="text-xs font-bold text-white whitespace-nowrap">
+                  <Moon size={14} strokeWidth={1.75} className="text-[#5EEAD4] shrink-0" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-white whitespace-nowrap">
                     {ramadan.isLastTenNights
                       ? `10 Malam · Hari ${ramadan.dayOfRamadan}`
                       : `Ramadan Hari ${ramadan.dayOfRamadan}`}
                   </span>
                   {ramadan.isPreview && (
                     <span
-                      className="text-[11px] font-medium shrink-0"
+                      className="text-[11px] font-normal shrink-0"
                       style={{ color: activeSky.secondaryTextColor }}
                     >
                       (Pratinjau)
@@ -397,7 +412,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
                 </div>
                 {ramadanPhase && (
                   <span
-                    className="text-[11px] font-bold tabular-nums shrink-0 whitespace-nowrap"
+                    className="text-[11px] font-semibold tabular-nums shrink-0 whitespace-nowrap"
                     style={{ color: activeSky.accentTextColor }}
                   >
                     {ramadanPhase.targetLabel} · {ramadanPhase.countdown}
@@ -408,17 +423,17 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
               {ramadanPhase && (
                 <div className="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-white/15 text-xs">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-medium" style={{ color: activeSky.secondaryTextColor }}>
+                    <span className="font-normal" style={{ color: activeSky.secondaryTextColor }}>
                       Imsak
                     </span>
-                    <span className="font-bold text-white tabular-nums">{ramadanPhase.imsakTime}</span>
+                    <span className="font-semibold text-white tabular-nums">{ramadanPhase.imsakTime}</span>
                   </div>
                   <div className="flex items-center justify-between gap-1 pl-2 border-l border-white/15">
-                    <span className="font-medium" style={{ color: activeSky.secondaryTextColor }}>
+                    <span className="font-normal" style={{ color: activeSky.secondaryTextColor }}>
                       Berbuka
                     </span>
                     <span
-                      className="font-bold tabular-nums"
+                      className="font-semibold tabular-nums"
                       style={{ color: activeSky.accentTextColor }}
                     >
                       {ramadanPhase.maghribTime}
@@ -432,8 +447,8 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
           {/* Live Clock Strip & Full Schedule Link */}
           <div className="relative z-10 mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-white pointer-events-none">
             <div className="flex items-center gap-1.5 tabular-nums">
-              <Clock size={15} style={{ color: activeSky.secondaryTextColor }} aria-hidden="true" />
-              <span className="font-semibold">
+              <Clock size={16} strokeWidth={1.75} style={{ color: activeSky.secondaryTextColor }} aria-hidden="true" />
+              <span className="font-medium">
                 {displayCurrentTime}
                 {tzLabel ? ` ${tzLabel}` : ''}
               </span>
@@ -446,12 +461,12 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
               type="button"
               tabIndex={isFlipped ? -1 : 0}
               onClick={() => onOpenPrayerDetail?.()}
-              className={`relative z-20 inline-flex items-center gap-1 -mr-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white hover:bg-white/15 active:scale-95 transition-all cursor-pointer ${
+              className={`relative z-20 inline-flex items-center gap-1 -mr-2 px-2 py-1.5 rounded-lg text-xs font-medium text-white hover:bg-white/15 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                 isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
               }`}
             >
               <span>Jadwal Lengkap</span>
-              <ChevronRight size={14} style={{ color: activeSky.secondaryTextColor }} aria-hidden="true" />
+              <ChevronRight size={14} strokeWidth={1.75} style={{ color: activeSky.secondaryTextColor }} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -463,7 +478,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
             background: activeSky.gradient,
             boxShadow: activeSky.shadow,
           }}
-          className={`hero-flip-face hero-flip-back group relative overflow-hidden text-white pt-[calc(18px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] transition-[box-shadow] duration-700 flex flex-col justify-between ${
+          className={`hero-flip-face hero-flip-back group relative overflow-hidden text-white pt-[calc(20px+env(safe-area-inset-top))] px-5 pb-5 rounded-b-[28px] transition-[box-shadow] duration-700 flex flex-col justify-between ${
             !isFlipped ? 'pointer-events-none' : ''
           }`}
         >
@@ -479,11 +494,11 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
           {/* Top row: Hijri Header & Flip Back Indicator */}
           <div className="flex items-start justify-between gap-2 relative z-10 pointer-events-none">
             <div className="min-w-0">
-              <div className="text-[15px] font-bold text-white leading-tight">
+              <div className="text-sm font-semibold text-white leading-tight">
                 Kalender Hijriah
               </div>
               <div
-                className="text-[12.5px] font-medium leading-tight mt-1 truncate"
+                className="text-xs font-normal leading-tight mt-1 truncate"
                 style={{ color: activeSky.secondaryTextColor }}
               >
                 {hijriData
@@ -494,9 +509,9 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
 
             <span
               aria-hidden="true"
-              className="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-white/18 border border-white/30 backdrop-blur-sm text-white text-xs font-semibold inline-flex items-center gap-1.5 group-hover:bg-white/25 transition-colors"
+              className="shrink-0 min-h-[36px] px-3 py-1.5 rounded-xl bg-white/18 border border-white/30 backdrop-blur-sm text-white text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-white/25 transition-colors duration-150"
             >
-              <RotateCw size={14} />
+              <RotateCw size={16} strokeWidth={1.75} />
               <span>Jadwal</span>
             </span>
           </div>
@@ -514,37 +529,37 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
             {hijriData ? (
               <>
                 <div className="flex items-baseline justify-center gap-2">
-                  <span className="text-4xl font-extrabold tracking-tight leading-none tabular-nums">
+                  <span className="text-4xl font-semibold tracking-[-0.02em] leading-none tabular-nums">
                     {hijriData.today.day}
                   </span>
-                  <span className="text-lg font-bold text-white leading-none">
+                  <span className="text-lg font-semibold text-white leading-none">
                     {hijriData.today.monthName}
                   </span>
-                  <span className="text-xs font-semibold text-[#DBEAFE]">
+                  <span className="text-xs font-medium text-[#DBEAFE]">
                     {hijriData.today.year} H
                   </span>
                 </div>
-                <div className="text-xs font-medium text-[#DBEAFE] mt-1">
+                <div className="text-xs font-normal text-[#DBEAFE] mt-1">
                   {hijriData.today.weekday ? `${hijriData.today.weekday}, ` : ''}
                   {hijriData.today.gregorianLabel}
                 </div>
 
                 {/* 7-Day Week Strip (Big Masehi + Arabic-Indic Hijri >=11px) */}
                 {hijriData.weekStrip.length > 0 && (
-                  <div className="grid grid-cols-7 gap-1.5 w-full max-w-[330px] mt-3.5">
+                  <div className="grid grid-cols-7 gap-1 w-full max-w-[330px] mt-4">
                     {hijriData.weekStrip.map((d) => {
                       const gregDay = Number(String(d.gregorian || '').split('-')[2]) || d.day
                       return (
                         <div
                           key={d.hijri}
-                          className={`py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center ${
+                          className={`py-2 px-0.5 rounded-xl flex flex-col items-center justify-center ${
                             d.isToday
-                              ? 'bg-white text-[#0F50BD] shadow-sm font-bold'
+                              ? 'bg-white text-[#0F50BD] font-semibold'
                               : 'bg-white/14 text-white border border-white/18'
                           }`}
                         >
                           <span
-                            className={`text-[11px] font-semibold leading-none ${
+                            className={`text-[11px] font-medium leading-none ${
                               d.isToday ? 'text-[#0F50BD]' : 'text-[#DBEAFE]'
                             }`}
                           >
@@ -552,13 +567,13 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
                           </span>
                           <div className="flex items-baseline justify-center gap-0.5 mt-1 leading-none">
                             <span
-                              className={`font-arabic text-[11px] font-semibold ${
+                              className={`font-arabic text-[11px] font-medium ${
                                 d.isToday ? 'text-[#0F50BD]' : 'text-[#DBEAFE]'
                               }`}
                             >
                               {toArabicIndic(d.day)}
                             </span>
-                            <span className="text-[13px] font-bold tabular-nums">{gregDay}</span>
+                            <span className="text-xs font-semibold tabular-nums">{gregDay}</span>
                           </div>
                         </div>
                       )
@@ -568,11 +583,11 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
 
                 {/* Nearest Islamic Event */}
                 {hijriData.nextEvent && (
-                  <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 border border-white/25 text-xs font-semibold text-white">
+                  <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 border border-white/25 text-xs font-medium text-white">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#5EEAD4]" aria-hidden="true" />
                     <span>{hijriData.nextEvent.name}</span>
                     <span className="text-[#DBEAFE]" aria-hidden="true">·</span>
-                    <span className="text-[#5EEAD4] font-bold">
+                    <span className="text-[#5EEAD4] font-semibold">
                       {hijriData.nextEvent.daysLeft === 0
                         ? 'Hari ini'
                         : `${hijriData.nextEvent.daysLeft} hari lagi`}
@@ -582,7 +597,7 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
               </>
             ) : (
               <div className="py-6 text-center">
-                <div className="text-2xl font-extrabold">{displayHijriDate}</div>
+                <div className="text-2xl font-semibold">{displayHijriDate}</div>
                 <div className="text-xs text-[#DBEAFE] mt-1">Memuat kalender Neo MABIMS...</div>
               </div>
             )}
@@ -598,12 +613,12 @@ export const HeroPrayer: React.FC<HeroPrayerProps> = ({
               type="button"
               tabIndex={isFlipped ? 0 : -1}
               onClick={() => onOpenCalendar?.()}
-              className={`relative z-20 inline-flex items-center gap-1 -mr-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white hover:bg-white/15 active:scale-95 transition-all cursor-pointer ${
+              className={`relative z-20 inline-flex items-center gap-1 -mr-2 px-2 py-1.5 rounded-lg text-xs font-medium text-white hover:bg-white/15 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                 isFlipped ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >
               <span>Buka Kalender</span>
-              <ChevronRight size={14} className="text-[#DBEAFE]" aria-hidden="true" />
+              <ChevronRight size={14} strokeWidth={1.75} className="text-[#DBEAFE]" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -1140,7 +1140,7 @@ export default function App() {
           <div key={activeTab} className="view-enter">
             {/* VIEW: BERANDA */}
             {activeTab === 'beranda' && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <HeroPrayer
                   city={city}
                   gregorianDate={prayerSchedule?.gregorianDate}
