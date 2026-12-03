@@ -222,16 +222,16 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
                         type="button"
                         onClick={() => setType(opt.value)}
                         aria-pressed={active}
-                        className={`p-3 rounded-xl border text-left flex items-start gap-2.5 cursor-pointer transition-colors duration-150 ${
+                        className={`p-3 rounded-xl border text-left flex items-start gap-2.5 cursor-pointer transition-colors ${
                           active
-                            ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 border-[#1A73E8] dark:border-[#8AB4F8] text-[#1967D2] dark:text-[#8AB4F8]'
-                            : 'bg-white dark:bg-[#222630] border-[#E5E7EB] dark:border-white/10 text-[#202124] dark:text-[#E8EAED] hover:border-[#DADCE0] dark:hover:border-white/20'
+                            ? 'bg-[#202124] dark:bg-[#E8EAED] border-[#202124] dark:border-[#E8EAED] text-white dark:text-[#111317]'
+                            : 'bg-white dark:bg-[#222630] border-[#E5E7EB] dark:border-white/10 text-[#202124] dark:text-[#E8EAED] hover:border-[#202124]/40'
                         }`}
                       >
                         <div
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                             active
-                              ? 'bg-[#1A73E8] text-white'
+                              ? 'bg-white/15 dark:bg-black/10 text-white dark:text-[#111317]'
                               : 'bg-[#F8F9FA] dark:bg-[#181B22] text-[#5F6368] dark:text-[#9AA0A6]'
                           }`}
                         >
@@ -239,7 +239,13 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs font-semibold leading-tight">{opt.label}</div>
-                          <div className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 leading-tight">
+                          <div
+                            className={`text-[11px] mt-0.5 leading-tight ${
+                              active
+                                ? 'text-white/75 dark:text-[#111317]/75'
+                                : 'text-[#5F6368] dark:text-[#9AA0A6]'
+                            }`}
+                          >
                             {opt.desc}
                           </div>
                         </div>
@@ -270,7 +276,7 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
                         value={target}
                         onChange={(e) => setTarget(e.target.value)}
                         placeholder="1"
-                        className="w-full px-3 py-2.5 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] font-mono text-sm font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#222630] font-mono text-sm font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                       />
                     </div>
                     <div>
@@ -287,7 +293,7 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
                         value={unit}
                         onChange={(e) => setUnit(e.target.value)}
                         placeholder="juz, halaman..."
-                        className="w-full px-3 py-2.5 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-sm font-medium text-[#202124] dark:text-[#E8EAED] placeholder:text-[#70757A] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#222630] text-sm font-medium text-[#202124] dark:text-[#E8EAED] placeholder:text-[#70757A] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                       />
                     </div>
                   </div>
@@ -299,10 +305,10 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
                         key={preset}
                         type="button"
                         onClick={() => setUnit(preset)}
-                        className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors duration-150 ${
+                        className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors ${
                           unit.toLowerCase() === preset
-                            ? 'bg-[#1A73E8] text-white font-semibold'
-                            : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
+                            ? 'bg-[#202124] dark:bg-[#E8EAED] text-white dark:text-[#111317] font-semibold'
+                            : 'bg-white dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#5F6368] dark:text-[#9AA0A6] hover:border-[#202124]'
                         }`}
                       >
                         {preset}

@@ -1,54 +1,23 @@
-# Mizany Design System (`DESIGN.md`)
+# Mizany Design System — Full GDG Cloud Jakarta Editorial
 
-**Direction**: *GDG Editorial Tech Minimalist × Living Sky Sanctuary* (`Operate` mode, mobile-first PWA `390×844`).
-Adapted from the visual language of `gdgcloudjakarta.id` while preserving Mizany's signature Living Sky Hero cards, frosted glass sub-info tiles, and 4-mode Dark Mode (`Langit`, `Sistem`, `Terang`, `Gelap`).
+## Reference & Direction
+- **Visual Authority**: `https://gdgcloudjakarta.id/` (Google Developer Group Cloud Jakarta — Editorial Minimalism).
+- **Mode**: Operate (calm, daily ibadah tracker) with pure white editorial restraint.
+- **Core Grammar**:
+  - **95% Monochrome Canvas**: Pure `#FFFFFF` background (Dark: `#111317`), ink `#202124` (Dark: `#E8EAED`), neutral gray copy `#5F6368` (Dark: `#9AA0A6`), hairline borders `#E5E7EB` and `#F1F3F4`.
+  - **Surgical Google Blue**: `#4285F4` for giant display accent lines & progress indicators (`#8AB4F8` in dark mode), `#1A73E8` (hover `#1557B0`) exclusively for the primary pill CTA, announcement badge, and inline links (ensuring ≥4.5:1 WCAG AA contrast).
+  - **Pure White `.bg-dots` Hero on Every Screen**: `radial-gradient(#E5E7EB 2px, transparent 2px)` at `24px × 24px` masked smoothly downward (`80% → transparent`), topped by a floating pill header (`TopBar.tsx`), interactive announcement pill, massive left-aligned bold display typography (`44px–50px`, `leading-[1.03]`, `tracking-[-0.03em]`), light-weight lead paragraph, and 2 full-pill CTAs.
+  - **Living Sky as DevFest-Style Spotlight Card**: The 6-phase Living Sky (`HeroSkyScene` + `MosqueSkyline` + semicircular progress arc + Neo MABIMS Hijri flip) lives inside a framed GDG `Upcoming Events` / DevFest-style highlight card (rich atmospheric window on top, crisp zero-shadow white card body below) inside Beranda's `Waktu / Sholat` section and `PrayerView`, plus a live miniature preview inside `AturView`'s `Suasana Living Sky` drawer.
+  - **Open White Editorial Sections**: No boxed `.glass-card` wrappers around lists. Sections sit directly on `#FFFFFF` separated by `border-t border-[#F1F3F4]`, opened by stacked `32px font-normal` editorial headings (`Waktu / Sholat`, `Amal / Hari Ini`, `Akses / Cepat`, `Tilawah / Hari Ini`, `Rekap & / Hari Besar`, `Jadwal & / Tampilan`).
+  - **Zero Shadow at Rest**: Bordered cards (`rounded-xl border border-[#E5E7EB] bg-white`) carry zero elevation shadow at rest and reveal a whisper `0 2px 8px rgba(0,0,0,0.04)` shadow on hover (`gdg-card-interactive`).
+  - **Monochrome Interactive Controls**: Completed 5-prayer toggles, checklist checkmarks, counter `+`, segmented controls, and `BottomNav` active pill use crisp ink `#202124` (Dark: `#E8EAED` with `#111317` text) so Google Blue never dilutes across the screen.
 
----
+## Typography
+- **UI & Display**: `"Google Sans", system-ui, -apple-system, sans-serif` (weights 400, 500, 600, 700).
+- **Arabic / Hijri Numerals**: `"Noto Naskh Arabic", serif` (strictly `>= 11px`).
+- **Tabular Data & Times**: `ui-monospace` with `tabular-nums`.
 
-## 1. Typography
-
-- **Primary Sans (`font-sans`)**: `"Google Sans", system-ui, -apple-system, sans-serif` (`400 / 500 / 600 / 700`).
-- **Arabic Script (`font-arabic`)**: `"Noto Naskh Arabic", serif` (`500 / 600 / 700`) — used for Hijri Arabic-Indic numerals, dzikir phrases, and Islamic headers.
-- **Technical / Tabular Data (`font-mono`)**: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` — used selectively for prayer timestamps, Hijri date ranges, numeric counts, and city metadata.
-- **Weight Contrast**:
-  - Hero displays & primary numbers: `font-bold` / `font-semibold`, `tracking-[-0.02em]`, `tabular-nums`.
-  - Section headings (`Jadwal Sholat`, `Checklist Hari Ini`, `Pengaturan`, calendar month): calm editorial `font-normal` / `font-medium`, `tracking-tight`.
-  - Settings group headers: `text-[11px] font-bold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]`.
-
----
-
-## 2. Color Tokens (WCAG AA ≥ 4.5:1)
-
-| Token | Light Mode | Dark Mode (Google Editorial) | Role |
-| :--- | :--- | :--- | :--- |
-| Canvas | `#FFFFFF` + `.bg-dots` | `#111317` + `.bg-dots` | Primary page background |
-| Card Surface | `#FFFFFF` | `#181B22` | Editorial bordered cards (`.glass-card`) |
-| Subtle Surface | `#F8F9FA` | `#222630` | Icon tiles, segmented switcher tracks, muted banners |
-| Raised / Secondary | `#F1F3F4` | `#292A2D` | Progress tracks, hover pills, secondary buttons |
-| Hairline Border | `#E5E7EB` / `#F1F3F4` | `rgba(255,255,255,0.09)` | Card frames & list row dividers |
-| Primary Text | `#202124` | `#E8EAED` | Headings & main copy |
-| Secondary Text | `#5F6368` | `#9AA0A6` | Supporting copy, subtitles, metadata |
-| Brand Blue (Solid CTA / Text) | `#1A73E8` (hover `#1557B0`) | `#1A73E8` (CTA) / `#8AB4F8` (text) | Buttons, active tabs, links (≥ 4.5:1 AA) |
-| Brand Blue (Graphic / Highlight) | `#4285F4` | `#4285F4` / `#8AB4F8` | Progress bars, chart bars, active rings, dots |
-| Brand Blue Tint | `#E8F0FE` (text `#1967D2`) | `#4285F4/15` (text `#8AB4F8`) | Soft active rows, today cell highlight |
-| Semantic Green | `#137333` / `#1E8E3E` (tint `#E6F4EA`) | `#81C995` (tint `#34A853/15`) | Completed goals, Ramadan highlights |
-| Semantic Amber | `#B06000` (tint `#FEF7E0`, dot `#F9AB00`) | `#FDD663` (tint `#F9AB00/15`) | Streak warmth, sunnah fasting, backfill banner |
-| Semantic Red | `#C5221F` / `#D93025` (tint `#FCE8E6`) | `#F28B82` (tint `#EA4335/15`) | Prohibited prayer time, destructive actions |
-
----
-
-## 3. Shape & Surface Grammar
-
-- **Full Pills (`rounded-full`)**: Floating `BottomNav`, primary & secondary CTA buttons, quick increment chips (`+2 Hal`, `+10rb`), status badges (`Wajib`, `Berikutnya`, `Sahur`), segmented switchers.
-- **Editorial Cards (`rounded-2xl` / `16px`)**: Main content cards with `1px solid #E5E7EB` and subtle `0 2px 8px rgba(32,33,36,0.04)` shadow.
-- **Inner Tiles & Controls (`rounded-xl` / `12px`)**: `QuickActions` cards (GDG *Connect with us* style with top-right `↗`), `PrayerRow` tiles, form inputs, icon wells.
-- **Hero Cards (Hybrid Signature)**: Full Living Sky gradient + birds/stars/clouds + MosqueSkyline + frosted glass sub-info (`bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20`), anchored on the crisp white `.bg-dots` canvas.
-
----
-
-## 4. Motion & Micro-Interactions
-
-- **View Entrance (`.view-enter`)**: `8px` fade-up over `220ms cubic-bezier(0.22, 1, 0.36, 1)`.
-- **Inline Links (`.link-underline`)**: `2px` underline growing `0 → 100%` on pointer hover.
-- **Interactive Cards**: `hover:-translate-y-0.5 hover:border-[#DADCE0]` on hover-capable devices; `active:scale-[0.98]` on tap.
-- **Reduced Motion**: All ambient & entrance animations respect `prefers-reduced-motion: reduce`.
+## Motion & Accessibility
+- 8px editorial entrance (`view-enter`), exponential ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`), zero layout-shift animations, full `prefers-reduced-motion: reduce` support.
+- Minimum contrast ≥4.5:1 for normal text & placeholders in both Light (`#FFFFFF`) and Dark (`#111317`) themes; ≥3:1 for large display accents (`#4285F4`).
+- Full functional preservation: Bimas Islam Kemenag RI 518-city prayer schedule, Neo MABIMS Hijri calendar + Javanese Pasaran + Arabic-Indic numerals, 30-day backfill, target-only edit lock, 2-tap delete, Ramadan auto/preview mode, full-screen press-and-hold Tasbih, and 4-mode appearance (`Otomatis`, `Terang`, `Gelap`, `Ikuti Langit`).

@@ -26,7 +26,6 @@ const LOADING_PRAYERS: PrayerItem[] = [
 
 export const PrayerRow: React.FC<PrayerRowProps> = ({
   prayers = LOADING_PRAYERS,
-  city,
   onSelectPrayer,
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement | null>(null)
@@ -58,72 +57,66 @@ export const PrayerRow: React.FC<PrayerRowProps> = ({
   }, [nextPrayerId])
 
   const getIcon = (id: string, isNext?: boolean) => {
-    const cls = isNext ? 'text-white/90' : 'text-[#5F6368] dark:text-[#9AA0A6]'
+    const cls = isNext
+      ? 'text-[#1A73E8] dark:text-[#8AB4F8]'
+      : 'text-[#5F6368] dark:text-[#9AA0A6]'
     switch (id) {
       case 'subuh':
-        return <Sunrise size={18} strokeWidth={1.75} className={cls} aria-hidden="true" />
+        return <Sunrise size={16} strokeWidth={1.75} className={cls} aria-hidden="true" />
       case 'terbit':
-        return <SunDim size={18} strokeWidth={1.75} className={cls} aria-hidden="true" />
+        return <SunDim size={16} strokeWidth={1.75} className={cls} aria-hidden="true" />
       case 'dzuhur':
       case 'ashar':
-        return <Sun size={18} strokeWidth={1.75} className={cls} aria-hidden="true" />
+        return <Sun size={16} strokeWidth={1.75} className={cls} aria-hidden="true" />
       case 'maghrib':
-        return <Sunset size={18} strokeWidth={1.75} className={cls} aria-hidden="true" />
+        return <Sunset size={16} strokeWidth={1.75} className={cls} aria-hidden="true" />
       case 'isya':
       default:
-        return <Moon size={18} strokeWidth={1.75} className={cls} aria-hidden="true" />
+        return <Moon size={16} strokeWidth={1.75} className={cls} aria-hidden="true" />
     }
   }
 
   return (
-    <section aria-label="Jadwal sholat hari ini">
-      <div className="flex items-baseline justify-between mb-3">
-        <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
-          Jadwal Sholat
-        </h2>
-        {city && (
-          <span className="font-mono text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6]">
-            {city}
-          </span>
-        )}
-      </div>
-
-      <div
-        ref={scrollContainerRef}
-        className="flex gap-2 overflow-x-auto pt-1 pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
-      >
-        {prayers.map((p) => (
-          <button
-            key={p.id}
-            ref={(el) => {
-              itemRefs.current[p.id] = el
-            }}
-            type="button"
-            onClick={() => onSelectPrayer?.(p)}
-            className={`flex-1 min-w-[82px] py-3 px-2.5 rounded-xl flex flex-col items-center justify-center transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer active:scale-[0.97] ${
+    <div
+      ref={scrollContainerRef}
+      aria-label="Ringkasan jadwal sholat hari ini"
+      className="flex gap-2 overflow-x-auto pt-1 pb-1 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
+    >
+      {prayers.map((p) => (
+        <button
+          key={p.id}
+          ref={(el) => {
+            itemRefs.current[p.id] = el
+          }}
+          type="button"
+          onClick={() => onSelectPrayer?.(p)}
+          className={`flex-1 min-w-[78px] py-3 px-2 rounded-xl border flex flex-col items-center justify-center transition-[background-color,border-color,color,transform] duration-150 cursor-pointer active:scale-[0.97] ${
+            p.isNext
+              ? 'border-[#4285F4] dark:border-[#8AB4F8] bg-[#4285F4]/5 dark:bg-[#4285F4]/15 text-[#1A73E8] dark:text-[#8AB4F8]'
+              : 'border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-[#181B22] text-[#202124] dark:text-[#E8EAED] hover:border-[#D1D5DB] dark:hover:border-white/20'
+          }`}
+        >
+          <div className="mb-1.5">{getIcon(p.id, p.isNext)}</div>
+          <span
+            className={`text-[11px] font-medium leading-tight ${
               p.isNext
-                ? 'bg-[#1A73E8] text-white border border-[#1A73E8] shadow-[0_4px_14px_rgba(26,115,232,0.24)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.35)]'
-                : 'glass-card-sm text-[#202124] dark:text-[#E8EAED] hover:border-[#DADCE0] dark:hover:border-white/20 hover:-translate-y-0.5'
+                ? 'text-[#1A73E8] dark:text-[#8AB4F8] font-semibold'
+                : 'text-[#5F6368] dark:text-[#9AA0A6]'
             }`}
           >
-            <div className="mb-2">{getIcon(p.id, p.isNext)}</div>
-            <span
-              className={`text-xs font-medium leading-tight ${
-                p.isNext ? 'text-white/90' : 'text-[#5F6368] dark:text-[#9AA0A6]'
-              }`}
-            >
-              {p.name}
-            </span>
-            <span
-              className={`font-mono text-[13px] font-semibold tabular-nums mt-1 ${
-                p.isNext ? 'text-white' : 'text-[#202124] dark:text-[#E8EAED]'
-              }`}
-            >
-              {p.time}
-            </span>
-          </button>
-        ))}
-      </div>
-    </section>
+            {p.name}
+          </span>
+          <span
+            className={`font-mono text-xs font-semibold tabular-nums mt-1 ${
+              p.isNext
+                ? 'text-[#1A73E8] dark:text-[#8AB4F8]'
+                : 'text-[#202124] dark:text-[#E8EAED]'
+            }`}
+          >
+            {p.time}
+          </span>
+        </button>
+      ))}
+    </div>
   )
 }
