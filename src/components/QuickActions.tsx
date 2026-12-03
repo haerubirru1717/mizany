@@ -48,7 +48,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
                 className="text-[#9AA0A6] dark:text-[#80868B] group-hover:text-[#1A73E8] dark:group-hover:text-[#8AB4F8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[color,transform] duration-150"
               />
             </div>
-            <span className="text-[13px] font-medium text-[#202124] dark:text-[#E8EAED] leading-tight">
+            <span className="text-[13px] font-semibold text-[#202124] dark:text-[#E8EAED] leading-tight">
               {label}
             </span>
           </button>
@@ -82,7 +82,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({
         </div>
 
         <div className="relative z-10 flex-1 min-w-0">
-          <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED] leading-tight">
+          <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED] leading-tight">
             {isStreakActive ? `${streakDays} hari beruntun` : 'Mulai hari ini'}
           </div>
           <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 leading-snug truncate">

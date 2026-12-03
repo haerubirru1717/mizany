@@ -7,12 +7,12 @@ Adapted from the visual language of `gdgcloudjakarta.id` while preserving Mizany
 
 ## 1. Typography
 
-- **Primary Sans (`font-sans`)**: `"Google Sans", system-ui, -apple-system, sans-serif` (`400 / 500 / 600 / 700`).
+- **Primary Sans (`font-sans`)**: `"Google Sans", system-ui, -apple-system, sans-serif` (`400 / 500 / 600 / 700`) — used consistently across UI, timestamps, counts, and metadata with `tabular-nums` (avoiding thin `font-mono` rendering on mobile).
 - **Arabic Script (`font-arabic`)**: `"Noto Naskh Arabic", serif` (`500 / 600 / 700`) — used for Hijri Arabic-Indic numerals, dzikir phrases, and Islamic headers.
-- **Technical / Tabular Data (`font-mono`)**: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace` — used selectively for prayer timestamps, Hijri date ranges, numeric counts, and city metadata.
-- **Weight Contrast**:
-  - Hero displays & primary numbers: `font-bold` / `font-semibold`, `tracking-[-0.02em]`, `tabular-nums`.
-  - Section headings (`Jadwal Sholat`, `Checklist Hari Ini`, `Pengaturan`, calendar month): calm editorial `font-normal` / `font-medium`, `tracking-tight`.
+- **Weight Hierarchy**:
+  - Page titles (`h1`) & section headings (`h2`/`h3` like `Jadwal Sholat`, `Checklist Hari Ini`, `Tilawah Hari Ini`, `Pengaturan`, calendar month): `font-bold`, `tracking-tight`.
+  - Primary row/item/tile titles & interactive labels: `font-semibold`.
+  - Timestamps, counters & hero KPIs: `font-bold` / `font-semibold` with `tabular-nums`.
   - Settings group headers: `text-[11px] font-bold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6]`.
 
 ---

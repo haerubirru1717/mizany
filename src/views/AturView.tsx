@@ -237,12 +237,12 @@ export const AturView: React.FC<AturViewProps> = ({
 
   return (
     <div className="space-y-5 pb-28">
-      {/* Page Title — GDG Editorial Calm Display */}
+      {/* Page Title */}
       <div className="px-0.5">
-        <h1 className="text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight">
+        <h1 className="text-2xl font-bold text-[#202124] dark:text-[#E8EAED] tracking-tight">
           Pengaturan
         </h1>
-        <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+        <p className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
           Sesuaikan Mizany dengan kebiasaan ibadahmu
         </p>
       </div>
@@ -269,7 +269,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 <MapPin size={18} strokeWidth={1.75} className="text-white" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <div className="text-base font-semibold text-white leading-tight truncate">
+                <div className="text-base font-bold text-white leading-tight truncate">
                   {city}
                 </div>
                 <div
@@ -287,7 +287,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 setShowLocationDrawer(true)
                 scrollToElement('setting-location')
               }}
-              className="shrink-0 min-h-[32px] px-3 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white font-mono text-[11px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#0B1220]/45 active:scale-[0.97] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+              className="shrink-0 min-h-[32px] px-3 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-[11px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#0B1220]/45 active:scale-[0.97] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             >
               <span
                 className="w-1.5 h-1.5 rounded-full"
@@ -314,7 +314,7 @@ export const AturView: React.FC<AturViewProps> = ({
               >
                 Pengingat
               </div>
-              <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-white tabular-nums">
+              <div className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-white tabular-nums">
                 {isReminderActive && (
                   <span
                     className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -342,7 +342,7 @@ export const AturView: React.FC<AturViewProps> = ({
               >
                 Tilawah
               </div>
-              <div className="font-mono text-xs font-semibold text-white mt-0.5 tabular-nums truncate">
+              <div className="text-xs font-semibold text-white mt-0.5 tabular-nums truncate">
                 {tilawahTarget} hal/hr
               </div>
             </button>
@@ -397,7 +397,7 @@ export const AturView: React.FC<AturViewProps> = ({
                   <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                  <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                     Lokasi Jadwal Sholat
                   </div>
                   <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
@@ -548,7 +548,7 @@ export const AturView: React.FC<AturViewProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                  <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                     Pengingat Waktu Sholat
                   </div>
                   <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
@@ -631,7 +631,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                    <span className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                       Mode Ramadan
                     </span>
                     {ramadan.isRealRamadan ? (
@@ -692,7 +692,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                    <span className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                       Tema Langit
                     </span>
                     {skyThemePref.mode === 'auto' && skyThemePref.previewPhase && (
@@ -850,7 +850,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 )}
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                   Tampilan
                 </div>
                 <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
@@ -909,7 +909,7 @@ export const AturView: React.FC<AturViewProps> = ({
                   <BookOpen size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                  <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                     Target Tilawah Harian
                   </div>
                   <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5 tabular-nums">
@@ -957,7 +957,7 @@ export const AturView: React.FC<AturViewProps> = ({
                   </button>
 
                   <div className="text-center">
-                    <span className="font-mono text-2xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums">
+                    <span className="text-2xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums">
                       {tilawahTarget}
                     </span>
                     <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6] block font-medium mt-0.5">
@@ -1001,10 +1001,10 @@ export const AturView: React.FC<AturViewProps> = ({
           {/* Row 2B: Amal Tambahan Saya */}
           <div>
             <div className="px-4 pt-4 pb-3 flex items-center justify-between gap-2">
-              <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+              <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                 Amal Tambahan Saya
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                 {customAmalItems.length} amal
               </span>
             </div>
@@ -1023,7 +1023,7 @@ export const AturView: React.FC<AturViewProps> = ({
                           {renderAmalIcon(item.icon)}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED] truncate">
+                          <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED] truncate">
                             {item.name}
                           </div>
                           <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
@@ -1117,7 +1117,7 @@ export const AturView: React.FC<AturViewProps> = ({
                   <Smartphone size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                  <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                     Pasang Mizany di HP
                   </div>
                   <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 leading-relaxed">
@@ -1155,7 +1155,7 @@ export const AturView: React.FC<AturViewProps> = ({
                   <Info size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                  <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                     Tentang Streak &amp; Skor
                   </div>
                   <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
@@ -1200,7 +1200,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 <Compass size={18} strokeWidth={1.75} aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
+                <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
                   Panduan Awal Aplikasi
                 </div>
                 <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
@@ -1218,7 +1218,7 @@ export const AturView: React.FC<AturViewProps> = ({
         </div>
       </section>
 
-      <p className="font-mono text-[11px] text-center text-[#5F6368] dark:text-[#9AA0A6] pt-1 pb-2">
+      <p className="text-[11px] text-center text-[#5F6368] dark:text-[#9AA0A6] pt-1 pb-2">
         Mizany — Timbang Amal Harian · Gratis, tanpa iklan
       </p>
     </div>

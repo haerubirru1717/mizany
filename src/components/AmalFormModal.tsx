@@ -126,7 +126,7 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between gap-2 mb-4">
           <div>
-            <h3 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+            <h3 className="text-lg font-bold tracking-tight text-[#202124] dark:text-[#E8EAED]">
               {isEditing ? 'Ubah Target Harian' : 'Tambah Amal Baru'}
             </h3>
             <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
@@ -178,7 +178,7 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
                   required
                   value={target}
                   onChange={(e) => setTarget(e.target.value)}
-                  className="w-full px-3.5 py-3 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] font-mono text-base font-semibold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+                  className="w-full px-3.5 py-3 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-base font-semibold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export const AmalFormModal: React.FC<AmalFormModalProps> = ({
                         value={target}
                         onChange={(e) => setTarget(e.target.value)}
                         placeholder="1"
-                        className="w-full px-3 py-2.5 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] font-mono text-sm font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+                        className="w-full px-3 py-2.5 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-sm font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                       />
                     </div>
                     <div>

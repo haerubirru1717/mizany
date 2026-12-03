@@ -260,7 +260,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             <CalendarIcon size={18} strokeWidth={1.75} aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-white leading-snug">
+            <div className="text-sm font-bold text-white leading-snug">
               {headerGregorianLine}
             </div>
             <div
@@ -309,10 +309,10 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
           </button>
 
           <div className="text-center min-w-0 px-2">
-            <h1 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED] leading-tight">
+            <h1 className="text-lg font-bold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-tight">
               {GREGORIAN_MONTH_NAMES_ID[viewMonth]} {viewYear}
             </h1>
-            <p className="font-mono text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
+            <p className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
               {monthData?.hijriRangeLabel || 'Kalender Neo MABIMS'}
             </p>
           </div>
@@ -562,7 +562,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                   </button>
                 </div>
 
-                <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+                <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                   {recapData.daysCount > 0 ? `${recapData.daysCount} hari` : 'Belum masuk'}
                 </span>
               </div>
@@ -576,7 +576,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                   {/* Soft Google-Tinted 3-Column KPI Tiles */}
                   <div className="grid grid-cols-3 gap-2.5">
                     <div className="rounded-xl bg-[#E8F0FE]/60 dark:bg-[#222630] p-3 text-center">
-                      <div className="font-mono text-lg font-bold text-[#1967D2] dark:text-[#8AB4F8] tabular-nums leading-tight">
+                      <div className="text-lg font-bold text-[#1967D2] dark:text-[#8AB4F8] tabular-nums leading-tight">
                         {recapData.prayersTotal}
                         <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
                           /{recapData.prayersPossible}
@@ -588,7 +588,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                     </div>
 
                     <div className="rounded-xl bg-[#FEF7E0]/75 dark:bg-[#222630] p-3 text-center">
-                      <div className="font-mono text-lg font-bold text-[#B06000] dark:text-[#FDD663] tabular-nums leading-tight">
+                      <div className="text-lg font-bold text-[#B06000] dark:text-[#FDD663] tabular-nums leading-tight">
                         {recapData.activeDays}
                         <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
                           /{recapData.daysCount}
@@ -600,7 +600,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                     </div>
 
                     <div className="rounded-xl bg-[#E6F4EA]/75 dark:bg-[#222630] p-3 text-center">
-                      <div className="font-mono text-lg font-bold text-[#137333] dark:text-[#81C995] tabular-nums leading-tight">
+                      <div className="text-lg font-bold text-[#137333] dark:text-[#81C995] tabular-nums leading-tight">
                         {recapData.tilawahPages}
                       </div>
                       <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-1">
@@ -632,7 +632,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                               aria-label={`${bar.weekdayShort} ${bar.dayNum}: ${bar.prayerCount} dari 5 sholat (${bar.overallPercent}%)`}
                               className="flex flex-col items-center gap-1.5 h-full justify-end group cursor-pointer"
                             >
-                              <span className="font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+                              <span className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                                 {bar.prayerCount}
                               </span>
                               <div className="w-full max-w-[20px] flex-1 bg-[#F1F3F4] dark:bg-[#222630] rounded-lg overflow-hidden flex items-end">
@@ -686,7 +686,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                                 style={{ transform: `scaleX(${ratio})` }}
                               />
                             </div>
-                            <span className="w-12 text-right font-mono text-xs font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums shrink-0">
+                            <span className="w-12 text-right text-xs font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums shrink-0">
                               {done}/{recapData.daysCount}
                             </span>
                           </div>
@@ -713,7 +713,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                                 <span className="font-medium text-[#202124] dark:text-[#E8EAED] truncate">
                                   {stat.name}
                                 </span>
-                                <span className="font-mono text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] shrink-0 tabular-nums">
+                                <span className="text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] shrink-0 tabular-nums">
                                   {stat.summaryLabel}
                                 </span>
                               </div>
@@ -758,17 +758,17 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                         className="py-3.5 px-2 -mx-2 first:pt-1.5 last:pb-1.5 rounded-xl flex items-center gap-3 hover:bg-[#F8F9FA] dark:hover:bg-white/[0.03] transition-colors duration-150"
                       >
                         <div className="w-12 h-12 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 flex flex-col items-center justify-center shrink-0">
-                          <span className="font-mono text-[10px] font-medium uppercase text-[#5F6368] dark:text-[#9AA0A6] leading-none">
+                          <span className="text-[10px] font-medium uppercase text-[#5F6368] dark:text-[#9AA0A6] leading-none">
                             {GREGORIAN_MONTH_SHORT_ID[p.month]}
                           </span>
-                          <span className="font-mono text-sm font-bold text-[#1A73E8] dark:text-[#8AB4F8] leading-tight mt-0.5 tabular-nums">
+                          <span className="text-sm font-bold text-[#1A73E8] dark:text-[#8AB4F8] leading-tight mt-0.5 tabular-nums">
                             {p.day}
                           </span>
                         </div>
 
                         <div className="flex-1 min-w-0">
                           <div
-                            className={`text-sm font-medium leading-snug ${
+                            className={`text-sm font-semibold leading-snug ${
                               ev.isPast
                                 ? 'text-[#5F6368] dark:text-[#9AA0A6]'
                                 : 'text-[#202124] dark:text-[#E8EAED]'
@@ -782,7 +782,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                         </div>
 
                         <span
-                          className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-medium shrink-0 ${
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${
                             ev.isPast
                               ? 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#5F6368] dark:text-[#9AA0A6]'
                               : ev.daysLeft === 0
@@ -819,16 +819,16 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                     className="w-full py-3.5 px-2 -mx-2 first:pt-1.5 last:pb-1.5 flex items-center gap-3 text-left cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-white/[0.03] rounded-xl transition-colors duration-150"
                   >
                     <div className="w-12 h-12 rounded-xl bg-[#FEF7E0] dark:bg-[#F9AB00]/15 border border-[#FDE293] dark:border-[#F9AB00]/25 flex flex-col items-center justify-center shrink-0">
-                      <span className="font-mono text-[10px] font-medium uppercase text-[#8F4B00] dark:text-[#FDD663] leading-none">
+                      <span className="text-[10px] font-semibold uppercase text-[#8F4B00] dark:text-[#FDD663] leading-none">
                         {GREGORIAN_MONTH_SHORT_ID[d.gregorianMonth]}
                       </span>
-                      <span className="font-mono text-sm font-bold text-[#B06000] dark:text-[#FDD663] leading-tight mt-0.5 tabular-nums">
+                      <span className="text-sm font-bold text-[#B06000] dark:text-[#FDD663] leading-tight mt-0.5 tabular-nums">
                         {d.gregorianDay}
                       </span>
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED] leading-snug">
+                      <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED] leading-snug">
                         {d.fastingLabels.join(' · ')}
                       </div>
                       <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
@@ -846,7 +846,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
         </div>
       </div>
 
-      <p className="font-mono text-[11px] text-center text-[#5F6368] dark:text-[#9AA0A6]">
+      <p className="text-[11px] text-center text-[#5F6368] dark:text-[#9AA0A6]">
         Sumber resmi: Neo MABIMS · Kementerian Agama RI (mabims.dev)
       </p>
     </div>

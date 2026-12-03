@@ -69,9 +69,9 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
               <div className="w-8 h-8 rounded-full bg-[#1A73E8] text-white flex items-center justify-center font-bold text-sm">
                 M
               </div>
-              <span className="text-lg font-medium tracking-tight text-[#202124] dark:text-[#E8EAED]">Mizany</span>
+              <span className="text-lg font-bold tracking-tight text-[#202124] dark:text-[#E8EAED]">Mizany</span>
             </div>
-            <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">Timbang Amal</span>
+            <span className="text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6]">Timbang Amal</span>
           </div>
 
           {/* 3 Progress Segments */}
@@ -108,7 +108,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
             </div>
 
             <span
-              className="font-mono text-xs font-medium relative z-10"
+              className="text-xs font-semibold relative z-10"
               style={{ color: activeSky.secondaryTextColor }}
             >
               Langkah {currentSlide + 1} dari 3
@@ -116,7 +116,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
           </div>
 
           <div className="mt-8 text-center sm:text-left">
-            <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#202124] dark:text-[#E8EAED] leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#202124] dark:text-[#E8EAED] leading-tight">
               {slides[currentSlide].title}
             </h1>
             <p className="text-sm text-[#5F6368] dark:text-[#9AA0A6] mt-3 leading-relaxed">

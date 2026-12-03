@@ -78,11 +78,11 @@ export const PrayerRow: React.FC<PrayerRowProps> = ({
   return (
     <section aria-label="Jadwal sholat hari ini">
       <div className="flex items-baseline justify-between mb-3">
-        <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+        <h2 className="text-lg font-bold tracking-tight text-[#202124] dark:text-[#E8EAED]">
           Jadwal Sholat
         </h2>
         {city && (
-          <span className="font-mono text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6]">
+          <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
             {city}
           </span>
         )}
@@ -115,7 +115,7 @@ export const PrayerRow: React.FC<PrayerRowProps> = ({
               {p.name}
             </span>
             <span
-              className={`font-mono text-[13px] font-semibold tabular-nums mt-1 ${
+              className={`text-[13px] font-bold tabular-nums mt-1 ${
                 p.isNext ? 'text-white' : 'text-[#202124] dark:text-[#E8EAED]'
               }`}
             >

@@ -427,7 +427,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
           </button>
 
           <div className="flex items-center gap-2">
-            <div className="pointer-events-none px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-[#181B22]/90 backdrop-blur-md border border-[#4285F4]/25 dark:border-[#8AB4F8]/30 shadow-glass-sm font-mono text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums">
+            <div className="pointer-events-none px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-[#181B22]/90 backdrop-blur-md border border-[#4285F4]/25 dark:border-[#8AB4F8]/30 shadow-glass-sm text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums">
               Putaran ke-{rounds}
             </div>
 
@@ -596,7 +596,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                           onChange={(e) => setNewTarget(e.target.value)}
                           placeholder="Jumlah"
                           aria-label="Target jumlah dzikir"
-                          className="px-3 py-2 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] font-mono text-xs font-semibold text-[#202124] dark:text-[#E8EAED] text-center tabular-nums select-text focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+                          className="px-3 py-2 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-xs font-semibold text-[#202124] dark:text-[#E8EAED] text-center tabular-nums select-text focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                         />
                       </div>
 
@@ -626,7 +626,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                       setShowCustomTarget(false)
                       if (count >= t) setCount(0)
                     }}
-                    className={`min-h-[30px] px-2.5 py-0.5 rounded-full font-mono tabular-nums cursor-pointer transition-colors duration-150 ${
+                    className={`min-h-[30px] px-2.5 py-0.5 rounded-full tabular-nums cursor-pointer transition-colors duration-150 ${
                       target === t && !showCustomTarget
                         ? 'bg-[#1A73E8] text-white font-semibold'
                         : 'hover:text-[#202124] dark:hover:text-[#E8EAED]'
@@ -669,7 +669,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                   onChange={(e) => setCustomTargetInput(e.target.value)}
                   placeholder="Jumlah target, mis. 500"
                   aria-label="Target jumlah khusus"
-                  className="flex-1 px-3 py-2 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] font-mono text-sm font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums select-text focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
+                  className="flex-1 px-3 py-2 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-sm font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums select-text focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                 />
                 <button
                   type="submit"
@@ -693,7 +693,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
                 {activeDhikr.arabic}
               </div>
             )}
-            <div className="text-base font-medium text-[#202124] dark:text-[#E8EAED] mt-1">{activeDhikr.latin}</div>
+            <div className="text-base font-semibold text-[#202124] dark:text-[#E8EAED] mt-1">{activeDhikr.latin}</div>
             <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">{activeDhikr.meaning}</div>
           </div>
         )}
@@ -740,7 +740,7 @@ export const TasbihView: React.FC<TasbihViewProps> = ({ onBack }) => {
             <span className="text-6xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tracking-tight tabular-nums leading-none">
               {count}
             </span>
-            <span className="font-mono text-sm font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-2 tabular-nums">
+            <span className="text-sm font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-2 tabular-nums">
               / {target}
             </span>
           </div>

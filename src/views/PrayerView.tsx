@@ -95,10 +95,10 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
           <ArrowLeft size={18} strokeWidth={1.75} />
         </button>
         <div className="min-w-0">
-          <h1 className="text-xl font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight">
+          <h1 className="text-xl font-bold text-[#202124] dark:text-[#E8EAED] tracking-tight">
             Jadwal Sholat Lengkap
           </h1>
-          <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
             <MapPin size={13} strokeWidth={1.75} className="text-[#5F6368] dark:text-[#9AA0A6] shrink-0" aria-hidden="true" />
             <span className="truncate">{city}</span>
             <span aria-hidden="true">·</span>
@@ -118,13 +118,13 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
             {nextName} berikutnya
           </span>
           <p
-            className="text-xs font-normal mt-2"
+            className="text-xs font-medium mt-2"
             style={{ color: activeSky.secondaryTextColor }}
           >
             {nextRemaining}
           </p>
         </div>
-        <div className="relative z-10 font-mono text-3xl font-bold text-white tabular-nums tracking-[-0.025em] shrink-0">
+        <div className="relative z-10 text-3xl font-bold text-white tabular-nums tracking-[-0.025em] shrink-0">
           {nextTime}
         </div>
       </div>
@@ -139,7 +139,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
               </span>
               <span>Imsak</span>
             </div>
-            <div className="font-mono text-2xl font-bold text-[#202124] dark:text-[#E8EAED] tabular-nums mt-2">
+            <div className="text-2xl font-bold text-[#202124] dark:text-[#E8EAED] tabular-nums mt-2">
               {t?.imsak || '--:--'}
             </div>
             <p className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 tabular-nums">
@@ -155,7 +155,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
               </span>
               <span>Berbuka</span>
             </div>
-            <div className="font-mono text-2xl font-bold text-[#137333] dark:text-[#81C995] tabular-nums mt-2">
+            <div className="text-2xl font-bold text-[#137333] dark:text-[#81C995] tabular-nums mt-2">
               {t?.maghrib || '--:--'}
             </div>
             <p className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 tabular-nums">
@@ -194,31 +194,31 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className={`text-sm font-medium ${
+                    className={`text-sm font-semibold ${
                       isNext
-                        ? 'text-[#1967D2] dark:text-[#8AB4F8] font-semibold'
+                        ? 'text-[#1967D2] dark:text-[#8AB4F8] font-bold'
                         : 'text-[#202124] dark:text-[#E8EAED]'
                     }`}
                   >
                     {item.name}
                   </span>
                   {isNext && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-semibold">
                       Berikutnya
                     </span>
                   )}
                   {isRamadanImsak && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-semibold">
                       Sahur
                     </span>
                   )}
                   {ramadan?.isActive && item.id === 'maghrib' && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] text-[11px] font-semibold">
                       Berbuka
                     </span>
                   )}
                   {item.forbidden && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FCE8E6] dark:bg-[#EA4335]/15 border border-[#FAD2CF] dark:border-[#EA4335]/25 text-[#C5221F] dark:text-[#F28B82] text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FCE8E6] dark:bg-[#EA4335]/15 border border-[#FAD2CF] dark:border-[#EA4335]/25 text-[#C5221F] dark:text-[#F28B82] text-[11px] font-semibold">
                       Larangan Sholat
                     </span>
                   )}
@@ -228,7 +228,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
 
               <div className="flex items-center gap-2.5 shrink-0">
                 <div
-                  className={`font-mono text-[15px] font-semibold tabular-nums ${
+                  className={`text-[15px] font-bold tabular-nums ${
                     isNext
                       ? 'text-[#1967D2] dark:text-[#8AB4F8]'
                       : 'text-[#202124] dark:text-[#E8EAED]'
@@ -281,7 +281,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
               )}
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">Pengingat Waktu Sholat</h2>
+              <h2 className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">Pengingat Waktu Sholat</h2>
               <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
                 {isMasterActive
                   ? `${activeCount} dari ${totalReminderSlots} waktu aktif · ${formatLeadLabel(reminderSettings.leadMinutes)}`
