@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
-import { Plus, Minus, Bookmark, Link2, Check, ExternalLink, Moon, ArrowRight } from 'lucide-react'
+import { Plus, Minus, Bookmark, Link2, Check, ExternalLink, Moon } from 'lucide-react'
+import { MosqueSkyline } from '../components/MosqueSkyline'
+import { HeroSkyScene } from '../components/HeroSkyScene'
 import {
   SURAHS,
   TOTAL_MUSHAF_PAGES,
@@ -12,7 +14,7 @@ import {
   kemenagReaderUrl,
 } from '../data/quranMeta'
 import { computeKhatamPagesPerDay, type RamadanContext } from '../utils/ramadan'
-import { type SkyThemeSpec } from '../utils/skyTheme'
+import { SKY_THEMES, type SkyThemeSpec } from '../utils/skyTheme'
 
 interface QuranViewProps {
   dailyTarget: number
@@ -62,10 +64,12 @@ export const QuranView: React.FC<QuranViewProps> = ({
   last7Pages,
   linkedAmalName,
   ramadan,
+  skyTheme,
   onChangePagesToday,
   onChangeDailyTarget,
   onAddToChecklist,
 }) => {
+  const activeSky = skyTheme || SKY_THEMES.classic
   // ---------- Penanda terakhir dibaca ----------
   const [lastRead, setLastRead] = useState<LastRead | null>(null)
   const [ayahInput, setAyahInput] = useState('')
@@ -202,121 +206,127 @@ export const QuranView: React.FC<QuranViewProps> = ({
   const weekTotal = (last7Pages ?? []).reduce((sum, d) => sum + d.pages, 0)
   const weekMax = Math.max(dailyTarget, ...(last7Pages ?? []).map((d) => d.pages), 1)
 
-  const scrollToTilawah = () => {
-    document.getElementById('tilawah-section')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
-    <div className="pb-10">
-      {/* Pure White + .bg-dots GDG Editorial Hero */}
-      <section className="relative -mx-4 px-4 pt-24 pb-10 overflow-hidden" aria-label="Progres khatam Al-Qur'an">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-dots opacity-70 dark:opacity-45 z-0"
-        />
+    <div className="space-y-5 pb-28">
+      {/* Rich Living-Sky Khatam Progress Banner (Hybrid Signature + Frosted Glass) */}
+      <div
+        style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
+        className="relative overflow-hidden text-white p-5 rounded-2xl transition-[box-shadow] duration-500"
+      >
+        <HeroSkyScene theme={activeSky} compact />
+        <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-45">
+          <MosqueSkyline
+            className="w-full h-auto max-h-[84px]"
+            windowFill={activeSky.mosqueWindowFill}
+          />
+        </div>
 
-        <div className="relative z-10 flex flex-col items-start text-left">
-          {/* Announcement Pill */}
-          <div className="mb-7 inline-flex max-w-full items-center gap-2 rounded-full border border-[#4285F4]/25 dark:border-[#8AB4F8]/25 bg-white/90 dark:bg-[#181B22]/90 px-3 py-1.5 text-xs font-medium text-[#202124] dark:text-[#E8EAED]">
-            <span className="rounded-full bg-[#1A73E8] px-2.5 py-0.5 text-[11px] font-bold text-white shrink-0 tabular-nums">
-              {cycleComplete ? 'Khatam' : `Juz ${currentJuz}`}
-            </span>
-            <span className="font-mono tabular-nums truncate">
-              {displayPages}/{TOTAL_MUSHAF_PAGES} hal · {khatamCycle > 1 ? `Putaran ${khatamCycle} · ` : ''}{khatamPercent}%
+        <div className="relative z-10">
+          <h1 className="sr-only">Qur&apos;an &amp; Tilawah</h1>
+          <div className="flex items-baseline justify-between gap-2">
+            <div className="text-3xl font-bold text-white tabular-nums tracking-[-0.025em]">
+              {completedJuz}{' '}
+              <span
+                className="text-base font-normal"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                / 30 Juz
+              </span>
+            </div>
+            <span className="px-3 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white font-mono text-xs font-semibold tabular-nums">
+              {khatamCycle > 1 ? `Khatam ke-${khatamCycle} · ` : ''}
+              {khatamPercent}%
             </span>
           </div>
 
-          {/* Massive Left-Aligned Display Typography */}
-          <h1 className="text-[44px] sm:text-[50px] font-bold text-[#202124] dark:text-[#E8EAED] leading-[1.03] tracking-[-0.03em] mb-5 tabular-nums">
-            {completedJuz}
-            <br />
-            dari 30
-            <br />
-            <span className="text-[#4285F4] dark:text-[#8AB4F8]">Juz Khatam.</span>
-          </h1>
-
-          {/* Calm Light Lead Copy */}
-          <p className="text-[15px] text-[#5F6368] dark:text-[#9AA0A6] font-light leading-relaxed max-w-sm mb-6">
-            {cycleComplete ? (
-              'Alhamdulillah, 604 halaman Mushaf tuntas. Siap memulai putaran baru.'
-            ) : (
-              <>
-                {currentJuz < TOTAL_JUZ
-                  ? `${pagesLeftInJuz} halaman lagi menuju Juz ${currentJuz + 1}. `
-                  : `${pagesLeftInJuz} halaman lagi menuju khatam. `}
-                {daysToKhatam !== null
-                  ? `Perkiraan khatam ± ${daysToKhatam} hari dengan ${dailyTarget} hal/hari.`
-                  : ''}
-              </>
-            )}
+          <p
+            className="font-mono text-xs font-normal mt-1 tabular-nums"
+            style={{ color: activeSky.secondaryTextColor }}
+          >
+            {displayPages} dari {TOTAL_MUSHAF_PAGES} halaman Mushaf
           </p>
 
-          {/* 30-Segment Minimalist Juz Map directly on white */}
-          <div className="w-full mb-7">
-            <div
-              className="grid grid-cols-[repeat(30,minmax(0,1fr))] gap-[3px]"
-              role="img"
-              aria-label={`Peta Juz: ${Math.floor(completedJuz)} Juz selesai dari 30`}
-            >
-              {juzSegments.map((fill, i) => (
-                <div key={i} className="h-2 rounded-[2px] bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden">
-                  <div
-                    className="w-full h-full bg-[#4285F4] origin-left transition-transform duration-300"
-                    style={{ transform: `scaleX(${fill})` }}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="flex justify-between font-mono text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 tabular-nums">
-              <span>Juz 1</span>
-              <span>Juz 15</span>
-              <span>Juz 30</span>
-            </div>
+          {/* 30-segment Juz map */}
+          <div
+            className="grid grid-cols-[repeat(30,minmax(0,1fr))] gap-[3px] mt-4"
+            role="img"
+            aria-label={`Peta Juz: ${Math.floor(completedJuz)} Juz selesai dari 30`}
+          >
+            {juzSegments.map((fill, i) => (
+              <div key={i} className="h-2.5 rounded-[3px] bg-white/20 overflow-hidden">
+                <div
+                  className="w-full h-full bg-[#81C995] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{ transform: `scaleX(${fill})` }}
+                />
+              </div>
+            ))}
+          </div>
+          <div
+            className="flex justify-between font-mono text-[11px] font-medium mt-1.5 tabular-nums"
+            style={{ color: activeSky.secondaryTextColor }}
+          >
+            <span>Juz 1</span>
+            <span>Juz 15</span>
+            <span>Juz 30</span>
           </div>
 
-          {/* Two GDG Pill CTAs */}
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={scrollToTilawah}
-              className="min-h-[44px] px-6 py-3 rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium inline-flex items-center gap-2 transition-[background-color,transform] active:scale-[0.98] cursor-pointer"
-            >
-              <span>Catat Tilawah</span>
-              <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
-            </button>
-
-            <a
-              href={lastRead ? kemenagReaderUrl(lastRead.surah, lastRead.ayah) : 'https://quran.kemenag.go.id/'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] px-6 py-3 rounded-full bg-white dark:bg-[#181B22] text-[#202124] dark:text-[#E8EAED] border border-[#E5E7EB] dark:border-white/15 hover:bg-[#F8F9FA] dark:hover:bg-[#222630] text-sm font-medium inline-flex items-center gap-2 transition-colors"
-            >
-              <span>Buka Mushaf</span>
-              <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
-            </a>
+          {/* Position & khatam estimate — frosted glass over skyline for crisp readability */}
+          <div className="grid grid-cols-2 gap-2.5 mt-4">
+            <div className="rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-3.5 py-3">
+              <div
+                className="text-[11px] font-medium"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                Posisi sekarang
+              </div>
+              <div className="text-sm font-semibold text-white mt-0.5 tabular-nums">
+                {cycleComplete ? 'Khatam' : `Juz ${currentJuz}`}
+              </div>
+              <div
+                className="text-[11px] font-normal mt-0.5 tabular-nums"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                {cycleComplete
+                  ? 'Alhamdulillah, lanjut putaran baru'
+                  : currentJuz < TOTAL_JUZ
+                    ? `${pagesLeftInJuz} hal lagi ke Juz ${currentJuz + 1}`
+                    : `${pagesLeftInJuz} hal lagi menuju khatam`}
+              </div>
+            </div>
+            <div className="rounded-2xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] px-3.5 py-3">
+              <div
+                className="text-[11px] font-medium"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                Perkiraan khatam
+              </div>
+              <div className="text-sm font-semibold text-white mt-0.5 tabular-nums">
+                {cycleComplete ? 'Selesai' : daysToKhatam !== null ? `± ${daysToKhatam} hari lagi` : '–'}
+              </div>
+              <div
+                className="text-[11px] font-normal mt-0.5 tabular-nums"
+                style={{ color: activeSky.secondaryTextColor }}
+              >
+                {cycleComplete ? `${TOTAL_MUSHAF_PAGES} halaman tuntas` : `dengan ${dailyTarget} hal/hari`}
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Section 2: Tilawah Hari Ini (Open White Editorial Section) */}
-      <section
-        id="tilawah-section"
-        className="py-10 border-t border-[#F1F3F4] dark:border-white/[0.07]"
-        aria-label="Tilawah hari ini"
-      >
-        <div className="flex items-end justify-between gap-3 mb-5">
-          <h2 className="text-[32px] font-normal text-[#202124] dark:text-[#E8EAED] leading-[1.1] tracking-[-0.02em]">
-            Tilawah
-            <br />
-            Hari Ini
+      {/* Today's Tilawah Stepper */}
+      <div className="glass-card p-5">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+            Tilawah Hari Ini
           </h2>
-          <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums pb-1">
-            Target <strong className="text-[#202124] dark:text-[#E8EAED]">{dailyTarget} hal</strong> ({todayPercent}%)
+          <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+            Target <span className="text-[#1A73E8] dark:text-[#8AB4F8] font-semibold">{dailyTarget} hal</span> ({todayPercent}%)
           </span>
         </div>
 
         <div
-          className="w-full h-[3px] rounded-full bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden"
+          className="w-full h-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden mt-3"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
@@ -324,20 +334,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
           aria-label="Progres target tilawah hari ini"
         >
           <div
-            className={`w-full h-full rounded-full origin-left transition-transform duration-300 ${
+            className={`w-full h-full rounded-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               reachedTargetToday ? 'bg-[#34A853]' : 'bg-[#4285F4]'
             }`}
             style={{ transform: `scaleX(${todayPercent / 100})` }}
           />
         </div>
 
-        {/* Open Stepper */}
-        <div className="flex items-center justify-center gap-7 pt-8 pb-4">
+        <div className="flex items-center justify-center gap-6 pt-5 pb-3">
           <button
             type="button"
             onClick={() => onChangePagesToday(Math.max(0, pagesReadToday - 1))}
             disabled={pagesReadToday <= 0}
-            className="w-12 h-12 rounded-full border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#181B22] flex items-center justify-center text-[#202124] dark:text-[#E8EAED] hover:border-[#202124] dark:hover:border-white/40 disabled:opacity-30 active:scale-[0.97] transition-colors cursor-pointer"
+            className="w-12 h-12 rounded-full border border-[#E5E7EB] dark:border-white/10 bg-[#F8F9FA] dark:bg-[#222630] flex items-center justify-center text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] disabled:opacity-35 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             aria-label="Kurangi 1 halaman"
           >
             <Minus size={18} strokeWidth={1.75} />
@@ -357,19 +366,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   if (e.key === 'Escape') setEditingPages(false)
                 }}
                 aria-label="Jumlah halaman dibaca hari ini"
-                className="w-[96px] text-5xl font-bold text-[#202124] dark:text-[#E8EAED] tabular-nums leading-none text-center bg-[#F8F9FA] dark:bg-[#222630] rounded-xl py-1 border border-[#4285F4] focus:outline-none"
+                className="w-[96px] text-4xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums leading-none text-center bg-[#E8F0FE] dark:bg-[#222630] rounded-xl py-1 border border-[#D2E3FC] dark:border-[#8AB4F8]/40 focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30"
               />
             ) : (
               <button
                 type="button"
                 onClick={startEditPages}
-                className="text-5xl font-bold text-[#202124] dark:text-[#E8EAED] tabular-nums leading-none px-3 py-1 rounded-xl hover:bg-[#F8F9FA] dark:hover:bg-[#181B22] cursor-text transition-colors"
+                className="text-4xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums leading-none px-3 py-1 rounded-xl hover:bg-[#E8F0FE]/60 dark:hover:bg-[#222630] cursor-text transition-colors duration-150"
                 aria-label={`${pagesReadToday} halaman selesai. Ketuk untuk mengetik jumlah halaman`}
               >
                 {pagesReadToday}
               </button>
             )}
-            <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-2">
+            <div className="text-xs font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-1.5">
               {editingPages ? 'ketik lalu Enter' : 'halaman selesai'}
             </div>
           </div>
@@ -377,18 +386,18 @@ export const QuranView: React.FC<QuranViewProps> = ({
           <button
             type="button"
             onClick={() => onChangePagesToday(pagesReadToday + 1)}
-            className="w-12 h-12 rounded-full bg-[#202124] dark:bg-[#E8EAED] text-white dark:text-[#111317] flex items-center justify-center hover:opacity-90 active:scale-[0.97] transition-transform cursor-pointer"
+            className="w-12 h-12 rounded-full bg-[#1A73E8] text-white flex items-center justify-center hover:bg-[#1557B0] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             aria-label="Tambah 1 halaman"
           >
-            <Plus size={18} strokeWidth={2} />
+            <Plus size={18} strokeWidth={1.75} />
           </button>
         </div>
 
         <p
-          className={`text-center text-xs pb-6 ${
+          className={`text-center text-xs font-normal pb-4 ${
             reachedTargetToday
               ? 'text-[#137333] dark:text-[#81C995] font-medium'
-              : 'text-[#5F6368] dark:text-[#9AA0A6] font-light'
+              : 'text-[#5F6368] dark:text-[#9AA0A6]'
           }`}
         >
           {reachedTargetToday
@@ -398,19 +407,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
               : `Kurang ${dailyTarget - pagesReadToday} hal lagi`}
         </p>
 
-        {/* Quick Increment & Capai Target Pills */}
-        <div className="grid grid-cols-3 gap-2.5 pt-5 border-t border-[#F1F3F4] dark:border-white/[0.07]">
+        {/* Quick increment & safe target button — GDG full pills */}
+        <div className="grid grid-cols-3 gap-2 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07]">
           <button
             type="button"
             onClick={() => onChangePagesToday(pagesReadToday + 2)}
-            className="min-h-[42px] py-2 rounded-full bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-white/15 text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:border-[#202124] dark:hover:border-white/40 active:scale-[0.97] cursor-pointer transition-colors"
+            className="min-h-[40px] py-2 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] hover:border-[#DADCE0] active:scale-[0.97] cursor-pointer transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             +2 Hal
           </button>
           <button
             type="button"
             onClick={() => onChangePagesToday(pagesReadToday + 4)}
-            className="min-h-[42px] py-2 rounded-full bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-white/15 text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:border-[#202124] dark:hover:border-white/40 active:scale-[0.97] cursor-pointer transition-colors"
+            className="min-h-[40px] py-2 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] hover:border-[#DADCE0] active:scale-[0.97] cursor-pointer transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             +4 Hal
           </button>
@@ -418,10 +427,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
             type="button"
             onClick={() => onChangePagesToday(Math.max(pagesReadToday, dailyTarget))}
             disabled={reachedTargetToday}
-            className={`min-h-[42px] py-2 rounded-full text-xs font-medium inline-flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+            className={`min-h-[40px] py-2 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
               reachedTargetToday
                 ? 'bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] cursor-default'
-                : 'bg-[#1A73E8] text-white hover:bg-[#1557B0] active:scale-[0.97]'
+                : 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 active:scale-[0.97]'
             }`}
           >
             {reachedTargetToday && <Check size={14} strokeWidth={2} aria-hidden="true" />}
@@ -431,10 +440,8 @@ export const QuranView: React.FC<QuranViewProps> = ({
 
         {/* Inline daily target selector */}
         {onChangeDailyTarget && (
-          <div className="mt-5 pt-5 border-t border-[#F1F3F4] dark:border-white/[0.07] flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] shrink-0">
-              Target harian
-            </span>
+          <div className="mt-4 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07] flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] shrink-0">Target harian</span>
             <div className="flex items-center gap-1.5">
               {TARGET_PRESETS.map((preset) => (
                 <button
@@ -442,10 +449,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   type="button"
                   onClick={() => onChangeDailyTarget(preset)}
                   aria-pressed={dailyTarget === preset}
-                  className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-medium tabular-nums whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-medium tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                     dailyTarget === preset
-                      ? 'bg-[#202124] dark:bg-[#E8EAED] text-white dark:text-[#111317] font-semibold'
-                      : 'bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-white/15 text-[#5F6368] dark:text-[#9AA0A6] hover:border-[#202124]'
+                      ? 'bg-[#1A73E8] text-white font-semibold'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                   }`}
                 >
                   {preset} hal
@@ -465,7 +472,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   }}
                   placeholder="hal"
                   aria-label="Target harian khusus (halaman)"
-                  className="w-[56px] min-h-[34px] px-2 py-1 rounded-full font-mono text-xs font-semibold tabular-nums text-center text-[#202124] dark:text-[#E8EAED] bg-[#F8F9FA] dark:bg-[#222630] border border-[#4285F4] focus:outline-none"
+                  className="w-[56px] min-h-[32px] px-2 py-1 rounded-full font-mono text-xs font-semibold tabular-nums text-center text-[#1967D2] dark:text-[#8AB4F8] bg-[#E8F0FE] dark:bg-[#222630] border border-[#D2E3FC] dark:border-[#8AB4F8]/40 focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30"
                 />
               ) : (
                 <button
@@ -476,10 +483,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   }}
                   aria-pressed={isCustomTarget}
                   aria-label="Atur target harian sendiri"
-                  className={`min-h-[34px] px-3 py-1 rounded-full text-xs font-medium tabular-nums whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-medium tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                     isCustomTarget
-                      ? 'bg-[#202124] dark:bg-[#E8EAED] text-white dark:text-[#111317] font-semibold'
-                      : 'bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-white/15 text-[#5F6368] dark:text-[#9AA0A6] hover:border-[#202124]'
+                      ? 'bg-[#1A73E8] text-white font-semibold'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                   }`}
                 >
                   {isCustomTarget ? `${dailyTarget} hal` : 'Lain'}
@@ -491,13 +498,13 @@ export const QuranView: React.FC<QuranViewProps> = ({
 
         {/* Ramadan 30-day Khatam Pace Calculator */}
         {ramadan?.isActive && onChangeDailyTarget && (
-          <div className="mt-5 pt-5 border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-3">
+          <div className="mt-4 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
                 <Moon size={14} strokeWidth={1.75} className="text-[#5F6368] dark:text-[#9AA0A6]" aria-hidden="true" />
                 <span>Target Khatam Ramadan</span>
               </div>
-              <span className="font-mono text-[11px] text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+              <span className="font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                 Sisa {ramadan.daysRemaining} hari
               </span>
             </div>
@@ -506,9 +513,21 @@ export const QuranView: React.FC<QuranViewProps> = ({
               const remainingForKhatam = cycleComplete ? TOTAL_MUSHAF_PAGES : pagesToKhatam
               const chaseTarget = computeKhatamPagesPerDay(remainingForKhatam, ramadan.daysRemaining)
               const ramadanPlans = [
-                { key: 'chase', label: 'Sesuai sisa hari', pages: chaseTarget },
-                { key: '1x', label: '1× Khatam', pages: 20 },
-                { key: '2x', label: '2× Khatam', pages: 40 },
+                {
+                  key: 'chase',
+                  label: 'Sesuai sisa hari',
+                  pages: chaseTarget,
+                },
+                {
+                  key: '1x',
+                  label: '1× Khatam',
+                  pages: 20,
+                },
+                {
+                  key: '2x',
+                  label: '2× Khatam',
+                  pages: 40,
+                },
               ]
               return (
                 <div className="grid grid-cols-3 gap-2">
@@ -520,16 +539,16 @@ export const QuranView: React.FC<QuranViewProps> = ({
                         type="button"
                         onClick={() => onChangeDailyTarget(plan.pages)}
                         aria-pressed={active}
-                        className={`min-h-[50px] px-2 py-2 rounded-xl border text-center flex flex-col items-center justify-center transition-colors cursor-pointer ${
+                        className={`min-h-[48px] px-2 py-2 rounded-xl border text-center flex flex-col items-center justify-center transition-colors duration-150 cursor-pointer ${
                           active
-                            ? 'bg-[#202124] dark:bg-[#E8EAED] border-[#202124] dark:border-[#E8EAED] text-white dark:text-[#111317]'
-                            : 'bg-white dark:bg-[#181B22] border-[#E5E7EB] dark:border-white/10 text-[#202124] dark:text-[#E8EAED] hover:border-[#202124]/40'
+                            ? 'bg-[#1A73E8] border-[#1A73E8] text-white'
+                            : 'bg-[#F8F9FA] dark:bg-[#222630] border-[#E5E7EB] dark:border-white/10 text-[#202124] dark:text-[#E8EAED] hover:border-[#4285F4]/60 dark:hover:border-[#8AB4F8]/50'
                         }`}
                       >
                         <span className="text-[11px] font-medium leading-tight">{plan.label}</span>
                         <span
                           className={`font-mono text-xs font-semibold tabular-nums mt-0.5 ${
-                            active ? 'opacity-85' : 'text-[#5F6368] dark:text-[#9AA0A6]'
+                            active ? 'text-[#E8F0FE]' : 'text-[#1A73E8] dark:text-[#8AB4F8]'
                           }`}
                         >
                           {plan.pages} hal/hr
@@ -542,154 +561,127 @@ export const QuranView: React.FC<QuranViewProps> = ({
             })()}
           </div>
         )}
-      </section>
+      </div>
 
-      {/* Section 3: Terakhir Dibaca (Single GDG Flat Bordered Card) */}
-      <section
-        className="py-10 border-t border-[#F1F3F4] dark:border-white/[0.07]"
-        aria-label="Penanda terakhir dibaca"
-      >
-        <div className="mb-6">
-          <h2 className="text-[32px] font-normal text-[#202124] dark:text-[#E8EAED] leading-[1.1] tracking-[-0.02em]">
-            Terakhir
-            <br />
-            Dibaca
-          </h2>
-          <p className="text-sm text-[#5F6368] dark:text-[#9AA0A6] font-light mt-3 leading-relaxed">
-            {lastReadMeta
-              ? `${lastReadMeta.meaning} · ${lastReadMeta.ayahCount} ayat · ${lastReadMeta.place}`
-              : 'Tandai surat dan ayat terakhir agar mudah melanjutkan bacaan.'}
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-[#181B22] p-5">
-          <div className="flex items-center justify-between gap-2 mb-4">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#202124] dark:text-[#E8EAED]">
-              <div className="p-1.5 rounded-lg bg-[#F8F9FA] dark:bg-[#222630] text-[#3C4043] dark:text-[#BDC1C6]">
-                <Bookmark size={15} strokeWidth={1.75} aria-hidden="true" />
-              </div>
-              <span>Penanda Mushaf</span>
-            </div>
-            {lastReadLocation && (
-              <span className="px-2.5 py-0.5 rounded-full border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#222630] text-[#202124] dark:text-[#E8EAED] font-mono text-[11px] font-medium tabular-nums shrink-0">
-                Hal. {lastReadLocation.page} · Juz {lastReadLocation.juz}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-end gap-2.5">
-            <div className="flex-1 min-w-0">
-              <label
-                htmlFor="last-read-surah"
-                className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] block mb-1.5"
-              >
-                Surat
-              </label>
-              <select
-                id="last-read-surah"
-                value={lastRead?.surah ?? ''}
-                onChange={(e) => handleSelectSurah(e.target.value)}
-                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#111317] border border-[#E5E7EB] dark:border-white/15 text-sm font-medium text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8] cursor-pointer"
-              >
-                <option value="" disabled>
-                  Pilih surat…
-                </option>
-                {SURAHS.map((s) => (
-                  <option key={s.number} value={s.number}>
-                    {s.number}. {s.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="w-[84px] shrink-0">
-              <label
-                htmlFor="last-read-ayah"
-                className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] block mb-1.5"
-              >
-                Ayat
-              </label>
-              <input
-                id="last-read-ayah"
-                type="text"
-                inputMode="numeric"
-                value={ayahInput}
-                onChange={(e) => handleAyahChange(e.target.value)}
-                onBlur={handleAyahBlur}
-                disabled={!lastRead}
-                placeholder="–"
-                aria-describedby="last-read-ayah-range"
-                className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-[#111317] border border-[#E5E7EB] dark:border-white/15 font-mono text-sm font-semibold text-[#202124] dark:text-[#E8EAED] text-center tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8] disabled:opacity-50"
-              />
-            </div>
-          </div>
-          <p
-            id="last-read-ayah-range"
-            className="font-mono text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 text-right tabular-nums"
+      {/* Penanda Terakhir Dibaca */}
+      <div className="glass-card p-5">
+        <div className="flex items-center gap-3">
+          <div
+            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
+              lastRead
+                ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
+                : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6]'
+            }`}
           >
-            {lastReadMeta ? `Ayat 1–${lastReadMeta.ayahCount}` : ''}
-          </p>
-
-          {legacyNote && !lastRead && (
-            <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-1">
-              Catatan lama: <span className="font-semibold text-[#202124] dark:text-[#E8EAED]">{legacyNote}</span>
-            </p>
-          )}
-
-          <div className="mt-4 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07]">
-            {lastRead ? (
-              <a
-                href={kemenagReaderUrl(lastRead.surah, lastRead.ayah)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[44px] rounded-full bg-[#1A73E8] text-white text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-[#1557B0] active:scale-[0.98] transition-[background-color,transform]"
-              >
-                <span>
-                  Lanjut Baca · {lastReadMeta?.name} {lastRead.ayah}
-                </span>
-                <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span className="sr-only">(membuka Qur&apos;an Kemenag di tab baru)</span>
-              </a>
-            ) : (
-              <a
-                href="https://quran.kemenag.go.id/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[44px] rounded-full border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#222630] text-[#202124] dark:text-[#E8EAED] text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D] transition-colors"
-              >
-                <span>Buka Qur&apos;an Kemenag</span>
-                <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
-                <span className="sr-only">(tab baru)</span>
-              </a>
-            )}
-            <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] text-center mt-2.5">
-              Mushaf resmi Kementerian Agama RI (quran.kemenag.go.id)
+            <Bookmark size={18} strokeWidth={1.75} aria-hidden="true" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+              Terakhir Dibaca
+            </h2>
+            <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
+              {lastReadMeta
+                ? `${lastReadMeta.meaning} · ${lastReadMeta.ayahCount} ayat · ${lastReadMeta.place}`
+                : 'Tandai surat & ayat terakhir yang kamu baca'}
             </p>
           </div>
+          {lastReadLocation && (
+            <span className="px-2.5 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] font-mono text-[11px] font-semibold tabular-nums shrink-0">
+              Hal. {lastReadLocation.page} · Juz {lastReadLocation.juz}
+            </span>
+          )}
         </div>
-      </section>
 
-      {/* Section 4: 7 Hari Terakhir (Open White Bar Chart) */}
+        <div className="flex items-end gap-2.5 mt-4">
+          <div className="flex-1 min-w-0">
+            <label htmlFor="last-read-surah" className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] block mb-1">
+              Surat
+            </label>
+            <select
+              id="last-read-surah"
+              value={lastRead?.surah ?? ''}
+              onChange={(e) => handleSelectSurah(e.target.value)}
+              className="w-full min-h-[44px] px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/15 text-sm font-medium text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8] focus:ring-2 focus:ring-[#1A73E8]/20 cursor-pointer"
+            >
+              <option value="" disabled>
+                Pilih surat…
+              </option>
+              {SURAHS.map((s) => (
+                <option key={s.number} value={s.number}>
+                  {s.number}. {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="w-[84px] shrink-0">
+            <label htmlFor="last-read-ayah" className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] block mb-1">
+              Ayat
+            </label>
+            <input
+              id="last-read-ayah"
+              type="text"
+              inputMode="numeric"
+              value={ayahInput}
+              onChange={(e) => handleAyahChange(e.target.value)}
+              onBlur={handleAyahBlur}
+              disabled={!lastRead}
+              placeholder="–"
+              aria-describedby="last-read-ayah-range"
+              className="w-full min-h-[44px] px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/15 font-mono text-sm font-semibold text-[#202124] dark:text-[#E8EAED] text-center tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8] focus:ring-2 focus:ring-[#1A73E8]/20 disabled:opacity-50"
+            />
+          </div>
+        </div>
+        <p id="last-read-ayah-range" className="font-mono text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 text-right tabular-nums">
+          {lastReadMeta ? `Ayat 1–${lastReadMeta.ayahCount}` : ''}
+        </p>
+
+        {legacyNote && !lastRead && (
+          <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-1">
+            Catatan lama: <span className="font-semibold text-[#3C4043] dark:text-[#BDC1C6]">{legacyNote}</span>
+          </p>
+        )}
+
+        {lastRead ? (
+          <a
+            href={kemenagReaderUrl(lastRead.surah, lastRead.ayah)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 w-full min-h-[44px] rounded-full bg-[#1A73E8] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1557B0] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            Lanjut Baca · {lastReadMeta?.name} {lastRead.ayah}
+            <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span className="sr-only">(membuka Qur&apos;an Kemenag di tab baru)</span>
+          </a>
+        ) : (
+          <a
+            href="https://quran.kemenag.go.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 w-full min-h-[44px] rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 transition-colors duration-150"
+          >
+            Buka Qur&apos;an Kemenag
+            <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span className="sr-only">(tab baru)</span>
+          </a>
+        )}
+        <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] text-center mt-2">
+          Bacaan dibuka di Qur&apos;an Kemenag, mushaf resmi Kementerian Agama RI
+        </p>
+      </div>
+
+      {/* 7 hari terakhir + checklist link status */}
       {last7Pages && last7Pages.length > 0 && (
-        <section
-          className="py-10 border-t border-[#F1F3F4] dark:border-white/[0.07]"
-          aria-label="Riwayat tilawah 7 hari terakhir"
-        >
-          <div className="flex items-end justify-between gap-3 mb-7">
-            <h2 className="text-[32px] font-normal text-[#202124] dark:text-[#E8EAED] leading-[1.1] tracking-[-0.02em]">
-              7 Hari
-              <br />
-              Terakhir
+        <div className="glass-card p-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+              7 Hari Terakhir
             </h2>
-            <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums pb-1">
-              Total <strong className="text-[#202124] dark:text-[#E8EAED]">{weekTotal} hal</strong>
+            <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+              Total <span className="text-[#1A73E8] dark:text-[#8AB4F8] font-semibold">{weekTotal} hal</span>
             </span>
           </div>
 
-          <div
-            className="grid grid-cols-7 gap-2.5"
-            role="list"
-            aria-label="Halaman dibaca 7 hari terakhir"
-          >
+          <div className="grid grid-cols-7 gap-2 mt-4" role="list" aria-label="Halaman dibaca 7 hari terakhir">
             {last7Pages.map((day, i) => {
               const isToday = i === last7Pages.length - 1
               const reached = day.pages >= dailyTarget && day.pages > 0
@@ -701,29 +693,22 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   key={day.iso}
                   role="listitem"
                   aria-label={`${isToday ? 'Hari ini' : label}: ${day.pages} halaman`}
-                  className="flex flex-col items-center gap-2"
+                  className="flex flex-col items-center gap-1.5"
                 >
                   <span
                     className={`font-mono text-[11px] font-medium tabular-nums ${
                       day.pages > 0
-                        ? 'text-[#202124] dark:text-[#E8EAED]'
+                        ? 'text-[#3C4043] dark:text-[#BDC1C6]'
                         : 'text-[#70757A] dark:text-[#80868B]'
                     }`}
                     aria-hidden="true"
                   >
                     {day.pages}
                   </span>
-                  <div
-                    className="w-full h-20 rounded-lg bg-[#F8F9FA] dark:bg-[#181B22] border border-[#F1F3F4] dark:border-white/[0.07] flex items-end overflow-hidden"
-                    aria-hidden="true"
-                  >
+                  <div className="w-full h-16 rounded-lg bg-[#F1F3F4] dark:bg-[#222630] flex items-end overflow-hidden" aria-hidden="true">
                     <div
-                      className={`w-full rounded-t-md transition-[height] duration-300 ${
-                        reached
-                          ? 'bg-[#34A853]'
-                          : isToday
-                            ? 'bg-[#4285F4]'
-                            : 'bg-[#202124] dark:bg-[#E8EAED]'
+                      className={`w-full rounded-lg transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        reached ? 'bg-[#34A853]' : 'bg-[#4285F4]'
                       }`}
                       style={{ height: `${height}%` }}
                     />
@@ -743,15 +728,12 @@ export const QuranView: React.FC<QuranViewProps> = ({
             })}
           </div>
 
-          <div className="mt-7 pt-5 border-t border-[#F1F3F4] dark:border-white/[0.07]">
+          <div className="mt-4 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07]">
             {linkedAmalName ? (
-              <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
-                <Link2 size={14} strokeWidth={1.75} className="shrink-0 text-[#137333] dark:text-[#81C995]" aria-hidden="true" />
+              <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#137333] dark:text-[#81C995]">
+                <Link2 size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
                 <span>
-                  Tercatat otomatis ke checklist:{' '}
-                  <strong className="font-semibold text-[#202124] dark:text-[#E8EAED]">
-                    {linkedAmalName}
-                  </strong>
+                  Tercatat otomatis ke checklist: <strong className="font-semibold">{linkedAmalName}</strong>
                 </span>
               </div>
             ) : (
@@ -763,7 +745,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   <button
                     type="button"
                     onClick={onAddToChecklist}
-                    className="min-h-[38px] px-4 py-1.5 rounded-full border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#181B22] text-[#202124] dark:text-[#E8EAED] text-xs font-medium hover:border-[#202124] shrink-0 cursor-pointer transition-colors"
+                    className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-xs font-semibold hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 shrink-0 cursor-pointer transition-colors duration-150"
                   >
                     + Checklist
                   </button>
@@ -771,7 +753,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
               </div>
             )}
           </div>
-        </section>
+        </div>
       )}
     </div>
   )

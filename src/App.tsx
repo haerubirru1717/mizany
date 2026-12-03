@@ -8,13 +8,12 @@ import {
   DailyLogEntry,
   DailyLogsByDate,
 } from './types'
-import { HeroPrayer, LivingSkySpotlightCard } from './components/HeroPrayer'
+import { HeroPrayer } from './components/HeroPrayer'
 import { PrayerRow } from './components/PrayerRow'
 import { QuickActions } from './components/QuickActions'
 import { AmalChecklist } from './components/AmalChecklist'
 import { AmalFormModal } from './components/AmalFormModal'
 import { BottomNav } from './components/BottomNav'
-import { TopBar } from './components/TopBar'
 import { QuranView } from './views/QuranView'
 import { TasbihView } from './views/TasbihView'
 import { KalenderView } from './views/KalenderView'
@@ -1097,14 +1096,20 @@ export default function App() {
     document.documentElement.classList.toggle('dark', isDark)
     const themeColorMeta = document.querySelector('meta[name="theme-color"]')
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#111317' : '#FFFFFF')
+      themeColorMeta.setAttribute('content', isDark ? '#111317' : '#1A73E8')
     }
   }, [isDark])
 
   const reminderActiveCount = countActiveReminderPrayers(reminderSettings, ramadan.isActive)
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#111317] relative">
+    <div className="min-h-screen bg-transparent relative">
+      {/* Masked GDG Editorial dot-grid canvas accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[380px] bg-dots opacity-85 dark:opacity-50 z-0"
+      />
+
       {/* Onboarding Overlay */}
       {showOnboarding && (
         <Onboarding skyTheme={activeSkyTheme} onComplete={handleCompleteOnboarding} />
@@ -1139,15 +1144,25 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-[calc(72px+env(safe-area-inset-top))] inset-x-0 z-50 px-4 pointer-events-none"
+          className="fixed top-[calc(12px+env(safe-area-inset-top))] inset-x-0 z-50 px-4 pointer-events-none"
         >
-          <div className="max-w-md mx-auto pointer-events-auto rounded-2xl bg-[#202124] dark:bg-[#181B22] text-white p-4 shadow-floating border border-white/10 flex items-start gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-              <BellRing size={17} className="text-[#8AB4F8]" aria-hidden="true" />
+          <div
+            style={{ background: activeSkyTheme.gradient }}
+            className="max-w-md mx-auto pointer-events-auto rounded-2xl text-white p-4 shadow-[0_12px_32px_rgba(15,80,189,0.35)] border border-white/20 flex items-start gap-3"
+          >
+            <div className="w-9 h-9 rounded-xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] flex items-center justify-center shrink-0">
+              <BellRing
+                size={18}
+                style={{ color: activeSkyTheme.accentTextColor }}
+                aria-hidden="true"
+              />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-sm font-semibold leading-snug">{activeReminderAlert.title}</div>
-              <p className="text-xs text-[#BDC1C6] mt-0.5 leading-relaxed">
+              <div className="text-sm font-bold leading-snug">{activeReminderAlert.title}</div>
+              <p
+                className="text-xs mt-0.5 leading-relaxed"
+                style={{ color: activeSkyTheme.secondaryTextColor }}
+              >
                 {activeReminderAlert.body}
               </p>
             </div>
@@ -1163,29 +1178,16 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Pill Header — GDG Cloud Jakarta Navbar pattern */}
-      {!showOnboarding && activeTab !== 'tasbih' && (
-        <TopBar
-          activeTab={activeTab}
-          city={city}
-          reminderEnabled={reminderSettings.enabled}
-          reminderActiveCount={reminderActiveCount}
-          onSelectTab={(tab) => setActiveTab(tab)}
-          onToggleReminder={() => void handleToggleMasterReminder(true)}
-          onBack={() => setActiveTab('beranda')}
-        />
-      )}
-
       {/* Full-Screen Tasbih Canvas (mounted outside .view-enter transform so fixed inset-0 covers 100% viewport) */}
       {!showOnboarding && activeTab === 'tasbih' && <TasbihView onBack={() => setActiveTab('beranda')} />}
 
       {/* Main Container */}
       {!showOnboarding && activeTab !== 'tasbih' && (
-        <main className="max-w-md mx-auto min-h-screen px-4 pt-[env(safe-area-inset-top)] pb-28 relative z-10">
+        <main className="max-w-md mx-auto min-h-screen px-4 pt-[calc(12px+env(safe-area-inset-top))] pb-28 relative z-10">
           <div key={activeTab} className="view-enter">
             {/* VIEW: BERANDA */}
             {activeTab === 'beranda' && (
-              <div>
+              <div className="space-y-5">
                 <HeroPrayer
                   city={city}
                   gregorianDate={prayerSchedule?.gregorianDate}
@@ -1208,54 +1210,24 @@ export default function App() {
                   onRetryPrayer={() => setPrayerRetryTick((t) => t + 1)}
                   onOpenPrayerDetail={() => setActiveTab('prayer')}
                   onOpenCalendar={() => setActiveTab('kalender')}
-                  onScrollToChecklist={() => scrollToSection('checklist-section')}
                 />
 
-                {/* Section: Waktu Sholat — GDG "Upcoming Events" DevFest Highlight Card + Flat Strip */}
-                <section
-                  className="py-10 border-t border-[#F1F3F4] dark:border-white/[0.07]"
-                  aria-label="Waktu sholat hari ini"
-                >
-                  <div className="mb-6">
-                    <h2 className="text-[32px] font-normal text-[#202124] dark:text-[#E8EAED] leading-[1.1] tracking-[-0.02em]">
-                      Waktu
-                      <br />
-                      Sholat
-                    </h2>
-                    <p className="text-sm text-[#5F6368] dark:text-[#9AA0A6] font-light mt-3 leading-relaxed">
-                      Jadwal resmi Bimas Islam Kemenag RI untuk {city}.
-                    </p>
-                  </div>
+                <QuickActions
+                  streakDays={streakDays}
+                  last7DaysActive={last7DaysActive}
+                  onNavigate={(tab) => setActiveTab(tab)}
+                  onScrollToChecklist={() => scrollToSection('checklist-section')}
+                  onOpenStreak={() => {
+                    setStreakModalSource('general')
+                    setShowStreakModal(true)
+                  }}
+                />
 
-                  <div className="space-y-4">
-                    <LivingSkySpotlightCard
-                      city={city}
-                      gregorianDate={prayerSchedule?.gregorianDate}
-                      currentTime={prayerSchedule?.currentTime}
-                      tzLabel={prayerSchedule?.tzLabel}
-                      arcProgress={prayerSchedule?.arcProgress}
-                      currentPrayerName={prayerSchedule?.currentPrayer?.name}
-                      currentPrayerTime={prayerSchedule?.currentPrayer?.time}
-                      nextPrayerName={prayerSchedule?.nextPrayer?.name}
-                      nextPrayerTime={prayerSchedule?.nextPrayer?.time}
-                      remainingTime={prayerSchedule?.nextPrayer?.remaining}
-                      hijriData={hijriData}
-                      prayerLoadFailed={prayerLoadFailed}
-                      ramadan={ramadan}
-                      ramadanPhase={ramadanPhase}
-                      skyTheme={activeSkyTheme}
-                      onRetryPrayer={() => setPrayerRetryTick((t) => t + 1)}
-                      onOpenPrayerDetail={() => setActiveTab('prayer')}
-                      onOpenCalendar={() => setActiveTab('kalender')}
-                    />
-
-                    <PrayerRow
-                      city={city}
-                      prayers={prayerSchedule?.prayers}
-                      onSelectPrayer={() => setActiveTab('prayer')}
-                    />
-                  </div>
-                </section>
+                <PrayerRow
+                  city={city}
+                  prayers={prayerSchedule?.prayers}
+                  onSelectPrayer={() => setActiveTab('prayer')}
+                />
 
                 <AmalChecklist
                   items={hydratedItems}
@@ -1271,25 +1243,6 @@ export default function App() {
                   onUpdateValue={handleUpdateValue}
                   onOpenAddAmal={handleOpenAddAmal}
                 />
-
-                <QuickActions
-                  streakDays={streakDays}
-                  last7DaysActive={last7DaysActive}
-                  pagesReadToday={pagesReadToday}
-                  dailyQuranTarget={effectiveQuranTarget}
-                  onNavigate={(tab) => setActiveTab(tab)}
-                  onScrollToChecklist={() => scrollToSection('checklist-section')}
-                  onOpenStreak={() => {
-                    setStreakModalSource('general')
-                    setShowStreakModal(true)
-                  }}
-                />
-
-                {/* Minimal GDG Editorial Footer */}
-                <footer className="pt-8 pb-4 border-t border-[#F1F3F4] dark:border-white/[0.07] text-xs text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-between gap-2">
-                  <span>Mizany · Timbang Amal</span>
-                  <span className="font-mono text-[11px]">Kemenag RI · Neo MABIMS</span>
-                </footer>
               </div>
             )}
 

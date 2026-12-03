@@ -211,11 +211,11 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
                     {dayLabels[idx]}
                   </span>
                   <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${
+                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-150 ${
                       active
                         ? isToday
-                          ? 'bg-[#4285F4] text-white streak-check-pop'
-                          : 'bg-[#202124] dark:bg-[#E8EAED] text-white dark:text-[#111317]'
+                          ? 'bg-[#1A73E8] text-white streak-check-pop'
+                          : 'bg-[#1A73E8] text-white'
                         : isToday
                         ? 'border-2 border-dashed border-[#4285F4]/55 dark:border-[#8AB4F8]/50 bg-white dark:bg-[#181B22]'
                         : 'bg-[#F1F3F4] dark:bg-[#222630]'

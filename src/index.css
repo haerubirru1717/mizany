@@ -92,25 +92,25 @@ html.dark :focus-visible {
   font-family: "Noto Naskh Arabic", serif;
 }
 
-/* GDG Cloud Jakarta exact masked dot-grid canvas texture */
+/* GDG Editorial masked dot-grid canvas texture */
 .bg-dots {
-  background-image: radial-gradient(#E5E7EB 2px, transparent 2px);
+  background-image: radial-gradient(#E5E7EB 1.5px, transparent 1.5px);
   background-size: 24px 24px;
-  -webkit-mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 68%, transparent 100%);
 }
 
 html.dark .bg-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 2px, transparent 2px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
 }
 
 .bg-dots-card {
-  background-image: radial-gradient(#D1D5DB 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
+  background-image: radial-gradient(#D1D5DB 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
 }
 
 html.dark .bg-dots-card {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.25px, transparent 1.25px);
 }
 
 /* GDG Editorial animated 2px inline link underline */
@@ -127,7 +127,7 @@ html.dark .bg-dots-card {
   height: 2px;
   background-color: currentColor;
   border-radius: 9999px;
-  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) {
@@ -136,39 +136,31 @@ html.dark .bg-dots-card {
   }
 }
 
-/* GDG Cloud Jakarta flat bordered card surface (zero shadow at rest, quiet shadow only on hover) */
+/* Editorial crisp bordered card surface (GDG Cloud Jakarta DNA) */
 .glass-card {
   background: #FFFFFF;
   border: 1px solid #E5E7EB;
-  border-radius: 12px;
-  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+  box-shadow: 0 2px 8px rgba(32, 33, 36, 0.04);
+  border-radius: 16px;
 }
 
 html.dark .glass-card {
   background: #181B22;
   border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .glass-card-sm {
   background: #FFFFFF;
   border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 4px rgba(32, 33, 36, 0.04);
   border-radius: 12px;
-  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
 }
 
 html.dark .glass-card-sm {
   background: #181B22;
   border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.gdg-card-interactive:hover {
-  border-color: #D1D5DB;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-html.dark .gdg-card-interactive:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 html.dark .shadow-floating {
