@@ -187,46 +187,46 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                 type="button"
                 onClick={() => handleShiftDay(-1)}
                 disabled={!canGoBack}
-                className="w-9 h-9 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47] disabled:opacity-30 flex items-center justify-center text-[#101828] dark:text-[#F1F5F9] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="w-8 h-8 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] disabled:opacity-30 flex items-center justify-center text-[#202124] dark:text-[#E8EAED] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 aria-label="Lihat hari sebelumnya"
                 title="Hari sebelumnya"
               >
-                <ChevronLeft size={16} strokeWidth={1.75} />
+                <ChevronLeft size={15} strokeWidth={1.75} />
               </button>
               <button
                 type="button"
                 onClick={() => handleShiftDay(1)}
                 disabled={!canGoForward}
-                className="w-9 h-9 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47] disabled:opacity-30 flex items-center justify-center text-[#101828] dark:text-[#F1F5F9] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="w-8 h-8 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] disabled:opacity-30 flex items-center justify-center text-[#202124] dark:text-[#E8EAED] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 aria-label="Lihat hari berikutnya"
                 title="Hari berikutnya"
               >
-                <ChevronRight size={16} strokeWidth={1.75} />
+                <ChevronRight size={15} strokeWidth={1.75} />
               </button>
             </div>
-            <h2 className="text-base font-semibold text-[#101828] dark:text-[#F1F5F9] truncate">
+            <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED] truncate">
               {dateMeta.title}
             </h2>
           </div>
 
-          <span className="text-xs font-semibold text-[#0F50BD] dark:text-[#60A5FA] shrink-0 tabular-nums">
+          <span className="font-mono text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] shrink-0 tabular-nums">
             {headerStatusText}
           </span>
         </div>
 
-        {/* Solid Accent Progress Bar (GPU-composited scaleX) */}
-        <div className="w-full h-2 rounded-full bg-[#EEF2F6] dark:bg-[#1B2336] overflow-hidden mt-3">
+        {/* Solid Google Blue Progress Bar (GPU-composited scaleX) */}
+        <div className="w-full h-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden mt-3">
           <div
-            className="w-full h-full bg-[#0F50BD] dark:bg-[#3B82F6] rounded-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="w-full h-full bg-[#4285F4] rounded-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ transform: `scaleX(${progressPercent / 100})` }}
           />
         </div>
 
         {/* Calm indicator strip when editing a past date */}
         {dateMeta.isPast && (
-          <div className="mt-3 px-3 py-2 rounded-xl bg-[#FFFBEB] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#F59E0B]/25 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-normal text-[#92400E] dark:text-[#FDE68A] min-w-0">
-              <History size={16} strokeWidth={1.75} className="shrink-0 text-[#B45309] dark:text-[#FBBF24]" aria-hidden="true" />
+          <div className="mt-3 px-3 py-2 rounded-xl bg-[#FEF7E0] dark:bg-[#F9AB00]/15 border border-[#FDE293] dark:border-[#F9AB00]/25 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-normal text-[#8F4B00] dark:text-[#FDD663] min-w-0">
+              <History size={16} strokeWidth={1.75} className="shrink-0 text-[#B06000] dark:text-[#FDD663]" aria-hidden="true" />
               <span className="truncate">
                 Koreksi riwayat · <strong className="font-semibold">{dateMeta.subtitle}</strong>
               </span>
@@ -237,7 +237,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                 setExpandedItemId(null)
                 onChangeDate(todayIso)
               }}
-              className="px-3 py-1.5 rounded-lg bg-[#0F50BD] dark:bg-[#2563EB] text-white text-[11px] font-semibold hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] cursor-pointer shrink-0 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="px-3 py-1.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-semibold hover:bg-[#1557B0] cursor-pointer shrink-0 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
               Ke Hari Ini
             </button>
@@ -245,8 +245,8 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
         )}
       </div>
 
-      {/* Flat divider-separated list of deeds (zero nested cards, unified icon column) */}
-      <div className="divide-y divide-[#EEF2F6] dark:divide-white/[0.07] border-t border-[#EEF2F6] dark:border-white/[0.07]">
+      {/* Flat divider-separated list of deeds (GDG Event History editorial rhythm) */}
+      <div className="divide-y divide-[#F1F3F4] dark:divide-white/[0.07] border-t border-[#F1F3F4] dark:border-white/[0.07]">
         {items.map((item) => {
           const isDone = isItemComplete(item)
 
@@ -265,15 +265,15 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
               <div
                 key={item.id}
                 className={`px-4 py-4 transition-colors duration-150 ${
-                  isDone ? 'bg-[#F5F9FF] dark:bg-[#2563EB]/10' : 'bg-white dark:bg-transparent'
+                  isDone ? 'bg-[#E8F0FE]/45 dark:bg-[#4285F4]/10' : 'bg-white dark:bg-transparent'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                       isDone
-                        ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#60A5FA]'
-                        : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8]'
+                        ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
+                        : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6]'
                     }`}
                   >
                     {renderIcon(item.icon)}
@@ -282,31 +282,31 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-sm font-semibold leading-tight ${
-                          isDone ? 'text-[#0F50BD] dark:text-[#60A5FA]' : 'text-[#101828] dark:text-[#F1F5F9]'
+                        className={`text-sm font-medium leading-tight ${
+                          isDone ? 'text-[#1967D2] dark:text-[#8AB4F8]' : 'text-[#202124] dark:text-[#E8EAED]'
                         }`}
                       >
                         {item.name}
                       </span>
-                      <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] shrink-0">
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-[#222630] text-[#5F6368] dark:text-[#9AA0A6] shrink-0">
                         Wajib
                       </span>
                     </div>
                     {item.note && (
-                      <p className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">{item.note}</p>
+                      <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">{item.note}</p>
                     )}
                   </div>
 
                   <span
-                    className={`text-xs font-semibold shrink-0 tabular-nums ${
-                      isDone ? 'text-[#0F50BD] dark:text-[#60A5FA]' : 'text-[#475467] dark:text-[#94A3B8]'
+                    className={`font-mono text-xs font-semibold shrink-0 tabular-nums ${
+                      isDone ? 'text-[#1967D2] dark:text-[#8AB4F8]' : 'text-[#5F6368] dark:text-[#9AA0A6]'
                     }`}
                   >
                     {prayersDoneCount}/5
                   </span>
                 </div>
 
-                {/* 5 individual prayer toggle buttons (>= 11px text, solid quiet active fill) */}
+                {/* 5 individual prayer toggle buttons (>= 11px text, solid Google Blue active fill) */}
                 <div className="grid grid-cols-5 gap-1.5 mt-3">
                   {MANDATORY_PRAYERS.map((p) => {
                     const checked = Boolean(checks[p.key])
@@ -318,15 +318,15 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         aria-pressed={checked}
                         className={`min-h-[56px] py-2 px-1 rounded-xl border text-center flex flex-col items-center justify-center gap-1.5 transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer active:scale-[0.97] ${
                           checked
-                            ? 'bg-[#0F50BD] dark:bg-[#2563EB] border-[#0F50BD] dark:border-[#2563EB] text-white'
-                            : 'bg-[#F8FAFC] dark:bg-[#1B2336] border-[#E2E8F0] dark:border-white/10 text-[#334155] dark:text-[#CBD5E1] hover:border-[#0F50BD]/40 dark:hover:border-[#60A5FA]/50 hover:text-[#101828] dark:hover:text-white'
+                            ? 'bg-[#1A73E8] border-[#1A73E8] text-white'
+                            : 'bg-[#F8F9FA] dark:bg-[#222630] border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:border-[#4285F4]/60 dark:hover:border-[#8AB4F8]/50 hover:text-[#202124] dark:hover:text-white'
                         }`}
                       >
                         <span
                           className={`w-4 h-4 rounded-full flex items-center justify-center ${
                             checked
                               ? 'bg-white/25 text-white'
-                              : 'border border-[#CBD5E1] dark:border-white/25 bg-white dark:bg-[#121826]'
+                              : 'border border-[#BDC1C6] dark:border-white/25 bg-white dark:bg-[#181B22]'
                           }`}
                         >
                           {checked && <Check size={11} strokeWidth={2.5} />}
@@ -358,7 +358,9 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
             <div
               key={item.id}
               className={`px-4 py-4 transition-colors duration-150 ${
-                isDone ? 'bg-[#F5F9FF] dark:bg-[#2563EB]/10' : 'bg-white dark:bg-transparent'
+                isDone
+                  ? 'bg-[#E8F0FE]/45 dark:bg-[#4285F4]/10'
+                  : 'bg-white dark:bg-transparent hover:bg-[#F8F9FA]/70 dark:hover:bg-white/[0.02]'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -366,8 +368,8 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                     isDone
-                      ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#60A5FA]'
-                      : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8]'
+                      ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6]'
                   }`}
                 >
                   {renderIcon(item.icon)}
@@ -377,20 +379,20 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-sm font-semibold leading-tight truncate ${
-                        isDone ? 'text-[#0F50BD] dark:text-[#60A5FA]' : 'text-[#101828] dark:text-[#F1F5F9]'
+                      className={`text-sm font-medium leading-tight truncate ${
+                        isDone ? 'text-[#1967D2] dark:text-[#8AB4F8]' : 'text-[#202124] dark:text-[#E8EAED]'
                       }`}
                     >
                       {item.name}
                     </span>
                     {item.isLocked && (
-                      <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] shrink-0">
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-[#222630] text-[#5F6368] dark:text-[#9AA0A6] shrink-0">
                         Wajib
                       </span>
                     )}
                   </div>
                   {item.note && (
-                    <p className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">{item.note}</p>
+                    <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">{item.note}</p>
                   )}
                 </div>
 
@@ -400,10 +402,10 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                     type="button"
                     onClick={() => onToggleCheck(item.id)}
                     aria-pressed={Boolean(item.done)}
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0 active:scale-[0.97] ${
+                    className={`w-9 h-9 rounded-full flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0 active:scale-[0.97] ${
                       item.done
-                        ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                        : 'border-2 border-[#CBD5E1] dark:border-white/20 bg-white dark:bg-[#1B2336] hover:border-[#0F50BD] dark:hover:border-[#60A5FA]'
+                        ? 'bg-[#1A73E8] text-white'
+                        : 'border-2 border-[#DADCE0] dark:border-white/20 bg-white dark:bg-[#222630] hover:border-[#1A73E8] dark:hover:border-[#8AB4F8]'
                     }`}
                     aria-label={`Centang ${item.name}`}
                   >
@@ -417,15 +419,15 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                       type="button"
                       onClick={() => onIncrementCounter(item.id, -1)}
                       disabled={currentVal <= 0}
-                      className="w-9 h-9 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-[#1B2336] flex items-center justify-center text-[#475467] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#242F47] disabled:opacity-35 cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="w-9 h-9 rounded-full border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-[#222630] flex items-center justify-center text-[#5F6368] dark:text-[#BDC1C6] hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D] disabled:opacity-35 cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       aria-label={`Kurangi ${item.name}`}
                     >
-                      <Minus size={16} strokeWidth={1.75} />
+                      <Minus size={15} strokeWidth={1.75} />
                     </button>
-                    <span className="text-xs font-semibold min-w-[36px] text-center text-[#101828] dark:text-[#F1F5F9] tabular-nums">
+                    <span className="font-mono text-xs font-semibold min-w-[36px] text-center text-[#202124] dark:text-[#E8EAED] tabular-nums">
                       {currentVal}
                       {item.unit ? (
-                        <span className="text-[11px] text-[#475467] dark:text-[#94A3B8] font-normal ml-0.5">
+                        <span className="font-sans text-[11px] text-[#5F6368] dark:text-[#9AA0A6] font-normal ml-0.5">
                           {item.unit}
                         </span>
                       ) : null}
@@ -433,10 +435,10 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                     <button
                       type="button"
                       onClick={() => onIncrementCounter(item.id, 1)}
-                      className="w-9 h-9 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white flex items-center justify-center hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="w-9 h-9 rounded-full bg-[#1A73E8] text-white flex items-center justify-center hover:bg-[#1557B0] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       aria-label={`Tambah ${item.name}`}
                     >
-                      <Plus size={16} strokeWidth={1.75} />
+                      <Plus size={15} strokeWidth={1.75} />
                     </button>
                   </div>
                 )}
@@ -451,14 +453,14 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         }
                         aria-expanded={isTargetExpanded}
                         aria-label={`Isi progres ${item.name} (${currentVal} dari ${targetVal})`}
-                        className={`min-h-[36px] px-2.5 py-1 rounded-xl border text-xs font-semibold tabular-nums transition-colors duration-150 cursor-pointer ${
+                        className={`min-h-[36px] px-3 py-1 rounded-full border font-mono text-xs font-semibold tabular-nums transition-colors duration-150 cursor-pointer ${
                           isTargetExpanded
-                            ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 border-[#0F50BD] dark:border-[#60A5FA] text-[#0F50BD] dark:text-[#93C5FD]'
+                            ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 border-[#1A73E8] dark:border-[#8AB4F8] text-[#1967D2] dark:text-[#8AB4F8]'
                             : isDone
-                            ? 'bg-white dark:bg-[#1B2336] border-[#BFDBFE] dark:border-[#60A5FA]/40 text-[#0F50BD] dark:text-[#60A5FA]'
+                            ? 'bg-white dark:bg-[#222630] border-[#D2E3FC] dark:border-[#8AB4F8]/40 text-[#1967D2] dark:text-[#8AB4F8]'
                             : currentVal > 0
-                            ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/15 border-[#BFDBFE] dark:border-[#60A5FA]/35 text-[#0F50BD] dark:text-[#93C5FD]'
-                            : 'bg-white dark:bg-[#1B2336] border-[#CBD5E1] dark:border-white/15 text-[#334155] dark:text-[#CBD5E1] hover:border-[#0F50BD]/50 dark:hover:border-[#60A5FA]/50'
+                            ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/15 border-[#D2E3FC] dark:border-[#8AB4F8]/35 text-[#1967D2] dark:text-[#8AB4F8]'
+                            : 'bg-white dark:bg-[#222630] border-[#DADCE0] dark:border-white/15 text-[#3C4043] dark:text-[#BDC1C6] hover:border-[#4285F4]/60 dark:hover:border-[#8AB4F8]/50'
                         }`}
                       >
                         {currentVal}/{targetVal}
@@ -472,10 +474,10 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         setExpandedItemId(null)
                       }}
                       aria-pressed={isDone}
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0 active:scale-[0.97] ${
+                      className={`w-9 h-9 rounded-full flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0 active:scale-[0.97] ${
                         isDone
-                          ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                          : 'border-2 border-[#CBD5E1] dark:border-white/20 bg-white dark:bg-[#1B2336] hover:border-[#0F50BD] dark:hover:border-[#60A5FA]'
+                          ? 'bg-[#1A73E8] text-white'
+                          : 'border-2 border-[#DADCE0] dark:border-white/20 bg-white dark:bg-[#222630] hover:border-[#1A73E8] dark:hover:border-[#8AB4F8]'
                       }`}
                       aria-label={
                         isDone
@@ -496,10 +498,10 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         setExpandedItemId((prev) => (prev === item.id ? null : item.id))
                       }
                       aria-expanded={isAmountExpanded}
-                      className={`min-h-[36px] px-2.5 py-1 rounded-xl border text-xs font-semibold tabular-nums cursor-pointer transition-colors duration-150 ${
+                      className={`min-h-[36px] px-3 py-1 rounded-full border font-mono text-xs font-semibold tabular-nums cursor-pointer transition-colors duration-150 ${
                         isAmountExpanded || currentVal > 0
-                          ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 border-[#BFDBFE] dark:border-[#60A5FA]/40 text-[#0F50BD] dark:text-[#93C5FD]'
-                          : 'bg-white dark:bg-[#1B2336] border-[#CBD5E1] dark:border-white/15 text-[#101828] dark:text-[#F1F5F9] hover:border-[#0F50BD]/50 dark:hover:border-[#60A5FA]/50'
+                          ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 border-[#D2E3FC] dark:border-[#8AB4F8]/40 text-[#1967D2] dark:text-[#8AB4F8]'
+                          : 'bg-white dark:bg-[#222630] border-[#DADCE0] dark:border-white/15 text-[#202124] dark:text-[#E8EAED] hover:border-[#4285F4]/60 dark:hover:border-[#8AB4F8]/50'
                       }`}
                     >
                       Rp {currentVal.toLocaleString('id-ID')}
@@ -507,7 +509,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                     <button
                       type="button"
                       onClick={() => onUpdateValue(item.id, currentVal + 10000)}
-                      className="min-h-[36px] px-2.5 py-1 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      className="min-h-[36px] px-3 py-1 rounded-full bg-[#1A73E8] text-white text-xs font-semibold hover:bg-[#1557B0] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       aria-label={`Tambah Rp 10.000 untuk ${item.name}`}
                     >
                       +10rb
@@ -518,9 +520,9 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
 
               {/* Mini progress bar when target is partially completed (GPU scaleX) */}
               {showTargetMiniBar && (
-                <div className="mt-3 w-full h-1.5 rounded-full bg-[#EEF2F6] dark:bg-[#1B2336] overflow-hidden">
+                <div className="mt-3 w-full h-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden">
                   <div
-                    className="w-full h-full bg-[#0F50BD] dark:bg-[#3B82F6] rounded-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="w-full h-full bg-[#4285F4] rounded-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ transform: `scaleX(${Math.min(1, currentVal / targetVal)})` }}
                   />
                 </div>
@@ -528,7 +530,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
 
               {/* Inline drawer for partial/custom target values */}
               {isTargetExpanded && (
-                <div className="mt-3 pt-3 border-t border-[#EEF2F6] dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-3 pt-3 border-t border-[#F1F3F4] dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <input
                       type="number"
@@ -550,9 +552,9 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         if (e.key === 'Enter') setExpandedItemId(null)
                       }}
                       aria-label={`Jumlah ${item.name}`}
-                      className="w-16 px-2 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-center text-xs font-semibold text-[#101828] dark:text-[#F1F5F9] tabular-nums focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA]"
+                      className="w-16 px-2 py-2 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-center font-mono text-xs font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                     />
-                    <span className="text-xs font-normal text-[#475467] dark:text-[#94A3B8]">
+                    <span className="text-xs font-normal text-[#5F6368] dark:text-[#9AA0A6]">
                       / {targetVal}
                       {item.unit ? ` ${item.unit}` : ''}
                     </span>
@@ -564,7 +566,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         key={step}
                         type="button"
                         onClick={() => onUpdateValue(item.id, currentVal + step)}
-                        className="min-h-[36px] px-3 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-xs font-semibold hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                        className="min-h-[36px] px-3 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-xs font-semibold hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
                       >
                         +{step}
                       </button>
@@ -573,7 +575,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                       <button
                         type="button"
                         onClick={() => onUpdateValue(item.id, 0)}
-                        className="min-h-[36px] px-3 py-1 rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#1B2336] text-[#475467] dark:text-[#CBD5E1] text-xs font-medium hover:bg-[#F8FAFC] dark:hover:bg-[#242F47] cursor-pointer transition-colors duration-150"
+                        className="min-h-[36px] px-3 py-1 rounded-full border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#222630] text-[#5F6368] dark:text-[#BDC1C6] text-xs font-medium hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D] cursor-pointer transition-colors duration-150"
                       >
                         Reset
                       </button>
@@ -585,7 +587,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                           onUpdateValue(item.id, targetVal)
                           setExpandedItemId(null)
                         }}
-                        className="min-h-[36px] px-3 py-1 rounded-lg bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                        className="min-h-[36px] px-3.5 py-1 rounded-full bg-[#1A73E8] text-white text-xs font-semibold hover:bg-[#1557B0] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
                       >
                         Penuh
                       </button>
@@ -596,9 +598,9 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
 
               {/* Inline drawer for custom Rupiah amount */}
               {isAmountExpanded && (
-                <div className="mt-3 pt-3 border-t border-[#EEF2F6] dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-3 pt-3 border-t border-[#F1F3F4] dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8]">Rp</span>
+                    <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">Rp</span>
                     <input
                       type="number"
                       min={0}
@@ -620,7 +622,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         if (e.key === 'Enter') setExpandedItemId(null)
                       }}
                       aria-label={`Nominal ${item.name} dalam Rupiah`}
-                      className="w-28 px-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-xs font-semibold text-[#101828] dark:text-[#F1F5F9] tabular-nums focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA]"
+                      className="w-28 px-3 py-2 rounded-xl border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] font-mono text-xs font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8]"
                     />
                   </div>
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -629,7 +631,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                         key={amt}
                         type="button"
                         onClick={() => onUpdateValue(item.id, currentVal + amt)}
-                        className="min-h-[36px] px-3 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-xs font-semibold hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                        className="min-h-[36px] px-3 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-xs font-semibold hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
                       >
                         +{amt / 1000}rb
                       </button>
@@ -638,7 +640,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                       <button
                         type="button"
                         onClick={() => onUpdateValue(item.id, 0)}
-                        className="min-h-[36px] px-3 py-1 rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#1B2336] text-[#475467] dark:text-[#CBD5E1] text-xs font-medium hover:bg-[#F8FAFC] dark:hover:bg-[#242F47] cursor-pointer transition-colors duration-150"
+                        className="min-h-[36px] px-3 py-1 rounded-full border border-[#E5E7EB] dark:border-white/15 bg-white dark:bg-[#222630] text-[#5F6368] dark:text-[#BDC1C6] text-xs font-medium hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D] cursor-pointer transition-colors duration-150"
                       >
                         Reset
                       </button>
@@ -656,15 +658,15 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
         ramadanSuggestions &&
         ramadanSuggestions.length > 0 &&
         onQuickAddRamadanAmal && (
-          <div className="p-4 border-t border-[#EEF2F6] dark:border-white/[0.07] bg-[#F8FAFC] dark:bg-[#0E1422]">
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101828] dark:text-[#F1F5F9]">
-                <Moon size={14} strokeWidth={1.75} className="text-[#475467] dark:text-[#94A3B8]" aria-hidden="true" />
+          <div className="p-4 border-t border-[#F1F3F4] dark:border-white/[0.07] bg-[#F8F9FA] dark:bg-[#14171D]">
+            <div className="flex items-center justify-between gap-2 mb-2.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
+                <Moon size={14} strokeWidth={1.75} className="text-[#5F6368] dark:text-[#9AA0A6]" aria-hidden="true" />
                 <span>
                   {ramadan.isLastTenNights ? 'Amalan 10 Malam Terakhir' : 'Saran Amal Ramadan'}
                 </span>
               </div>
-              <span className="text-[11px] font-normal text-[#475467] dark:text-[#94A3B8]">Ketuk untuk tambah</span>
+              <span className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6]">Ketuk untuk tambah</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {ramadanSuggestions.map((s) => (
@@ -672,10 +674,10 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                   key={s.key}
                   type="button"
                   onClick={() => onQuickAddRamadanAmal(s)}
-                  className={`min-h-[36px] px-3 py-1.5 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+                  className={`min-h-[36px] px-3.5 py-1.5 rounded-full border text-xs font-medium inline-flex items-center gap-1.5 active:scale-[0.97] transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                     s.highlightLastTen && ramadan.isLastTenNights
-                      ? 'bg-[#0F50BD] dark:bg-[#2563EB] border-[#0F50BD] dark:border-[#2563EB] text-white hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8]'
-                      : 'bg-white dark:bg-[#1B2336] border-[#E2E8F0] dark:border-white/15 text-[#101828] dark:text-[#F1F5F9] hover:border-[#0F50BD]/40 dark:hover:border-[#60A5FA]/50 hover:text-[#0F50BD] dark:hover:text-[#93C5FD]'
+                      ? 'bg-[#1A73E8] border-[#1A73E8] text-white hover:bg-[#1557B0]'
+                      : 'bg-white dark:bg-[#222630] border-[#E5E7EB] dark:border-white/15 text-[#202124] dark:text-[#E8EAED] hover:border-[#4285F4]/60 dark:hover:border-[#8AB4F8]/50 hover:text-[#1A73E8] dark:hover:text-[#8AB4F8]'
                   }`}
                 >
                   <Plus size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -686,14 +688,14 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
           </div>
         )}
 
-      {/* Add Custom Deed Footer Action */}
-      <div className="px-4 py-3 border-t border-[#EEF2F6] dark:border-white/[0.07] bg-[#F8FAFC] dark:bg-[#0E1422]">
+      {/* Add Custom Deed Footer Action — GDG Clean Pill CTA */}
+      <div className="px-4 py-3 border-t border-[#F1F3F4] dark:border-white/[0.07] bg-[#F8F9FA] dark:bg-[#14171D]">
         <button
           type="button"
           onClick={onOpenAddAmal}
-          className="w-full min-h-[44px] py-2 rounded-xl border border-dashed border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#121826] text-[#101828] dark:text-[#F1F5F9] text-xs font-semibold flex items-center justify-center gap-1.5 hover:border-[#0F50BD]/45 dark:hover:border-[#60A5FA]/50 hover:text-[#0F50BD] dark:hover:text-[#93C5FD] active:scale-[0.98] cursor-pointer transition-[border-color,color,background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="w-full min-h-[44px] py-2 rounded-full border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#181B22] text-[#202124] dark:text-[#E8EAED] text-xs font-medium flex items-center justify-center gap-1.5 hover:border-[#1A73E8] dark:hover:border-[#8AB4F8] hover:text-[#1A73E8] dark:hover:text-[#8AB4F8] hover:bg-[#F8F9FA] dark:hover:bg-[#222630] active:scale-[0.98] cursor-pointer transition-[border-color,color,background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
-          <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
+          <Plus size={15} strokeWidth={1.75} aria-hidden="true" />
           <span>Tambah Amal Harian</span>
         </button>
       </div>

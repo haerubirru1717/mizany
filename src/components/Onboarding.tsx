@@ -52,22 +52,26 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-white dark:bg-[#0B0F1A] overflow-y-auto"
+      className="fixed inset-0 z-50 bg-white dark:bg-[#111317] overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Panduan awal Mizany"
     >
-      <div className="min-h-full max-w-md mx-auto flex flex-col justify-between p-6 pb-[calc(24px+env(safe-area-inset-bottom))]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[360px] bg-dots opacity-80 dark:opacity-45"
+      />
+      <div className="relative z-10 min-h-full max-w-md mx-auto flex flex-col justify-between p-6 pb-[calc(24px+env(safe-area-inset-bottom))]">
         {/* Top Header */}
         <div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white flex items-center justify-center font-semibold text-sm">
+              <div className="w-8 h-8 rounded-full bg-[#1A73E8] text-white flex items-center justify-center font-bold text-sm">
                 M
               </div>
-              <span className="text-lg font-semibold text-[#101828] dark:text-[#F1F5F9]">Mizany</span>
+              <span className="text-lg font-medium tracking-tight text-[#202124] dark:text-[#E8EAED]">Mizany</span>
             </div>
-            <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8]">Timbang Amal</span>
+            <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">Timbang Amal</span>
           </div>
 
           {/* 3 Progress Segments */}
@@ -77,8 +81,8 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
                 key={idx}
                 className={`flex-1 h-1.5 rounded-full transition-colors duration-300 ${
                   idx <= currentSlide
-                    ? 'bg-[#0F50BD] dark:bg-[#3B82F6]'
-                    : 'bg-[#E2E8F0] dark:bg-[#1E293B]'
+                    ? 'bg-[#4285F4]'
+                    : 'bg-[#F1F3F4] dark:bg-[#222630]'
                 }`}
               />
             ))}
@@ -89,7 +93,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
         <div className="my-auto py-6">
           <div
             style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
-            className="relative overflow-hidden text-white p-8 rounded-[28px] transition-[box-shadow] duration-500 flex flex-col items-center justify-center text-center min-h-[216px]"
+            className="relative overflow-hidden text-white p-8 rounded-3xl transition-[box-shadow] duration-500 flex flex-col items-center justify-center text-center min-h-[216px]"
           >
             <HeroSkyScene theme={activeSky} compact />
             <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-35">
@@ -104,7 +108,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
             </div>
 
             <span
-              className="text-xs font-medium relative z-10"
+              className="font-mono text-xs font-medium relative z-10"
               style={{ color: activeSky.secondaryTextColor }}
             >
               Langkah {currentSlide + 1} dari 3
@@ -112,21 +116,21 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
           </div>
 
           <div className="mt-8 text-center sm:text-left">
-            <h1 className="text-2xl sm:text-3xl font-semibold text-[#101828] dark:text-[#F1F5F9] leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#202124] dark:text-[#E8EAED] leading-tight">
               {slides[currentSlide].title}
             </h1>
-            <p className="text-sm text-[#475467] dark:text-[#94A3B8] mt-3 leading-relaxed">
+            <p className="text-sm text-[#5F6368] dark:text-[#9AA0A6] mt-3 leading-relaxed">
               {slides[currentSlide].desc}
             </p>
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center gap-3 pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07]">
+        {/* Action Buttons — GDG Full Pills */}
+        <div className="flex items-center gap-3 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07]">
           <button
             type="button"
             onClick={onComplete}
-            className="flex-1 min-h-[44px] py-3 px-4 rounded-xl border border-[#CBD5E1] dark:border-white/15 text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1B2336] cursor-pointer transition-colors duration-150"
+            className="flex-1 min-h-[44px] py-3 px-4 rounded-full border border-[#DADCE0] dark:border-white/15 text-xs font-medium text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F8F9FA] dark:hover:bg-[#222630] cursor-pointer transition-colors duration-150"
           >
             Lewati
           </button>
@@ -134,10 +138,10 @@ export const Onboarding: React.FC<OnboardingProps> = ({ skyTheme, onComplete }) 
           <button
             type="button"
             onClick={handleNext}
-            className="flex-1 min-h-[44px] py-3 px-6 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold flex items-center justify-center gap-2 hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] cursor-pointer transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
+            className="flex-1 min-h-[44px] py-3 px-6 rounded-full bg-[#1A73E8] text-white text-xs font-semibold flex items-center justify-center gap-2 hover:bg-[#1557B0] cursor-pointer transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
           >
             <span>{currentSlide === slides.length - 1 ? 'Mulai Sekarang' : 'Lanjut'}</span>
-            <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+            <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
       </div>

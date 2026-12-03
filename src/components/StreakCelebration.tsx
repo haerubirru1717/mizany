@@ -88,12 +88,12 @@ interface StreakCelebrationProps {
 }
 
 const SPARKS: { x: string; y: string; color: string; size: string }[] = [
-  { x: '-46px', y: '-34px', color: '#F59E0B', size: 'w-2 h-2' },
-  { x: '48px', y: '-30px', color: '#14B8A6', size: 'w-2 h-2' },
-  { x: '-56px', y: '4px', color: '#8BA0F3', size: 'w-1.5 h-1.5' },
-  { x: '54px', y: '8px', color: '#FBBF24', size: 'w-1.5 h-1.5' },
-  { x: '-26px', y: '-52px', color: '#14B8A6', size: 'w-1.5 h-1.5' },
-  { x: '28px', y: '-50px', color: '#F59E0B', size: 'w-2 h-2' },
+  { x: '-46px', y: '-34px', color: '#F9AB00', size: 'w-2 h-2' },
+  { x: '48px', y: '-30px', color: '#34A853', size: 'w-2 h-2' },
+  { x: '-56px', y: '4px', color: '#4285F4', size: 'w-1.5 h-1.5' },
+  { x: '54px', y: '8px', color: '#FDD663', size: 'w-1.5 h-1.5' },
+  { x: '-26px', y: '-52px', color: '#34A853', size: 'w-1.5 h-1.5' },
+  { x: '28px', y: '-50px', color: '#F9AB00', size: 'w-2 h-2' },
 ]
 
 const DAY_SHORTS = ['Ahd', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
@@ -140,7 +140,7 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F1A]/60 backdrop-blur-[2px] p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#202124]/60 backdrop-blur-sm p-5"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -148,13 +148,13 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[340px] bg-white dark:bg-[#121826] dark:border dark:border-white/10 rounded-[24px] p-6 text-center shadow-floating relative overflow-hidden view-enter"
+        className="w-full max-w-[340px] bg-white dark:bg-[#181B22] border border-[#E5E7EB] dark:border-white/10 rounded-2xl p-6 text-center shadow-floating relative overflow-hidden view-enter"
       >
         {/* Close button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-9 h-9 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] hover:text-[#101828] dark:hover:text-[#F1F5F9] flex items-center justify-center cursor-pointer transition-colors duration-150"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED] flex items-center justify-center cursor-pointer transition-colors duration-150"
           aria-label="Tutup"
         >
           <X size={16} strokeWidth={1.75} />
@@ -162,7 +162,7 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
 
         {/* Igniting Flame Emblem */}
         <div className="relative mx-auto mt-1 w-24 h-24 flex items-center justify-center">
-          <span className="streak-ring-burst pointer-events-none absolute inset-1 rounded-full border-2 border-[#F59E0B]/45 opacity-0" />
+          <span className="streak-ring-burst pointer-events-none absolute inset-1 rounded-full border-2 border-[#F9AB00]/45 opacity-0" />
 
           {SPARKS.map((sp, i) => (
             <span
@@ -178,7 +178,7 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
             />
           ))}
 
-          <div className="streak-ignite w-20 h-20 rounded-[22px] bg-[#FEF3C7] dark:bg-[#F59E0B]/15 border border-[#FDE68A] dark:border-[#F59E0B]/30 flex items-center justify-center">
+          <div className="streak-ignite w-20 h-20 rounded-2xl bg-[#FEF7E0] dark:bg-[#F9AB00]/15 border border-[#FDE293] dark:border-[#F9AB00]/30 flex items-center justify-center">
             <AnimatedFlame active size={50} showEmbers />
           </div>
         </div>
@@ -186,16 +186,16 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
         {/* Streak Count */}
         <div className="mt-4 streak-count-roll">
           <div className="inline-flex items-baseline gap-1.5">
-            <span className="text-4xl font-semibold text-[#101828] dark:text-[#F1F5F9] tabular-nums leading-none">
+            <span className="text-4xl font-bold text-[#202124] dark:text-[#E8EAED] tabular-nums leading-none">
               {streakDays}
             </span>
-            <span className="text-base font-semibold text-[#B45309] dark:text-[#FBBF24]">hari beruntun</span>
+            <span className="text-base font-medium text-[#B06000] dark:text-[#FDD663]">hari beruntun</span>
           </div>
-          <p className="text-xs font-normal text-[#475467] dark:text-[#94A3B8] mt-2 leading-relaxed">{message}</p>
+          <p className="text-xs font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-2 leading-relaxed">{message}</p>
         </div>
 
         {/* Flat 7-day consistency strip (no nested card) */}
-        <div className="mt-5 py-3.5 border-y border-[#EEF2F6] dark:border-white/[0.07]">
+        <div className="mt-5 py-3.5 border-y border-[#F1F3F4] dark:border-white/[0.07]">
           <div className="grid grid-cols-7 gap-1.5">
             {last7DaysActive.map((active, idx) => {
               const isToday = idx === last7DaysActive.length - 1
@@ -204,8 +204,8 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
                   <span
                     className={`text-[11px] ${
                       isToday
-                        ? 'text-[#0F50BD] dark:text-[#60A5FA] font-semibold'
-                        : 'text-[#475467] dark:text-[#94A3B8] font-medium'
+                        ? 'text-[#1A73E8] dark:text-[#8AB4F8] font-semibold'
+                        : 'text-[#5F6368] dark:text-[#9AA0A6] font-medium'
                     }`}
                   >
                     {dayLabels[idx]}
@@ -214,11 +214,11 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
                     className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-150 ${
                       active
                         ? isToday
-                          ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white streak-check-pop'
-                          : 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
+                          ? 'bg-[#1A73E8] text-white streak-check-pop'
+                          : 'bg-[#1A73E8] text-white'
                         : isToday
-                        ? 'border-2 border-dashed border-[#0F50BD]/50 dark:border-[#60A5FA]/50 bg-white dark:bg-[#121826]'
-                        : 'bg-[#EEF2F6] dark:bg-[#1B2336]'
+                        ? 'border-2 border-dashed border-[#4285F4]/55 dark:border-[#8AB4F8]/50 bg-white dark:bg-[#181B22]'
+                        : 'bg-[#F1F3F4] dark:bg-[#222630]'
                     }`}
                   >
                     {active && <Check size={13} strokeWidth={2.5} />}
@@ -233,7 +233,7 @@ export const StreakCelebration: React.FC<StreakCelebrationProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="w-full min-h-[44px] mt-5 py-3 px-5 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-sm font-semibold hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+          className="w-full min-h-[44px] mt-5 py-3 px-5 rounded-full bg-[#1A73E8] text-white text-sm font-semibold hover:bg-[#1557B0] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
         >
           Alhamdulillah
         </button>

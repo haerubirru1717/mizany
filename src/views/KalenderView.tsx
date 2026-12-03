@@ -252,7 +252,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
       {/* Top Active Date Banner (rich living-sky anchor, zero truncation) */}
       <div
         style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
-        className="relative overflow-hidden text-white p-4 rounded-[22px] transition-[box-shadow] duration-500 flex items-center justify-between gap-2.5"
+        className="relative overflow-hidden text-white p-4 rounded-2xl transition-[box-shadow] duration-500 flex items-center justify-between gap-2.5"
       >
         <HeroSkyScene theme={activeSky} compact />
         <div className="relative z-10 flex items-center gap-3 min-w-0">
@@ -277,7 +277,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenChecklistForDate(selectedDay.gregorian)}
-              className="min-h-[36px] px-3 py-1.5 rounded-xl bg-white text-[#0F50BD] text-xs font-semibold inline-flex items-center gap-1 shadow-sm hover:bg-[#EFF6FF] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+              className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-white text-[#1A73E8] text-xs font-semibold inline-flex items-center gap-1 shadow-sm hover:bg-[#F8F9FA] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             >
               <span>{selectedDayHasLogs ? `Amal ${selectedDayPrayerCount}/5` : 'Isi Amal'}</span>
               <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
@@ -287,7 +287,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             <button
               type="button"
               onClick={handleJumpToday}
-              className="min-h-[36px] px-2.5 py-1.5 rounded-xl bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-xs font-semibold text-white hover:bg-[#0B1220]/45 active:scale-[0.97] cursor-pointer transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="min-h-[36px] px-3 py-1.5 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-xs font-semibold text-white hover:bg-[#0B1220]/45 active:scale-[0.97] cursor-pointer transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
               Hari ini
             </button>
@@ -302,17 +302,17 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
           <button
             type="button"
             onClick={() => handleShiftMonth(-1)}
-            className="w-9 h-9 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47] flex items-center justify-center text-[#0F50BD] dark:text-[#60A5FA] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="w-9 h-9 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] flex items-center justify-center text-[#1A73E8] dark:text-[#8AB4F8] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
             aria-label="Bulan sebelumnya"
           >
-            <ChevronLeft size={18} strokeWidth={1.75} />
+            <ChevronLeft size={17} strokeWidth={1.75} />
           </button>
 
           <div className="text-center min-w-0 px-2">
-            <h1 className="text-base font-semibold text-[#101828] dark:text-[#F1F5F9] leading-tight">
+            <h1 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED] leading-tight">
               {GREGORIAN_MONTH_NAMES_ID[viewMonth]} {viewYear}
             </h1>
-            <p className="text-xs font-normal text-[#475467] dark:text-[#94A3B8] mt-0.5 truncate">
+            <p className="font-mono text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
               {monthData?.hijriRangeLabel || 'Kalender Neo MABIMS'}
             </p>
           </div>
@@ -320,25 +320,25 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
           <button
             type="button"
             onClick={() => handleShiftMonth(1)}
-            className="w-9 h-9 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47] flex items-center justify-center text-[#0F50BD] dark:text-[#60A5FA] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="w-9 h-9 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] flex items-center justify-center text-[#1A73E8] dark:text-[#8AB4F8] cursor-pointer active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
             aria-label="Bulan berikutnya"
           >
-            <ChevronRight size={18} strokeWidth={1.75} />
+            <ChevronRight size={17} strokeWidth={1.75} />
           </button>
         </div>
 
         {/* Weekday Headers */}
-        <div className="grid grid-cols-7 bg-[#F8FAFC] dark:bg-[#0E1422] border-y border-[#EEF2F6] dark:border-white/[0.07] text-center">
+        <div className="grid grid-cols-7 bg-[#F8F9FA] dark:bg-[#14171D] border-y border-[#F1F3F4] dark:border-white/[0.07] text-center">
           {WEEKDAY_HEADERS.map((wd) => (
             <div
               key={wd.label}
               title={wd.full}
               className={`py-2 text-[11px] font-semibold ${
                 wd.isSunday
-                  ? 'text-red-700 dark:text-[#F87171]'
+                  ? 'text-[#C5221F] dark:text-[#F28B82]'
                   : wd.isFriday
-                    ? 'text-[#0F766E] dark:text-[#2DD4BF]'
-                    : 'text-[#475467] dark:text-[#94A3B8]'
+                    ? 'text-[#137333] dark:text-[#81C995]'
+                    : 'text-[#5F6368] dark:text-[#9AA0A6]'
               }`}
             >
               {wd.label}
@@ -348,18 +348,18 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
 
         {/* Calendar Grid */}
         {loadingMonth ? (
-          <div className="py-14 text-center text-xs text-[#475467] dark:text-[#94A3B8]">
+          <div className="py-14 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
             Memuat kalender {GREGORIAN_MONTH_NAMES_ID[viewMonth]} {viewYear}...
           </div>
         ) : loadFailed || !monthData ? (
           <div className="py-12 px-4 text-center space-y-3">
-            <p className="text-xs text-[#475467] dark:text-[#94A3B8]">
+            <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
               Gagal memuat data kalender Neo MABIMS. Periksa koneksi internet.
             </p>
             <button
               type="button"
               onClick={loadMonth}
-              className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] transition-colors duration-150 cursor-pointer"
+              className="min-h-[40px] px-5 py-2 rounded-full bg-[#1A73E8] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#1557B0] transition-colors duration-150 cursor-pointer"
             >
               <RefreshCw size={14} strokeWidth={1.75} aria-hidden="true" />
               <span>Coba Lagi</span>
@@ -371,7 +371,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             {leadingDays.map((dayNum, idx) => (
               <div
                 key={`lead-${idx}`}
-                className="min-h-[64px] border-r border-b border-[#F1F5F9] dark:border-white/[0.06] flex items-center justify-center text-sm font-medium text-[#CBD5E1] dark:text-[#334155] select-none"
+                className="min-h-[64px] border-r border-b border-[#F1F3F4] dark:border-white/[0.06] flex items-center justify-center text-sm font-medium text-[#DADCE0] dark:text-[#3C4043] select-none"
               >
                 {dayNum}
               </div>
@@ -387,16 +387,16 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
               const hasAmalRecorded = hasCompletedAny(dailyLogs[d.gregorian])
 
               const dayColorClass = isSunday
-                ? 'text-red-700 dark:text-[#F87171]'
+                ? 'text-[#C5221F] dark:text-[#F28B82]'
                 : isFriday
-                  ? 'text-[#0F766E] dark:text-[#2DD4BF]'
-                  : 'text-[#101828] dark:text-[#F1F5F9]'
+                  ? 'text-[#137333] dark:text-[#81C995]'
+                  : 'text-[#202124] dark:text-[#E8EAED]'
 
               const hijriColorClass = isSunday
-                ? 'text-red-700 dark:text-[#F87171]'
+                ? 'text-[#C5221F] dark:text-[#F28B82]'
                 : isFriday
-                  ? 'text-[#0F766E] dark:text-[#2DD4BF]'
-                  : 'text-[#475467] dark:text-[#94A3B8]'
+                  ? 'text-[#137333] dark:text-[#81C995]'
+                  : 'text-[#5F6368] dark:text-[#9AA0A6]'
 
               const statusParts: string[] = []
               if (hasAmalRecorded) statusParts.push('Amal tercatat')
@@ -415,12 +415,12 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                   onClick={() => setSelectedIso(d.gregorian)}
                   aria-label={ariaLabel}
                   aria-pressed={isSelected}
-                  className={`min-h-[64px] px-0.5 py-1.5 border-r border-b border-[#F1F5F9] dark:border-white/[0.06] flex flex-col items-center justify-between relative cursor-pointer transition-colors duration-150 ${
+                  className={`min-h-[64px] px-0.5 py-1.5 border-r border-b border-[#F1F3F4] dark:border-white/[0.06] flex flex-col items-center justify-between relative cursor-pointer transition-colors duration-150 ${
                     d.isToday
-                      ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 ring-2 ring-inset ring-[#0F50BD] dark:ring-[#60A5FA]'
+                      ? 'bg-[#E8F0FE]/70 dark:bg-[#4285F4]/20 ring-2 ring-inset ring-[#4285F4] dark:ring-[#8AB4F8]'
                       : isSelected
-                        ? 'bg-[#F0FDFA] dark:bg-[#14B8A6]/15 ring-2 ring-inset ring-[#0F766E] dark:ring-[#2DD4BF]'
-                        : 'hover:bg-[#F8FAFC] dark:hover:bg-[#1B2336]'
+                        ? 'bg-[#E6F4EA]/70 dark:bg-[#34A853]/15 ring-2 ring-inset ring-[#1E8E3E] dark:ring-[#81C995]'
+                        : 'hover:bg-[#F8F9FA] dark:hover:bg-[#222630]'
                   }`}
                 >
                   {/* Arabic-Indic Hijri (>=11px real Arabic font) + Masehi */}
@@ -434,26 +434,26 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                   </div>
 
                   {/* Javanese Pasaran (>=11px) */}
-                  <span className="text-[11px] font-normal text-[#475467] dark:text-[#94A3B8] leading-tight mt-0.5 truncate max-w-full">
+                  <span className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6] leading-tight mt-0.5 truncate max-w-full">
                     {d.pasaran}
                   </span>
 
                   {/* Indicator Dots */}
                   <div className="h-2 flex items-center justify-center gap-1 mt-0.5" aria-hidden="true">
                     {hasAmalRecorded && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E] dark:bg-[#2DD4BF]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#1E8E3E] dark:bg-[#81C995]" />
                     )}
                     {hasEvent && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0F50BD] dark:bg-[#60A5FA]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#4285F4] dark:bg-[#8AB4F8]" />
                     )}
                     {d.isSunnahFasting && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D97706] dark:bg-[#FBBF24]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#F9AB00] dark:bg-[#FDD663]" />
                     )}
                   </div>
 
                   {d.isLailatulQadr && (
                     <span
-                      className="absolute top-0.5 right-0.5 text-[#B45309] dark:text-[#FBBF24]"
+                      className="absolute top-0.5 right-0.5 text-[#B06000] dark:text-[#FDD663]"
                       aria-hidden="true"
                     >
                       <Sparkles size={10} strokeWidth={1.75} fill="currentColor" />
@@ -467,7 +467,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             {trailingDays.map((dayNum, idx) => (
               <div
                 key={`trail-${idx}`}
-                className="min-h-[64px] border-r border-b border-[#F1F5F9] dark:border-white/[0.06] flex items-center justify-center text-sm font-medium text-[#CBD5E1] dark:text-[#334155] select-none"
+                className="min-h-[64px] border-r border-b border-[#F1F3F4] dark:border-white/[0.06] flex items-center justify-center text-sm font-medium text-[#DADCE0] dark:text-[#3C4043] select-none"
               >
                 {dayNum}
               </div>
@@ -476,21 +476,21 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
         )}
 
         {/* Compact Legend (>=11px, WCAG AA contrast) */}
-        <div className="px-3 py-2.5 bg-[#F8FAFC] dark:bg-[#0E1422] border-t border-[#EEF2F6] dark:border-white/[0.07] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-medium text-[#475467] dark:text-[#94A3B8]">
+        <div className="px-3 py-2.5 bg-[#F8F9FA] dark:bg-[#14171D] border-t border-[#F1F3F4] dark:border-white/[0.07] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6]">
           <span className="flex items-center gap-1.5">
-            <i className="w-2 h-2 rounded-full bg-[#0F766E] dark:bg-[#2DD4BF] inline-block" aria-hidden="true" />
+            <i className="w-2 h-2 rounded-full bg-[#1E8E3E] dark:bg-[#81C995] inline-block" aria-hidden="true" />
             Amal Tercatat
           </span>
           <span className="flex items-center gap-1.5">
-            <i className="w-2 h-2 rounded-full bg-[#D97706] dark:bg-[#FBBF24] inline-block" aria-hidden="true" />
+            <i className="w-2 h-2 rounded-full bg-[#F9AB00] dark:bg-[#FDD663] inline-block" aria-hidden="true" />
             Puasa Sunnah
           </span>
           <span className="flex items-center gap-1.5">
-            <i className="w-2 h-2 rounded-full bg-[#0F50BD] dark:bg-[#60A5FA] inline-block" aria-hidden="true" />
+            <i className="w-2 h-2 rounded-full bg-[#4285F4] dark:bg-[#8AB4F8] inline-block" aria-hidden="true" />
             Hari Besar
           </span>
           {hasRamadanDays && (
-            <span className="flex items-center gap-1 text-[#B45309] dark:text-[#FBBF24] font-semibold">
+            <span className="flex items-center gap-1 text-[#B06000] dark:text-[#FDD663] font-semibold">
               <Sparkles size={11} strokeWidth={1.75} fill="currentColor" aria-hidden="true" />
               Malam Ganjil
             </span>
@@ -501,7 +501,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
       {/* Bottom 3-Tab Card: Rekap | Hari Besar | Puasa Sunnah (Zero nested cards) */}
       <div className="glass-card overflow-hidden">
         <div
-          className="grid grid-cols-3 border-b border-[#EEF2F6] dark:border-white/[0.07] bg-white dark:bg-transparent"
+          className="grid grid-cols-3 border-b border-[#F1F3F4] dark:border-white/[0.07] bg-white dark:bg-transparent"
           role="tablist"
         >
           {(
@@ -517,15 +517,15 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
               role="tab"
               aria-selected={activeSubTab === tab.id}
               onClick={() => setActiveSubTab(tab.id)}
-              className={`min-h-[44px] py-3 text-xs font-semibold transition-colors duration-150 cursor-pointer relative ${
+              className={`min-h-[44px] py-3 text-xs font-medium transition-colors duration-150 cursor-pointer relative ${
                 activeSubTab === tab.id
-                  ? 'text-[#0F50BD] dark:text-[#60A5FA]'
-                  : 'text-[#475467] dark:text-[#94A3B8] hover:text-[#101828] dark:hover:text-[#F1F5F9]'
+                  ? 'text-[#1A73E8] dark:text-[#8AB4F8] font-semibold'
+                  : 'text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]'
               }`}
             >
               {tab.label}
               {activeSubTab === tab.id && (
-                <span className="absolute bottom-0 inset-x-4 h-[2.5px] rounded-full bg-[#0F50BD] dark:bg-[#3B82F6]" />
+                <span className="absolute bottom-0 inset-x-4 h-[2px] rounded-full bg-[#4285F4]" />
               )}
             </button>
           ))}
@@ -535,16 +535,16 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
           {/* TAB 1: REKAP MINGGUAN & BULANAN (Flat, crisp, zero nested cards) */}
           {activeSubTab === 'rekap' && (
             <div className="space-y-5">
-              {/* Period switcher */}
+              {/* Period switcher — GDG Navbar sub-pill */}
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex p-1 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336]">
+                <div className="inline-flex p-1 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => setRecapRange('week')}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer ${
+                    className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-medium transition-colors duration-150 cursor-pointer ${
                       recapRange === 'week'
-                        ? 'bg-white dark:bg-[#121826] text-[#0F50BD] dark:text-[#60A5FA] shadow-sm'
-                        : 'text-[#475467] dark:text-[#94A3B8] hover:text-[#101828] dark:hover:text-[#F1F5F9]'
+                        ? 'bg-white dark:bg-[#181B22] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold shadow-sm'
+                        : 'text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]'
                     }`}
                   >
                     7 Hari Terakhir
@@ -552,58 +552,58 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setRecapRange('month')}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer ${
+                    className={`min-h-[34px] px-3.5 py-1 rounded-full text-xs font-medium transition-colors duration-150 cursor-pointer ${
                       recapRange === 'month'
-                        ? 'bg-white dark:bg-[#121826] text-[#0F50BD] dark:text-[#60A5FA] shadow-sm'
-                        : 'text-[#475467] dark:text-[#94A3B8] hover:text-[#101828] dark:hover:text-[#F1F5F9]'
+                        ? 'bg-white dark:bg-[#181B22] text-[#1A73E8] dark:text-[#8AB4F8] font-semibold shadow-sm'
+                        : 'text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]'
                     }`}
                   >
                     {GREGORIAN_MONTH_SHORT_ID[viewMonth]} {viewYear}
                   </button>
                 </div>
 
-                <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8] tabular-nums">
+                <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                   {recapData.daysCount > 0 ? `${recapData.daysCount} hari` : 'Belum masuk'}
                 </span>
               </div>
 
               {recapData.daysCount === 0 ? (
-                <p className="text-xs text-center text-[#475467] dark:text-[#94A3B8] py-6">
+                <p className="text-xs text-center text-[#5F6368] dark:text-[#9AA0A6] py-6">
                   Bulan {GREGORIAN_MONTH_NAMES_ID[viewMonth]} {viewYear} belum berjalan.
                 </p>
               ) : (
                 <>
-                  {/* Warm Soft-Tinted 3-Column KPI Tiles (borderless so zero nested-card feel) */}
+                  {/* Soft Google-Tinted 3-Column KPI Tiles */}
                   <div className="grid grid-cols-3 gap-2.5">
-                    <div className="rounded-2xl bg-[#F4F7FF] dark:bg-[#1B2336] p-3 text-center">
-                      <div className="text-lg font-semibold text-[#0F50BD] dark:text-[#60A5FA] tabular-nums leading-tight">
+                    <div className="rounded-xl bg-[#E8F0FE]/60 dark:bg-[#222630] p-3 text-center">
+                      <div className="font-mono text-lg font-bold text-[#1967D2] dark:text-[#8AB4F8] tabular-nums leading-tight">
                         {recapData.prayersTotal}
-                        <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8]">
+                        <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
                           /{recapData.prayersPossible}
                         </span>
                       </div>
-                      <div className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] mt-1">
+                      <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-1">
                         Sholat ({recapData.prayersPercent}%)
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-[#FFFBEB] dark:bg-[#1B2336] p-3 text-center">
-                      <div className="text-lg font-semibold text-[#B45309] dark:text-[#FBBF24] tabular-nums leading-tight">
+                    <div className="rounded-xl bg-[#FEF7E0]/75 dark:bg-[#222630] p-3 text-center">
+                      <div className="font-mono text-lg font-bold text-[#B06000] dark:text-[#FDD663] tabular-nums leading-tight">
                         {recapData.activeDays}
-                        <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8]">
+                        <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
                           /{recapData.daysCount}
                         </span>
                       </div>
-                      <div className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] mt-1">
+                      <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-1">
                         Hari Aktif
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-[#F0FDFA] dark:bg-[#1B2336] p-3 text-center">
-                      <div className="text-lg font-semibold text-[#0F766E] dark:text-[#2DD4BF] tabular-nums leading-tight">
+                    <div className="rounded-xl bg-[#E6F4EA]/75 dark:bg-[#222630] p-3 text-center">
+                      <div className="font-mono text-lg font-bold text-[#137333] dark:text-[#81C995] tabular-nums leading-tight">
                         {recapData.tilawahPages}
                       </div>
-                      <div className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] mt-1">
+                      <div className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] mt-1">
                         Hal Tilawah
                       </div>
                     </div>
@@ -611,12 +611,12 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
 
                   {/* 7-Day Vertical Consistency Bar Chart (flat divider section) */}
                   {recapRange === 'week' && (
-                    <div className="pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07]">
+                    <div className="pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07]">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-xs font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                        <span className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
                           Grafik 7 Hari
                         </span>
-                        <span className="text-[11px] text-[#475467] dark:text-[#94A3B8]">
+                        <span className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6]">
                           Ketuk hari untuk koreksi
                         </span>
                       </div>
@@ -632,17 +632,17 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                               aria-label={`${bar.weekdayShort} ${bar.dayNum}: ${bar.prayerCount} dari 5 sholat (${bar.overallPercent}%)`}
                               className="flex flex-col items-center gap-1.5 h-full justify-end group cursor-pointer"
                             >
-                              <span className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] tabular-nums">
+                              <span className="font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                                 {bar.prayerCount}
                               </span>
-                              <div className="w-full max-w-[20px] flex-1 bg-[#F1F5F9] dark:bg-[#1B2336] rounded-lg overflow-hidden flex items-end">
+                              <div className="w-full max-w-[20px] flex-1 bg-[#F1F3F4] dark:bg-[#222630] rounded-lg overflow-hidden flex items-end">
                                 <div
                                   className={`w-full rounded-lg transition-[height,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                                     bar.hasAny
                                       ? isBarToday
-                                        ? 'bg-[#0F766E] dark:bg-[#14B8A6]'
-                                        : 'bg-[#0F50BD] dark:bg-[#3B82F6] group-hover:bg-[#1941B5] dark:group-hover:bg-[#60A5FA]'
-                                      : 'bg-[#CBD5E1] dark:bg-[#334155]'
+                                        ? 'bg-[#34A853]'
+                                        : 'bg-[#4285F4] group-hover:bg-[#1A73E8]'
+                                      : 'bg-[#DADCE0] dark:bg-[#3C4043]'
                                   }`}
                                   style={{ height: `${heightPct}%` }}
                                 />
@@ -650,8 +650,8 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                               <span
                                 className={`text-[11px] leading-none ${
                                   isBarToday
-                                    ? 'font-semibold text-[#0F50BD] dark:text-[#60A5FA]'
-                                    : 'font-medium text-[#475467] dark:text-[#94A3B8]'
+                                    ? 'font-semibold text-[#1A73E8] dark:text-[#8AB4F8]'
+                                    : 'font-medium text-[#5F6368] dark:text-[#9AA0A6]'
                                 }`}
                               >
                                 {bar.weekdayShort}
@@ -664,8 +664,8 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                   )}
 
                   {/* Per-Prayer 5-Waktu Breakdown (spacious flat rows — never cramped) */}
-                  <div className="pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07] space-y-2.5">
-                    <div className="text-xs font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                  <div className="pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-2.5">
+                    <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
                       Rincian Sholat 5 Waktu
                     </div>
                     <div className="space-y-2">
@@ -677,16 +677,16 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                             : 0
                         return (
                           <div key={p.key} className="flex items-center gap-3">
-                            <span className="w-16 text-xs font-medium text-[#334155] dark:text-[#CBD5E1] shrink-0">
+                            <span className="w-16 text-xs font-medium text-[#3C4043] dark:text-[#BDC1C6] shrink-0">
                               {p.label}
                             </span>
-                            <div className="flex-1 h-2 rounded-full bg-[#EEF2F6] dark:bg-[#1B2336] overflow-hidden">
+                            <div className="flex-1 h-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden">
                               <div
-                                className="w-full h-full rounded-full bg-[#0F50BD] dark:bg-[#3B82F6] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                className="w-full h-full rounded-full bg-[#4285F4] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                                 style={{ transform: `scaleX(${ratio})` }}
                               />
                             </div>
-                            <span className="w-12 text-right text-xs font-semibold text-[#101828] dark:text-[#F1F5F9] tabular-nums shrink-0">
+                            <span className="w-12 text-right font-mono text-xs font-semibold text-[#202124] dark:text-[#E8EAED] tabular-nums shrink-0">
                               {done}/{recapData.daysCount}
                             </span>
                           </div>
@@ -697,8 +697,8 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
 
                   {/* Custom Amals Progress Summary (flat rows) */}
                   {recapData.customAmalStats.length > 0 && (
-                    <div className="pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07] space-y-2.5">
-                      <div className="text-xs font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                    <div className="pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-2.5">
+                      <div className="text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
                         Amal Tambahan
                       </div>
                       <div className="space-y-3">
@@ -710,16 +710,16 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                           return (
                             <div key={stat.id} className="space-y-1.5">
                               <div className="flex items-center justify-between gap-2 text-xs">
-                                <span className="font-semibold text-[#101828] dark:text-[#F1F5F9] truncate">
+                                <span className="font-medium text-[#202124] dark:text-[#E8EAED] truncate">
                                   {stat.name}
                                 </span>
-                                <span className="text-xs font-semibold text-[#0F50BD] dark:text-[#60A5FA] shrink-0 tabular-nums">
+                                <span className="font-mono text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] shrink-0 tabular-nums">
                                   {stat.summaryLabel}
                                 </span>
                               </div>
-                              <div className="w-full h-2 rounded-full bg-[#EEF2F6] dark:bg-[#1B2336] overflow-hidden">
+                              <div className="w-full h-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden">
                                 <div
-                                  className="w-full h-full rounded-full bg-[#0F50BD] dark:bg-[#3B82F6] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                  className="w-full h-full rounded-full bg-[#4285F4] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                                   style={{ transform: `scaleX(${ratio})` }}
                                 />
                               </div>
@@ -730,7 +730,7 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                     </div>
                   )}
 
-                  <p className="text-xs text-center text-[#475467] dark:text-[#94A3B8] pt-3 border-t border-[#EEF2F6] dark:border-white/[0.07] leading-relaxed">
+                  <p className="text-xs text-center text-[#5F6368] dark:text-[#9AA0A6] pt-3 border-t border-[#F1F3F4] dark:border-white/[0.07] leading-relaxed">
                     Rekap ini alat bantu muhasabah &amp; menjaga konsistensi, bukan ukuran diterimanya amal.
                   </p>
                 </>
@@ -738,16 +738,16 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             </div>
           )}
 
-          {/* TAB 2: HARI BESAR ISLAM */}
+          {/* TAB 2: HARI BESAR ISLAM — GDG Event History Row Pattern */}
           {activeSubTab === 'events' &&
             (displayedEvents.length > 0 ? (
               <div className="space-y-2">
                 {monthEvents.length === 0 && (
-                  <p className="text-xs text-[#475467] dark:text-[#94A3B8] mb-1">
+                  <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mb-1">
                     Tidak ada hari besar Islam di {GREGORIAN_MONTH_NAMES_ID[viewMonth]} {viewYear}. Menampilkan jadwal tahun ini:
                   </p>
                 )}
-                <div className="divide-y divide-[#EEF2F6] dark:divide-white/[0.07]">
+                <div className="divide-y divide-[#F1F3F4] dark:divide-white/[0.07]">
                   {displayedEvents.map((ev) => {
                     const p = parseIsoParts(ev.gregorian)
                     const wd = getWeekdayNameId(ev.gregorian)
@@ -755,39 +755,39 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                     return (
                       <div
                         key={`${ev.event}-${ev.gregorian}`}
-                        className="py-3 first:pt-1 last:pb-1 flex items-center gap-3"
+                        className="py-3.5 px-2 -mx-2 first:pt-1.5 last:pb-1.5 rounded-xl flex items-center gap-3 hover:bg-[#F8F9FA] dark:hover:bg-white/[0.03] transition-colors duration-150"
                       >
-                        <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] dark:bg-[#2563EB]/20 flex flex-col items-center justify-center shrink-0">
-                          <span className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] leading-none">
+                        <div className="w-12 h-12 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 flex flex-col items-center justify-center shrink-0">
+                          <span className="font-mono text-[10px] font-medium uppercase text-[#5F6368] dark:text-[#9AA0A6] leading-none">
                             {GREGORIAN_MONTH_SHORT_ID[p.month]}
                           </span>
-                          <span className="text-sm font-semibold text-[#0F50BD] dark:text-[#60A5FA] leading-tight mt-0.5 tabular-nums">
+                          <span className="font-mono text-sm font-bold text-[#1A73E8] dark:text-[#8AB4F8] leading-tight mt-0.5 tabular-nums">
                             {p.day}
                           </span>
                         </div>
 
                         <div className="flex-1 min-w-0">
                           <div
-                            className={`text-sm font-semibold leading-snug ${
+                            className={`text-sm font-medium leading-snug ${
                               ev.isPast
-                                ? 'text-[#475467] dark:text-[#94A3B8]'
-                                : 'text-[#101828] dark:text-[#F1F5F9]'
+                                ? 'text-[#5F6368] dark:text-[#9AA0A6]'
+                                : 'text-[#202124] dark:text-[#E8EAED]'
                             }`}
                           >
                             {ev.name}
                           </div>
-                          <div className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5">
+                          <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
                             {wd.name}, {p.day} {GREGORIAN_MONTH_SHORT_ID[p.month]} {p.year} · {hijriLabel}
                           </div>
                         </div>
 
                         <span
-                          className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${
+                          className={`px-2.5 py-1 rounded-full font-mono text-[11px] font-medium shrink-0 ${
                             ev.isPast
-                              ? 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8]'
+                              ? 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#5F6368] dark:text-[#9AA0A6]'
                               : ev.daysLeft === 0
-                                ? 'bg-[#F0FDFA] dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#2DD4BF]'
-                                : 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD]'
+                                ? 'bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995]'
+                                : 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
                           }`}
                         >
                           {ev.isPast
@@ -802,36 +802,36 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-center text-[#475467] dark:text-[#94A3B8] py-4">
+              <p className="text-xs text-center text-[#5F6368] dark:text-[#9AA0A6] py-4">
                 Memuat daftar hari besar Islam...
               </p>
             ))}
 
-          {/* TAB 3: PUASA SUNNAH */}
+          {/* TAB 3: PUASA SUNNAH — GDG Event History Row Pattern */}
           {activeSubTab === 'puasa' &&
             (sunnahFastingDays.length > 0 ? (
-              <div className="divide-y divide-[#EEF2F6] dark:divide-white/[0.07]">
+              <div className="divide-y divide-[#F1F3F4] dark:divide-white/[0.07]">
                 {sunnahFastingDays.map((d) => (
                   <button
                     key={d.gregorian}
                     type="button"
                     onClick={() => setSelectedIso(d.gregorian)}
-                    className="w-full py-3 first:pt-1 last:pb-1 flex items-center gap-3 text-left cursor-pointer hover:bg-[#F8FAFC] dark:hover:bg-[#1B2336]/60 rounded-lg transition-colors duration-150"
+                    className="w-full py-3.5 px-2 -mx-2 first:pt-1.5 last:pb-1.5 flex items-center gap-3 text-left cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-white/[0.03] rounded-xl transition-colors duration-150"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#FFFBEB] dark:bg-[#F59E0B]/15 flex flex-col items-center justify-center shrink-0">
-                      <span className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] leading-none">
+                    <div className="w-12 h-12 rounded-xl bg-[#FEF7E0] dark:bg-[#F9AB00]/15 border border-[#FDE293] dark:border-[#F9AB00]/25 flex flex-col items-center justify-center shrink-0">
+                      <span className="font-mono text-[10px] font-medium uppercase text-[#8F4B00] dark:text-[#FDD663] leading-none">
                         {GREGORIAN_MONTH_SHORT_ID[d.gregorianMonth]}
                       </span>
-                      <span className="text-sm font-semibold text-[#B45309] dark:text-[#FBBF24] leading-tight mt-0.5 tabular-nums">
+                      <span className="font-mono text-sm font-bold text-[#B06000] dark:text-[#FDD663] leading-tight mt-0.5 tabular-nums">
                         {d.gregorianDay}
                       </span>
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9] leading-snug">
+                      <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED] leading-snug">
                         {d.fastingLabels.join(' · ')}
                       </div>
-                      <div className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5">
+                      <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
                         {d.weekday} {d.pasaran}, {d.gregorianDay} {GREGORIAN_MONTH_SHORT_ID[d.gregorianMonth]} · {d.hijriFullLabel}
                       </div>
                     </div>
@@ -839,14 +839,14 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-center text-[#475467] dark:text-[#94A3B8] py-4">
+              <p className="text-xs text-center text-[#5F6368] dark:text-[#9AA0A6] py-4">
                 Tidak ada jadwal puasa sunnah di bulan ini.
               </p>
             ))}
         </div>
       </div>
 
-      <p className="text-xs text-center text-[#475467] dark:text-[#94A3B8]">
+      <p className="font-mono text-[11px] text-center text-[#5F6368] dark:text-[#9AA0A6]">
         Sumber resmi: Neo MABIMS · Kementerian Agama RI (mabims.dev)
       </p>
     </div>

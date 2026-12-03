@@ -237,12 +237,12 @@ export const AturView: React.FC<AturViewProps> = ({
 
   return (
     <div className="space-y-5 pb-28">
-      {/* Page Title */}
+      {/* Page Title — GDG Editorial Calm Display */}
       <div className="px-0.5">
-        <h1 className="text-xl font-semibold text-[#101828] dark:text-[#F1F5F9] tracking-[-0.015em]">
+        <h1 className="text-2xl font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight">
           Pengaturan
         </h1>
-        <p className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5">
+        <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
           Sesuaikan Mizany dengan kebiasaan ibadahmu
         </p>
       </div>
@@ -251,7 +251,7 @@ export const AturView: React.FC<AturViewProps> = ({
       <section
         aria-label="Ringkasan pengaturan aktif"
         style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
-        className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500"
+        className="relative overflow-hidden text-white p-5 rounded-2xl transition-[box-shadow] duration-500"
       >
         <HeroSkyScene theme={activeSky} compact />
         <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-45">
@@ -287,7 +287,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 setShowLocationDrawer(true)
                 scrollToElement('setting-location')
               }}
-              className="shrink-0 min-h-[32px] px-2.5 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-[11px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#0B1220]/45 active:scale-[0.97] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+              className="shrink-0 min-h-[32px] px-3 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white font-mono text-[11px] font-semibold inline-flex items-center gap-1.5 hover:bg-[#0B1220]/45 active:scale-[0.97] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             >
               <span
                 className="w-1.5 h-1.5 rounded-full"
@@ -314,7 +314,7 @@ export const AturView: React.FC<AturViewProps> = ({
               >
                 Pengingat
               </div>
-              <div className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-white tabular-nums">
+              <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs font-semibold text-white tabular-nums">
                 {isReminderActive && (
                   <span
                     className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -342,7 +342,7 @@ export const AturView: React.FC<AturViewProps> = ({
               >
                 Tilawah
               </div>
-              <div className="text-xs font-semibold text-white mt-0.5 tabular-nums truncate">
+              <div className="font-mono text-xs font-semibold text-white mt-0.5 tabular-nums truncate">
                 {tilawahTarget} hal/hr
               </div>
             </button>
@@ -383,24 +383,24 @@ export const AturView: React.FC<AturViewProps> = ({
       <section aria-labelledby="group-jadwal-heading">
         <h2
           id="group-jadwal-heading"
-          className="text-[13px] font-semibold text-[#334155] dark:text-[#94A3B8] px-1 mb-2"
+          className="text-[11px] font-bold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-1 mb-2"
         >
           Jadwal &amp; Tampilan
         </h2>
 
-        <div className="glass-card overflow-hidden divide-y divide-[#EEF2F6] dark:divide-white/[0.07]">
+        <div className="glass-card overflow-hidden divide-y divide-[#F1F3F4] dark:divide-white/[0.07]">
           {/* Row 1A: Lokasi Jadwal Sholat (Expandable Drawer) */}
           <div id="setting-location">
             <div className="px-4 py-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center shrink-0">
                   <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                     Lokasi Jadwal Sholat
                   </div>
-                  <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">
+                  <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
                     {city} · {cityMode === 'auto' ? 'Otomatis' : 'Manual'}
                   </div>
                 </div>
@@ -411,7 +411,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 onClick={() => setShowLocationDrawer((v) => !v)}
                 aria-expanded={showLocationDrawer}
                 aria-controls="location-drawer"
-                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] hover:bg-[#EFF6FF] dark:hover:bg-[#242F47] text-xs font-semibold text-[#0F50BD] dark:text-[#60A5FA] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors duration-150"
+                className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#E8F0FE] dark:hover:bg-[#292A2D] hover:border-[#D2E3FC] text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors duration-150"
               >
                 <span>{showLocationDrawer ? 'Tutup' : 'Ubah'}</span>
                 <ChevronDown
@@ -427,7 +427,7 @@ export const AturView: React.FC<AturViewProps> = ({
 
             {locationMessage && !locationError && !showLocationDrawer && (
               <div className="px-4 pb-4">
-                <p className="text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] bg-[#F0FDFA] dark:bg-[#14B8A6]/15 border border-[#CCFBF1] dark:border-[#14B8A6]/25 rounded-xl px-3 py-2">
+                <p className="text-xs font-medium text-[#137333] dark:text-[#81C995] bg-[#E6F4EA] dark:bg-[#34A853]/15 border border-[#CEEAD6] dark:border-[#34A853]/25 rounded-xl px-3 py-2">
                   {locationMessage}
                 </p>
               </div>
@@ -436,16 +436,16 @@ export const AturView: React.FC<AturViewProps> = ({
             {showLocationDrawer && (
               <div
                 id="location-drawer"
-                className="px-4 pb-4 pt-3 bg-[#F8FAFC] dark:bg-[#0E1422] border-t border-[#EEF2F6] dark:border-white/[0.07] space-y-3"
+                className="px-4 pb-4 pt-3 bg-[#F8F9FA] dark:bg-[#14171D] border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-3"
               >
                 <button
                   type="button"
                   onClick={onDetectLocation}
                   disabled={isLocatingCity}
-                  className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+                  className={`w-full min-h-[44px] py-2.5 px-4 rounded-full text-xs font-semibold flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-60 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
                     cityMode === 'auto'
-                      ? 'border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-[#101828] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#242F47]'
-                      : 'bg-[#0F50BD] dark:bg-[#2563EB] text-white hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8]'
+                      ? 'border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
+                      : 'bg-[#1A73E8] text-white hover:bg-[#1557B0]'
                   }`}
                 >
                   {isLocatingCity ? (
@@ -466,13 +466,13 @@ export const AturView: React.FC<AturViewProps> = ({
                 </button>
 
                 {locationMessage && !locationError && (
-                  <p className="text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF] bg-[#F0FDFA] dark:bg-[#14B8A6]/15 border border-[#CCFBF1] dark:border-[#14B8A6]/25 rounded-xl px-3 py-2">
+                  <p className="text-xs font-medium text-[#137333] dark:text-[#81C995] bg-[#E6F4EA] dark:bg-[#34A853]/15 border border-[#CEEAD6] dark:border-[#34A853]/25 rounded-xl px-3 py-2">
                     {locationMessage}
                   </p>
                 )}
 
                 {locationError && (
-                  <p className="text-xs font-medium text-red-700 dark:text-[#FCA5A5] bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/25 rounded-xl px-3 py-2">
+                  <p className="text-xs font-medium text-[#C5221F] dark:text-[#F28B82] bg-[#FCE8E6] dark:bg-[#EA4335]/15 border border-[#FAD2CF] dark:border-[#EA4335]/25 rounded-xl px-3 py-2">
                     {locationError}
                   </p>
                 )}
@@ -482,7 +482,7 @@ export const AturView: React.FC<AturViewProps> = ({
                     <Search
                       size={16}
                       strokeWidth={1.75}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-[#475467] dark:text-[#94A3B8] pointer-events-none"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5F6368] dark:text-[#9AA0A6] pointer-events-none"
                       aria-hidden="true"
                     />
                     <input
@@ -491,11 +491,11 @@ export const AturView: React.FC<AturViewProps> = ({
                       onChange={(e) => setCityQuery(e.target.value)}
                       placeholder="Cari dari 518 kota/kabupaten..."
                       aria-label="Cari kota atau kabupaten Indonesia"
-                      className="w-full min-h-[40px] pl-9 pr-3 py-2 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] text-xs font-medium text-[#101828] dark:text-[#F1F5F9] placeholder:text-[#667085] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA] focus:ring-2 focus:ring-[#0F50BD]/20"
+                      className="w-full min-h-[40px] pl-10 pr-3 py-2 rounded-full border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] text-xs font-medium text-[#202124] dark:text-[#E8EAED] placeholder:text-[#70757A] dark:placeholder:text-[#9AA0A6] focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8] focus:ring-2 focus:ring-[#1A73E8]/20"
                     />
                   </div>
 
-                  <div className="max-h-48 overflow-y-auto divide-y divide-[#EEF2F6] dark:divide-white/[0.07] bg-white dark:bg-[#121826] rounded-xl border border-[#E2E8F0] dark:border-white/10 px-1.5">
+                  <div className="max-h-48 overflow-y-auto divide-y divide-[#F1F3F4] dark:divide-white/[0.07] bg-white dark:bg-[#181B22] rounded-xl border border-[#E5E7EB] dark:border-white/10 px-1.5">
                     {filteredCities.length > 0 ? (
                       filteredCities.map((c) => {
                         const selected = c.label.toLowerCase() === city.toLowerCase()
@@ -510,8 +510,8 @@ export const AturView: React.FC<AturViewProps> = ({
                             }}
                             className={`w-full px-2.5 py-2.5 text-left text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors duration-150 rounded-lg ${
                               selected
-                                ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] font-semibold'
-                                : 'text-[#101828] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1B2336] font-medium'
+                                ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] font-semibold'
+                                : 'text-[#202124] dark:text-[#E8EAED] hover:bg-[#F8F9FA] dark:hover:bg-[#222630] font-medium'
                             }`}
                           >
                             <span className="truncate">{c.label}</span>
@@ -520,7 +520,7 @@ export const AturView: React.FC<AturViewProps> = ({
                         )
                       })
                     ) : (
-                      <div className="py-4 text-center text-xs text-[#475467] dark:text-[#94A3B8]">
+                      <div className="py-4 text-center text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                         Kota &ldquo;{cityQuery}&rdquo; tidak ditemukan
                       </div>
                     )}
@@ -537,8 +537,8 @@ export const AturView: React.FC<AturViewProps> = ({
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                     isReminderActive
-                      ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#60A5FA]'
-                      : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8]'
+                      ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6]'
                   }`}
                 >
                   {isReminderActive ? (
@@ -548,10 +548,10 @@ export const AturView: React.FC<AturViewProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                     Pengingat Waktu Sholat
                   </div>
-                  <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">
+                  <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
                     {isReminderActive
                       ? `${activeReminderCount} waktu aktif · ${formatLeadLabel(reminderSettings.leadMinutes)}`
                       : 'Nonaktif'}
@@ -565,10 +565,8 @@ export const AturView: React.FC<AturViewProps> = ({
                 aria-checked={isReminderActive}
                 aria-label="Aktifkan pengingat waktu sholat"
                 onClick={onToggleMasterReminder}
-                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F50BD]/40 ${
-                  isReminderActive
-                    ? 'bg-[#0F50BD] dark:bg-[#2563EB]'
-                    : 'bg-[#CBD5E1] dark:bg-[#334155]'
+                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]/40 ${
+                  isReminderActive ? 'bg-[#1A73E8]' : 'bg-[#DADCE0] dark:bg-[#3C4043]'
                 }`}
               >
                 <span
@@ -580,7 +578,7 @@ export const AturView: React.FC<AturViewProps> = ({
             </div>
 
             {notificationPermission === 'denied' && (
-              <p className="text-xs text-[#991B1B] dark:text-[#FCA5A5] bg-[#FEF2F2] dark:bg-red-500/15 border border-[#FECACA] dark:border-red-500/25 rounded-xl px-3 py-2 leading-relaxed">
+              <p className="text-xs text-[#A50E0E] dark:text-[#F28B82] bg-[#FCE8E6] dark:bg-[#EA4335]/15 border border-[#FAD2CF] dark:border-[#EA4335]/25 rounded-xl px-3 py-2 leading-relaxed">
                 Izin notifikasi diblokir browser. Buka pengaturan situs untuk mengizinkan notifikasi.
               </p>
             )}
@@ -595,10 +593,10 @@ export const AturView: React.FC<AturViewProps> = ({
                       type="button"
                       onClick={() => onChangeReminderLead(opt.value)}
                       aria-pressed={selected}
-                      className={`min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                      className={`min-h-[36px] px-2 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                         selected
-                          ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                          : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47]'
+                          ? 'bg-[#1A73E8] text-white font-semibold'
+                          : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                       }`}
                     >
                       {opt.shortLabel}
@@ -611,9 +609,9 @@ export const AturView: React.FC<AturViewProps> = ({
             <button
               type="button"
               onClick={onOpenPrayerReminders}
-              className="w-full pt-3 border-t border-[#EEF2F6] dark:border-white/[0.07] flex items-center justify-between text-xs font-semibold text-[#0F50BD] dark:text-[#60A5FA] hover:text-[#1941B5] dark:hover:text-[#93C5FD] transition-colors duration-150 cursor-pointer"
+              className="w-full pt-3 border-t border-[#F1F3F4] dark:border-white/[0.07] flex items-center justify-between text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:text-[#1557B0] dark:hover:text-[#A8C7FA] transition-colors duration-150 cursor-pointer"
             >
-              <span>Atur per waktu sholat &amp; uji notifikasi</span>
+              <span className="link-underline">Atur per waktu sholat &amp; uji notifikasi</span>
               <ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
@@ -625,28 +623,28 @@ export const AturView: React.FC<AturViewProps> = ({
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                     ramadan.isActive
-                      ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#60A5FA]'
-                      : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8]'
+                      ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6]'
                   }`}
                 >
                   <Moon size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                    <span className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                       Mode Ramadan
                     </span>
                     {ramadan.isRealRamadan ? (
-                      <span className="px-2 py-0.5 rounded-full bg-[#F0FDFA] dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#2DD4BF] text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] text-[11px] font-semibold">
                         Aktif Otomatis
                       </span>
                     ) : ramadan.isPreview ? (
-                      <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-semibold">
                         Pratinjau
                       </span>
                     ) : null}
                   </div>
-                  <p className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5 leading-snug">
+                  <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 leading-snug">
                     {ramadan.isRealRamadan
                       ? `Hari ke-${ramadan.dayOfRamadan} dari ${ramadan.totalDays} · Imsak, Berbuka & target khatam aktif`
                       : ramadan.isPreview
@@ -663,10 +661,8 @@ export const AturView: React.FC<AturViewProps> = ({
                   aria-checked={ramadan.isPreview}
                   aria-label="Aktifkan pratinjau Mode Ramadan"
                   onClick={onToggleRamadanPreview}
-                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F50BD]/40 ${
-                    ramadan.isPreview
-                      ? 'bg-[#0F50BD] dark:bg-[#2563EB]'
-                      : 'bg-[#CBD5E1] dark:bg-[#334155]'
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]/40 ${
+                    ramadan.isPreview ? 'bg-[#1A73E8]' : 'bg-[#DADCE0] dark:bg-[#3C4043]'
                   }`}
                 >
                   <span
@@ -696,16 +692,16 @@ export const AturView: React.FC<AturViewProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                    <span className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                       Tema Langit
                     </span>
                     {skyThemePref.mode === 'auto' && skyThemePref.previewPhase && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-[11px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-semibold">
                         Pratinjau
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">
+                  <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
                     {skyThemePref.mode === 'classic'
                       ? 'Biru Klasik Mizany'
                       : skyThemePref.previewPhase
@@ -720,7 +716,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 onClick={() => setShowSkyDrawer((v) => !v)}
                 aria-expanded={showSkyDrawer}
                 aria-controls="sky-theme-drawer"
-                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] hover:bg-[#EFF6FF] dark:hover:bg-[#242F47] text-xs font-semibold text-[#0F50BD] dark:text-[#60A5FA] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors duration-150"
+                className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#E8F0FE] dark:hover:bg-[#292A2D] hover:border-[#D2E3FC] text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors duration-150"
               >
                 <span>{showSkyDrawer ? 'Tutup' : 'Ubah'}</span>
                 <ChevronDown
@@ -737,18 +733,18 @@ export const AturView: React.FC<AturViewProps> = ({
             {showSkyDrawer && (
               <div
                 id="sky-theme-drawer"
-                className="px-4 pb-4 pt-3 bg-[#F8FAFC] dark:bg-[#0E1422] border-t border-[#EEF2F6] dark:border-white/[0.07] space-y-3"
+                className="px-4 pb-4 pt-3 bg-[#F8F9FA] dark:bg-[#14171D] border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-3"
               >
-                {/* Mode selector: Otomatis vs Biru Klasik */}
-                <div className="grid grid-cols-2 gap-1.5">
+                {/* Mode selector: Otomatis vs Biru Klasik — GDG segmented pill */}
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-full bg-white dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => onChangeSkyThemeMode('auto')}
                     aria-pressed={skyThemePref.mode === 'auto'}
-                    className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                       skyThemePref.mode === 'auto'
-                        ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                        : 'bg-white dark:bg-[#1B2336] border border-[#E2E8F0] dark:border-white/10 text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-[#242F47]'
+                        ? 'bg-[#1A73E8] text-white font-semibold'
+                        : 'text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]'
                     }`}
                   >
                     Ikuti Waktu
@@ -757,10 +753,10 @@ export const AturView: React.FC<AturViewProps> = ({
                     type="button"
                     onClick={() => onChangeSkyThemeMode('classic')}
                     aria-pressed={skyThemePref.mode === 'classic'}
-                    className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                    className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                       skyThemePref.mode === 'classic'
-                        ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                        : 'bg-white dark:bg-[#1B2336] border border-[#E2E8F0] dark:border-white/10 text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-[#242F47]'
+                        ? 'bg-[#1A73E8] text-white font-semibold'
+                        : 'text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]'
                     }`}
                   >
                     Biru Klasik
@@ -771,14 +767,14 @@ export const AturView: React.FC<AturViewProps> = ({
                 {skyThemePref.mode === 'auto' && (
                   <div className="space-y-2 pt-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8]">
+                      <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
                         Pratinjau suasana langit
                       </span>
                       {skyThemePref.previewPhase && (
                         <button
                           type="button"
                           onClick={() => onSelectSkyPreviewPhase(null)}
-                          className="text-[11px] font-semibold text-[#0F50BD] dark:text-[#60A5FA] hover:underline cursor-pointer"
+                          className="text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8] link-underline cursor-pointer"
                         >
                           Ikuti waktu asli
                         </button>
@@ -796,12 +792,12 @@ export const AturView: React.FC<AturViewProps> = ({
                             type="button"
                             onClick={() => onSelectSkyPreviewPhase(isSelected ? null : phase)}
                             aria-pressed={isSelected}
-                            className={`min-h-[40px] px-2.5 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
+                            className={`min-h-[38px] px-2.5 py-1.5 rounded-full border text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#0F50BD] dark:bg-[#2563EB] border-[#0F50BD] dark:border-[#2563EB] text-white'
+                                ? 'bg-[#1A73E8] border-[#1A73E8] text-white font-semibold'
                                 : isLiveNow
-                                  ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 border-[#BFDBFE] dark:border-[#60A5FA]/40 text-[#0F50BD] dark:text-[#93C5FD]'
-                                  : 'bg-white dark:bg-[#1B2336] border-[#E2E8F0] dark:border-white/10 text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-[#242F47]'
+                                  ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 border-[#D2E3FC] dark:border-[#8AB4F8]/40 text-[#1967D2] dark:text-[#8AB4F8] font-semibold'
+                                  : 'bg-white dark:bg-[#222630] border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                             }`}
                           >
                             <span
@@ -815,7 +811,7 @@ export const AturView: React.FC<AturViewProps> = ({
                       })}
                     </div>
 
-                    <p className="text-[11px] text-[#475467] dark:text-[#94A3B8] leading-relaxed">
+                    <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
                       {SKY_THEMES[skyThemePref.previewPhase || liveSkyPhase].description}.
                     </p>
 
@@ -823,7 +819,7 @@ export const AturView: React.FC<AturViewProps> = ({
                       <button
                         type="button"
                         onClick={onOpenHomePreview}
-                        className="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30 active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                        className="w-full min-h-[40px] px-4 py-2 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
                       >
                         <span>
                           Lihat langit {SKY_THEMES[skyThemePref.previewPhase].shortLabel} di Beranda
@@ -837,14 +833,14 @@ export const AturView: React.FC<AturViewProps> = ({
             )}
           </div>
 
-          {/* Row 1E: Tampilan / Mode Gelap (Langit · Sistem · Terang · Gelap) */}
+          {/* Row 1E: Tampilan / Mode Gelap — GDG Navbar Sub-Pill Segmented Control */}
           <div id="setting-appearance" className="px-4 py-4 space-y-3">
             <div className="flex items-center gap-3 min-w-0">
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                   isDark
-                    ? 'bg-[#2563EB]/20 text-[#60A5FA]'
-                    : 'bg-[#EFF6FF] text-[#0F50BD]'
+                    ? 'bg-[#4285F4]/20 text-[#8AB4F8]'
+                    : 'bg-[#E8F0FE] text-[#1967D2]'
                 }`}
               >
                 {isDark ? (
@@ -854,16 +850,20 @@ export const AturView: React.FC<AturViewProps> = ({
                 )}
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                   Tampilan
                 </div>
-                <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">
+                <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
                   {getAppearanceSubtitle(appearanceMode, isDark)}
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="Pilih mode tampilan">
+            <div
+              className="grid grid-cols-4 gap-1 p-1 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10"
+              role="group"
+              aria-label="Pilih mode tampilan"
+            >
               {APPEARANCE_OPTIONS.map((opt) => {
                 const selected = appearanceMode === opt.value
                 return (
@@ -872,10 +872,10 @@ export const AturView: React.FC<AturViewProps> = ({
                     type="button"
                     onClick={() => onChangeAppearanceMode(opt.value)}
                     aria-pressed={selected}
-                    className={`min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                    className={`min-h-[34px] px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                       selected
-                        ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                        : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47]'
+                        ? 'bg-[#1A73E8] text-white font-semibold shadow-sm'
+                        : 'text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-[#E8EAED]'
                     }`}
                   >
                     {opt.label}
@@ -884,7 +884,7 @@ export const AturView: React.FC<AturViewProps> = ({
               })}
             </div>
 
-            <p className="text-[11px] text-[#475467] dark:text-[#94A3B8] leading-relaxed">
+            <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
               {activeAppearanceOption.desc}.
             </p>
           </div>
@@ -895,24 +895,24 @@ export const AturView: React.FC<AturViewProps> = ({
       <section aria-labelledby="group-ibadah-heading">
         <h2
           id="group-ibadah-heading"
-          className="text-[13px] font-semibold text-[#334155] dark:text-[#94A3B8] px-1 mb-2"
+          className="text-[11px] font-bold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-1 mb-2"
         >
           Ibadah &amp; Target Harian
         </h2>
 
-        <div className="glass-card overflow-hidden divide-y divide-[#EEF2F6] dark:divide-white/[0.07]">
+        <div className="glass-card overflow-hidden divide-y divide-[#F1F3F4] dark:divide-white/[0.07]">
           {/* Row 2A: Target Tilawah Harian (Expandable Drawer) */}
           <div id="setting-tilawah">
             <div className="px-4 py-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center shrink-0">
                   <BookOpen size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                     Target Tilawah Harian
                   </div>
-                  <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5 tabular-nums">
+                  <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5 tabular-nums">
                     {linkedJuzAmal
                       ? `${tilawahTarget} hal/hari (${linkedJuzAmal.target || 1} juz · ${linkedJuzAmal.name})`
                       : `${tilawahTarget} halaman per hari`}
@@ -925,7 +925,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 onClick={() => setShowTilawahDrawer((v) => !v)}
                 aria-expanded={showTilawahDrawer}
                 aria-controls="tilawah-drawer"
-                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] hover:bg-[#EFF6FF] dark:hover:bg-[#242F47] text-xs font-semibold text-[#0F50BD] dark:text-[#60A5FA] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors duration-150"
+                className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#E8F0FE] dark:hover:bg-[#292A2D] hover:border-[#D2E3FC] text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors duration-150"
               >
                 <span>{showTilawahDrawer ? 'Tutup' : 'Ubah'}</span>
                 <ChevronDown
@@ -942,7 +942,7 @@ export const AturView: React.FC<AturViewProps> = ({
             {showTilawahDrawer && (
               <div
                 id="tilawah-drawer"
-                className="px-4 pb-4 pt-3.5 bg-[#F8FAFC] dark:bg-[#0E1422] border-t border-[#EEF2F6] dark:border-white/[0.07] space-y-3"
+                className="px-4 pb-4 pt-3.5 bg-[#F8F9FA] dark:bg-[#14171D] border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <button
@@ -950,17 +950,17 @@ export const AturView: React.FC<AturViewProps> = ({
                     onClick={() =>
                       onChangeTilawahTarget(Math.max(tilawahStep, tilawahTarget - tilawahStep))
                     }
-                    className="w-11 h-11 rounded-xl border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#1B2336] flex items-center justify-center text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-[#242F47] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                    className="w-11 h-11 rounded-full border border-[#DADCE0] dark:border-white/15 bg-white dark:bg-[#222630] flex items-center justify-center text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
                     aria-label="Kurangi target tilawah"
                   >
                     <Minus size={18} strokeWidth={1.75} />
                   </button>
 
                   <div className="text-center">
-                    <span className="text-2xl font-semibold text-[#0F50BD] dark:text-[#60A5FA] tabular-nums">
+                    <span className="font-mono text-2xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums">
                       {tilawahTarget}
                     </span>
-                    <span className="text-xs text-[#475467] dark:text-[#94A3B8] block font-medium mt-0.5">
+                    <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6] block font-medium mt-0.5">
                       {linkedJuzAmal
                         ? `halaman (${linkedJuzAmal.target || 1} juz · ${linkedJuzAmal.name})`
                         : 'halaman per hari'}
@@ -970,24 +970,24 @@ export const AturView: React.FC<AturViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onChangeTilawahTarget(tilawahTarget + tilawahStep)}
-                    className="w-11 h-11 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white flex items-center justify-center active:scale-[0.97] cursor-pointer hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="w-11 h-11 rounded-full bg-[#1A73E8] text-white flex items-center justify-center active:scale-[0.97] cursor-pointer hover:bg-[#1557B0] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     aria-label="Tambah target tilawah"
                   >
                     <Plus size={18} strokeWidth={1.75} />
                   </button>
                 </div>
 
-                <div className="flex items-center justify-center gap-2 pt-3 border-t border-[#E2E8F0] dark:border-white/[0.07]">
+                <div className="flex items-center justify-center gap-2 pt-3 border-t border-[#E5E7EB] dark:border-white/[0.07]">
                   {[4, 10, 20].map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => onChangeTilawahTarget(preset)}
                       aria-pressed={tilawahTarget === preset}
-                      className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-semibold tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                      className={`min-h-[34px] px-3.5 py-1.5 rounded-full text-xs font-medium tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                         tilawahTarget === preset
-                          ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                          : 'bg-white dark:bg-[#1B2336] border border-[#E2E8F0] dark:border-white/10 text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-[#242F47]'
+                          ? 'bg-[#1A73E8] text-white font-semibold'
+                          : 'bg-white dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                       }`}
                     >
                       {preset} hal
@@ -1001,32 +1001,32 @@ export const AturView: React.FC<AturViewProps> = ({
           {/* Row 2B: Amal Tambahan Saya */}
           <div>
             <div className="px-4 pt-4 pb-3 flex items-center justify-between gap-2">
-              <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+              <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                 Amal Tambahan Saya
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F1F5F9] dark:bg-[#1B2336] text-[11px] font-semibold text-[#475467] dark:text-[#94A3B8] tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                 {customAmalItems.length} amal
               </span>
             </div>
 
             {customAmalItems.length > 0 ? (
-              <div className="divide-y divide-[#EEF2F6] dark:divide-white/[0.07] border-t border-[#EEF2F6] dark:border-white/[0.07]">
+              <div className="divide-y divide-[#F1F3F4] dark:divide-white/[0.07] border-t border-[#F1F3F4] dark:border-white/[0.07]">
                 {customAmalItems.map((item) => {
                   const confirming = confirmDeleteId === item.id
                   return (
                     <div
                       key={item.id}
-                      className="px-4 py-4 flex items-center justify-between gap-2.5"
+                      className="px-4 py-4 flex items-center justify-between gap-2.5 hover:bg-[#F8F9FA]/70 dark:hover:bg-white/[0.02] transition-colors duration-150"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] flex items-center justify-center shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center shrink-0">
                           {renderAmalIcon(item.icon)}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9] truncate">
+                          <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED] truncate">
                             {item.name}
                           </div>
-                          <div className="text-xs text-[#475467] dark:text-[#94A3B8]">
+                          <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
                             {formatAmalSubtitle(item)}
                           </div>
                         </div>
@@ -1037,11 +1037,11 @@ export const AturView: React.FC<AturViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onEditAmal(item)}
-                            className="w-9 h-9 rounded-xl text-[#0F50BD] dark:text-[#60A5FA] hover:bg-[#EFF6FF] dark:hover:bg-[#2563EB]/20 flex items-center justify-center cursor-pointer transition-colors duration-150"
+                            className="w-9 h-9 rounded-full text-[#1A73E8] dark:text-[#8AB4F8] hover:bg-[#E8F0FE] dark:hover:bg-[#4285F4]/20 flex items-center justify-center cursor-pointer transition-colors duration-150"
                             aria-label={`Ubah target ${item.name}`}
                             title="Ubah target"
                           >
-                            <Pencil size={16} strokeWidth={1.75} />
+                            <Pencil size={15} strokeWidth={1.75} />
                           </button>
                         )}
                         {confirming ? (
@@ -1049,7 +1049,7 @@ export const AturView: React.FC<AturViewProps> = ({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="min-h-[36px] px-2.5 rounded-lg bg-[#F1F5F9] dark:bg-[#1B2336] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] cursor-pointer"
+                              className="min-h-[34px] px-3 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-xs font-medium text-[#3C4043] dark:text-[#BDC1C6] cursor-pointer"
                             >
                               Batal
                             </button>
@@ -1059,7 +1059,7 @@ export const AturView: React.FC<AturViewProps> = ({
                                 onDeleteCustomAmal(item.id)
                                 setConfirmDeleteId(null)
                               }}
-                              className="min-h-[36px] px-2.5 rounded-lg bg-red-600 text-white text-xs font-semibold cursor-pointer"
+                              className="min-h-[34px] px-3 rounded-full bg-[#D93025] text-white text-xs font-semibold cursor-pointer"
                             >
                               Hapus
                             </button>
@@ -1068,10 +1068,10 @@ export const AturView: React.FC<AturViewProps> = ({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(item.id)}
-                            className="w-9 h-9 rounded-xl text-red-700 dark:text-[#F87171] hover:bg-red-50 dark:hover:bg-red-500/15 flex items-center justify-center cursor-pointer transition-colors duration-150"
+                            className="w-9 h-9 rounded-full text-[#C5221F] dark:text-[#F28B82] hover:bg-[#FCE8E6] dark:hover:bg-[#EA4335]/15 flex items-center justify-center cursor-pointer transition-colors duration-150"
                             aria-label={`Hapus ${item.name}`}
                           >
-                            <Trash2 size={16} strokeWidth={1.75} />
+                            <Trash2 size={15} strokeWidth={1.75} />
                           </button>
                         )}
                       </div>
@@ -1080,16 +1080,16 @@ export const AturView: React.FC<AturViewProps> = ({
                 })}
               </div>
             ) : (
-              <p className="px-4 pb-4 text-xs text-[#475467] dark:text-[#94A3B8] leading-relaxed">
+              <p className="px-4 pb-4 text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
                 Secara bawaan hanya amalan wajib Sholat 5 waktu (dan Puasa saat Ramadan). Tambahkan kebiasaan ibadahmu di bawah.
               </p>
             )}
 
-            <div className="px-4 py-3 border-t border-[#EEF2F6] dark:border-white/[0.07] bg-[#F8FAFC] dark:bg-[#0E1422]">
+            <div className="px-4 py-3 border-t border-[#F1F3F4] dark:border-white/[0.07] bg-[#F8F9FA] dark:bg-[#14171D]">
               <button
                 type="button"
                 onClick={onOpenAddAmal}
-                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#1A73E8] text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-[#1557B0] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
               >
                 <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
                 <span>Tambah Amal Baru</span>
@@ -1103,24 +1103,24 @@ export const AturView: React.FC<AturViewProps> = ({
       <section aria-labelledby="group-app-heading">
         <h2
           id="group-app-heading"
-          className="text-[13px] font-semibold text-[#334155] dark:text-[#94A3B8] px-1 mb-2"
+          className="text-[11px] font-bold uppercase tracking-wider text-[#5F6368] dark:text-[#9AA0A6] px-1 mb-2"
         >
           Aplikasi &amp; Tentang
         </h2>
 
-        <div className="glass-card overflow-hidden divide-y divide-[#EEF2F6] dark:divide-white/[0.07]">
+        <div className="glass-card overflow-hidden divide-y divide-[#F1F3F4] dark:divide-white/[0.07]">
           {/* Row 3A: Pasang Aplikasi (PWA) */}
           {!isPwaInstalled && (canInstallPwa || isIosBrowser) && (
             <div className="px-4 py-4 flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center shrink-0 mt-0.5">
                   <Smartphone size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                     Pasang Mizany di HP
                   </div>
-                  <p className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 leading-relaxed">
                     {canInstallPwa
                       ? 'Akses cepat layar penuh dari beranda HP dan tetap terbuka saat offline.'
                       : 'Di Safari iPhone/iPad: ketuk Bagikan lalu pilih "Tambahkan ke Layar Utama".'}
@@ -1132,7 +1132,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 <button
                   type="button"
                   onClick={onInstallPwa}
-                  className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#1A73E8] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#1557B0] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shrink-0"
                 >
                   <Download size={14} strokeWidth={1.75} aria-hidden="true" />
                   <span>Pasang</span>
@@ -1148,17 +1148,17 @@ export const AturView: React.FC<AturViewProps> = ({
               onClick={() => setShowStreakInfo((v) => !v)}
               aria-expanded={showStreakInfo}
               aria-controls="streak-info-panel"
-              className="w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] dark:hover:bg-[#1B2336]/60 transition-colors duration-150 cursor-pointer"
+              className="w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8F9FA] dark:hover:bg-white/[0.02] transition-colors duration-150 cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center shrink-0">
                   <Info size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                  <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                     Tentang Streak &amp; Skor
                   </div>
-                  <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">
+                  <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
                     Catatan niat, ikhlas &amp; konsistensi
                   </div>
                 </div>
@@ -1167,7 +1167,7 @@ export const AturView: React.FC<AturViewProps> = ({
                 size={16}
                 strokeWidth={1.75}
                 aria-hidden="true"
-                className={`text-[#475467] dark:text-[#94A3B8] shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`text-[#5F6368] dark:text-[#9AA0A6] shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   showStreakInfo ? 'rotate-180' : ''
                 }`}
               />
@@ -1176,11 +1176,11 @@ export const AturView: React.FC<AturViewProps> = ({
             {showStreakInfo && (
               <div
                 id="streak-info-panel"
-                className="px-4 py-3.5 bg-[#F5F9FF] dark:bg-[#0E1422] border-t border-[#EEF2F6] dark:border-white/[0.07]"
+                className="px-4 py-3.5 bg-[#F8F9FA] dark:bg-[#14171D] border-t border-[#F1F3F4] dark:border-white/[0.07]"
               >
-                <p className="text-xs text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                <p className="text-xs text-[#3C4043] dark:text-[#BDC1C6] leading-relaxed">
                   Streak dan skor di Mizany{' '}
-                  <strong className="font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                  <strong className="font-semibold text-[#202124] dark:text-[#E8EAED]">
                     hanya alat bantu menjaga konsistensi
                   </strong>{' '}
                   — bukan ukuran nilai amal, apalagi tanda diterimanya amal di sisi Allah. Hari yang terlewat bukan kegagalan; yang terpenting adalah niat, keikhlasan, dan kemauan untuk mulai lagi.
@@ -1193,17 +1193,17 @@ export const AturView: React.FC<AturViewProps> = ({
           <button
             type="button"
             onClick={onReplayOnboarding}
-            className="w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8FAFC] dark:hover:bg-[#1B2336]/60 transition-colors duration-150 cursor-pointer"
+            className="w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8F9FA] dark:hover:bg-white/[0.02] transition-colors duration-150 cursor-pointer"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center shrink-0">
                 <Compass size={18} strokeWidth={1.75} aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">
+                <div className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">
                   Panduan Awal Aplikasi
                 </div>
-                <div className="text-xs text-[#475467] dark:text-[#94A3B8] truncate mt-0.5">
+                <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate mt-0.5">
                   Lihat kembali pengenalan singkat Mizany
                 </div>
               </div>
@@ -1211,14 +1211,14 @@ export const AturView: React.FC<AturViewProps> = ({
             <ChevronRight
               size={16}
               strokeWidth={1.75}
-              className="text-[#475467] dark:text-[#94A3B8] shrink-0"
+              className="text-[#5F6368] dark:text-[#9AA0A6] shrink-0"
               aria-hidden="true"
             />
           </button>
         </div>
       </section>
 
-      <p className="text-xs text-center text-[#475467] dark:text-[#94A3B8] pt-1 pb-2">
+      <p className="font-mono text-[11px] text-center text-[#5F6368] dark:text-[#9AA0A6] pt-1 pb-2">
         Mizany — Timbang Amal Harian · Gratis, tanpa iklan
       </p>
     </div>

@@ -89,17 +89,17 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-[#101828] dark:text-[#F1F5F9] hover:border-[#101828]/15 dark:hover:border-white/15 cursor-pointer active:scale-[0.97] transition-[border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0"
+          className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-[#202124] dark:text-[#E8EAED] hover:border-[#DADCE0] dark:hover:border-white/20 cursor-pointer active:scale-[0.97] transition-[border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0"
           aria-label="Kembali ke Beranda"
         >
           <ArrowLeft size={18} strokeWidth={1.75} />
         </button>
         <div className="min-w-0">
-          <h1 className="text-lg font-semibold text-[#101828] dark:text-[#F1F5F9] tracking-[-0.01em]">
+          <h1 className="text-xl font-normal text-[#202124] dark:text-[#E8EAED] tracking-tight">
             Jadwal Sholat Lengkap
           </h1>
-          <div className="flex items-center gap-1.5 text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5 truncate">
-            <MapPin size={14} strokeWidth={1.75} className="text-[#475467] dark:text-[#94A3B8] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
+            <MapPin size={13} strokeWidth={1.75} className="text-[#5F6368] dark:text-[#9AA0A6] shrink-0" aria-hidden="true" />
             <span className="truncate">{city}</span>
             <span aria-hidden="true">·</span>
             <span className="shrink-0">Kemenag RI</span>
@@ -110,7 +110,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
       {/* Rich Living-Sky Next Prayer Highlight Card */}
       <div
         style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
-        className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500 flex items-center justify-between gap-3"
+        className="relative overflow-hidden text-white p-5 rounded-2xl transition-[box-shadow] duration-500 flex items-center justify-between gap-3"
       >
         <HeroSkyScene theme={activeSky} compact />
         <div className="relative z-10">
@@ -124,7 +124,7 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
             {nextRemaining}
           </p>
         </div>
-        <div className="relative z-10 text-3xl font-semibold text-white tabular-nums tracking-[-0.015em] shrink-0">
+        <div className="relative z-10 font-mono text-3xl font-bold text-white tabular-nums tracking-[-0.025em] shrink-0">
           {nextTime}
         </div>
       </div>
@@ -133,32 +133,32 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
       {ramadan?.isActive && (
         <div className="grid grid-cols-2 gap-3">
           <div className="glass-card-sm p-4">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#475467] dark:text-[#94A3B8]">
-              <span className="w-8 h-8 rounded-lg bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+              <span className="w-8 h-8 rounded-lg bg-[#F8F9FA] dark:bg-[#222630] text-[#5F6368] dark:text-[#9AA0A6] flex items-center justify-center shrink-0">
                 <Moon size={16} strokeWidth={1.75} aria-hidden="true" />
               </span>
               <span>Imsak</span>
             </div>
-            <div className="text-2xl font-semibold text-[#101828] dark:text-[#F1F5F9] tabular-nums mt-2">
+            <div className="font-mono text-2xl font-bold text-[#202124] dark:text-[#E8EAED] tabular-nums mt-2">
               {t?.imsak || '--:--'}
             </div>
-            <p className="text-[11px] font-normal text-[#475467] dark:text-[#94A3B8] mt-0.5 tabular-nums">
+            <p className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 tabular-nums">
               {ramadanPhase?.phase === 'sahur'
                 ? `Menuju Imsak · ${ramadanPhase.countdown}`
                 : 'Batas akhir sahur'}
             </p>
           </div>
           <div className="glass-card-sm p-4">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#475467] dark:text-[#94A3B8]">
-              <span className="w-8 h-8 rounded-lg bg-[#F0FDFA] dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#2DD4BF] flex items-center justify-center shrink-0">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+              <span className="w-8 h-8 rounded-lg bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] flex items-center justify-center shrink-0">
                 <Sunset size={16} strokeWidth={1.75} aria-hidden="true" />
               </span>
               <span>Berbuka</span>
             </div>
-            <div className="text-2xl font-semibold text-[#0F766E] dark:text-[#2DD4BF] tabular-nums mt-2">
+            <div className="font-mono text-2xl font-bold text-[#137333] dark:text-[#81C995] tabular-nums mt-2">
               {t?.maghrib || '--:--'}
             </div>
-            <p className="text-[11px] font-normal text-[#475467] dark:text-[#94A3B8] mt-0.5 tabular-nums">
+            <p className="text-[11px] font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 tabular-nums">
               {ramadanPhase?.phase === 'puasa'
                 ? `Menuju berbuka · ${ramadanPhase.countdown}`
                 : 'Maghrib · waktu berbuka'}
@@ -167,8 +167,8 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
         </div>
       )}
 
-      {/* Detailed Prayer List with Per-Prayer Reminder Bell */}
-      <div className="glass-card divide-y divide-[#EEF2F6] dark:divide-white/[0.07] overflow-hidden">
+      {/* Detailed Prayer List — GDG Event History Editorial Rows */}
+      <div className="glass-card divide-y divide-[#F1F3F4] dark:divide-white/[0.07] overflow-hidden">
         {prayerDetails.map((item) => {
           const isNext = item.id === nextId
           const isObligatory = OBLIGATORY_IDS.has(item.id)
@@ -186,50 +186,52 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
             <div
               key={item.id}
               className={`px-4 py-4 flex items-center justify-between gap-2 transition-colors duration-150 ${
-                isNext ? 'bg-[#F5F9FF] dark:bg-[#2563EB]/15' : ''
+                isNext
+                  ? 'bg-[#E8F0FE]/55 dark:bg-[#4285F4]/15'
+                  : 'hover:bg-[#F8F9FA]/80 dark:hover:bg-white/[0.02]'
               }`}
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className={`text-sm font-semibold ${
+                    className={`text-sm font-medium ${
                       isNext
-                        ? 'text-[#0F50BD] dark:text-[#60A5FA]'
-                        : 'text-[#101828] dark:text-[#F1F5F9]'
+                        ? 'text-[#1967D2] dark:text-[#8AB4F8] font-semibold'
+                        : 'text-[#202124] dark:text-[#E8EAED]'
                     }`}
                   >
                     {item.name}
                   </span>
                   {isNext && (
-                    <span className="px-2 py-0.5 rounded-md bg-[#0F50BD] dark:bg-[#2563EB] text-white text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-medium">
                       Berikutnya
                     </span>
                   )}
                   {isRamadanImsak && (
-                    <span className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-[11px] font-medium">
                       Sahur
                     </span>
                   )}
                   {ramadan?.isActive && item.id === 'maghrib' && (
-                    <span className="px-2 py-0.5 rounded-md bg-[#F0FDFA] dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#2DD4BF] text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] text-[11px] font-medium">
                       Berbuka
                     </span>
                   )}
                   {item.forbidden && (
-                    <span className="px-2 py-0.5 rounded-md bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/25 text-red-700 dark:text-[#FCA5A5] text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FCE8E6] dark:bg-[#EA4335]/15 border border-[#FAD2CF] dark:border-[#EA4335]/25 text-[#C5221F] dark:text-[#F28B82] text-[11px] font-medium">
                       Larangan Sholat
                     </span>
                   )}
                 </div>
-                <div className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5">{item.note}</div>
+                <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">{item.note}</div>
               </div>
 
               <div className="flex items-center gap-2.5 shrink-0">
                 <div
-                  className={`text-base font-semibold tabular-nums ${
+                  className={`font-mono text-[15px] font-semibold tabular-nums ${
                     isNext
-                      ? 'text-[#0F50BD] dark:text-[#60A5FA]'
-                      : 'text-[#101828] dark:text-[#F1F5F9]'
+                      ? 'text-[#1967D2] dark:text-[#8AB4F8]'
+                      : 'text-[#202124] dark:text-[#E8EAED]'
                   }`}
                 >
                   {item.time}
@@ -242,16 +244,16 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
                     aria-label={
                       bellOn ? `Matikan pengingat ${item.name}` : `Aktifkan pengingat ${item.name}`
                     }
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer active:scale-[0.97] ${
+                    className={`w-9 h-9 rounded-full border flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer active:scale-[0.97] ${
                       bellOn
-                        ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#60A5FA] hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30'
-                        : 'bg-[#F8FAFC] dark:bg-[#1B2336] text-[#667085] dark:text-[#94A3B8] hover:bg-[#EEF2F6] dark:hover:bg-[#242F47] hover:text-[#334155] dark:hover:text-[#F1F5F9]'
+                        ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 border-[#D2E3FC] dark:border-[#8AB4F8]/35 text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30'
+                        : 'bg-white dark:bg-[#222630] border-[#E5E7EB] dark:border-white/10 text-[#5F6368] dark:text-[#9AA0A6] hover:bg-[#F8F9FA] dark:hover:bg-[#292A2D] hover:text-[#202124] dark:hover:text-[#E8EAED]'
                     }`}
                   >
                     {bellOn ? (
-                      <BellRing size={16} strokeWidth={1.75} aria-hidden="true" />
+                      <BellRing size={15} strokeWidth={1.75} aria-hidden="true" />
                     ) : (
-                      <BellOff size={16} strokeWidth={1.75} aria-hidden="true" />
+                      <BellOff size={15} strokeWidth={1.75} aria-hidden="true" />
                     )}
                   </button>
                 )}
@@ -268,8 +270,8 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
                 isMasterActive
-                  ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#60A5FA]'
-                  : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8]'
+                  ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
+                  : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6]'
               }`}
             >
               {isMasterActive ? (
@@ -279,8 +281,8 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
               )}
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-[#101828] dark:text-[#F1F5F9]">Pengingat Waktu Sholat</h2>
-              <p className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5 truncate">
+              <h2 className="text-sm font-medium text-[#202124] dark:text-[#E8EAED]">Pengingat Waktu Sholat</h2>
+              <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
                 {isMasterActive
                   ? `${activeCount} dari ${totalReminderSlots} waktu aktif · ${formatLeadLabel(reminderSettings.leadMinutes)}`
                   : 'Ketuk tombol atau ikon lonceng di jadwal'}
@@ -294,8 +296,8 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
             aria-checked={isMasterActive}
             aria-label="Aktifkan pengingat waktu sholat"
             onClick={onToggleMasterReminder}
-            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F50BD]/40 ${
-              isMasterActive ? 'bg-[#0F50BD] dark:bg-[#2563EB]' : 'bg-[#CBD5E1] dark:bg-[#334155]'
+            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]/40 ${
+              isMasterActive ? 'bg-[#1A73E8]' : 'bg-[#DADCE0] dark:bg-[#3C4043]'
             }`}
           >
             <span
@@ -308,21 +310,21 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
 
         {/* Permission notice */}
         {notificationPermission === 'denied' && (
-          <div className="rounded-xl bg-[#FEF2F2] dark:bg-red-500/15 border border-[#FECACA] dark:border-red-500/25 px-3 py-2.5 text-xs text-[#991B1B] dark:text-[#FCA5A5] leading-relaxed">
+          <div className="rounded-xl bg-[#FCE8E6] dark:bg-[#EA4335]/15 border border-[#FAD2CF] dark:border-[#EA4335]/25 px-3 py-2.5 text-xs text-[#A50E0E] dark:text-[#F28B82] leading-relaxed">
             Izin notifikasi diblokir oleh browser. Aktifkan izin notifikasi di pengaturan situs browser agar pengingat muncul di layar; notifikasi di dalam aplikasi tetap berjalan.
           </div>
         )}
         {notificationPermission === 'unsupported' && (
-          <div className="rounded-xl bg-[#EFF6FF] dark:bg-[#2563EB]/15 border border-[#DBEAFE] dark:border-[#60A5FA]/25 px-3 py-2.5 text-xs text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+          <div className="rounded-xl bg-[#E8F0FE] dark:bg-[#4285F4]/15 border border-[#D2E3FC] dark:border-[#8AB4F8]/25 px-3 py-2.5 text-xs text-[#3C4043] dark:text-[#BDC1C6] leading-relaxed">
             Browser ini belum mendukung notifikasi sistem. Pengingat tetap tampil di dalam aplikasi saat Mizany terbuka.
           </div>
         )}
 
-        {/* Lead time chips */}
-        <div className="pt-3 border-t border-[#EEF2F6] dark:border-white/[0.07] space-y-2">
+        {/* Lead time chips — GDG full pills */}
+        <div className="pt-3 border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8]">Waktu pengingat</span>
-            <span className="text-[11px] font-semibold text-[#0F50BD] dark:text-[#60A5FA]">
+            <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">Waktu pengingat</span>
+            <span className="text-[11px] font-semibold text-[#1A73E8] dark:text-[#8AB4F8]">
               {formatLeadLabel(reminderSettings.leadMinutes)}
             </span>
           </div>
@@ -335,10 +337,10 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
                   type="button"
                   onClick={() => onChangeLeadMinutes(opt.value)}
                   aria-pressed={selected}
-                  className={`min-h-[36px] px-2 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                  className={`min-h-[36px] px-2 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                     selected
-                      ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                      : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47]'
+                      ? 'bg-[#1A73E8] text-white font-semibold'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                   }`}
                 >
                   {opt.shortLabel}
@@ -349,15 +351,15 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
         </div>
 
         {/* Sound toggle & Test reminder */}
-        <div className="pt-3 border-t border-[#EEF2F6] dark:border-white/[0.07] flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#F1F3F4] dark:border-white/[0.07] flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onToggleReminderSound}
             aria-pressed={reminderSettings.sound}
-            className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
+            className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer ${
               reminderSettings.sound
-                ? 'bg-[#F0FDFA] dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#2DD4BF] border border-[#CCFBF1] dark:border-[#14B8A6]/30'
-                : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8] border border-transparent hover:bg-[#E2E8F0] dark:hover:bg-[#242F47]'
+                ? 'bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] border border-[#CEEAD6] dark:border-[#34A853]/30'
+                : 'bg-[#F8F9FA] dark:bg-[#222630] text-[#5F6368] dark:text-[#9AA0A6] border border-[#E5E7EB] dark:border-white/10 hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
             }`}
           >
             {reminderSettings.sound ? (
@@ -371,23 +373,23 @@ export const PrayerView: React.FC<PrayerViewProps> = ({
           <button
             type="button"
             onClick={onTestReminder}
-            className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+            className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
           >
             <Send size={14} strokeWidth={1.75} aria-hidden="true" />
             <span>Uji Pengingat</span>
           </button>
         </div>
 
-        <p className="text-[11px] text-[#475467] dark:text-[#94A3B8] leading-relaxed">
+        <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
           Pengingat berjalan lokal selama Mizany terbuka di browser atau latar belakang tab.
         </p>
       </section>
 
       {/* Note Waktu Tahrim */}
-      <div className="rounded-2xl p-4 flex items-start gap-2.5 bg-[#FFFBEB] dark:bg-[#F59E0B]/10 border border-[#FDE68A] dark:border-[#F59E0B]/25">
-        <AlertCircle size={18} strokeWidth={1.75} className="text-[#B45309] dark:text-[#FBBF24] shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="text-xs text-[#475467] dark:text-[#CBD5E1] leading-relaxed">
-          <strong className="font-semibold text-[#101828] dark:text-[#F1F5F9]">Waktu Terlarang Sholat (Tahrim):</strong> Saat matahari tepat terbit hingga naik setinggi tombak (sekitar 15–20 menit setelah terbit), saat matahari tepat di puncaknya (istiwak), dan saat matahari tenggelam hingga sempurna.
+      <div className="rounded-2xl p-4 flex items-start gap-2.5 bg-[#FEF7E0] dark:bg-[#F9AB00]/10 border border-[#FDE293] dark:border-[#F9AB00]/25">
+        <AlertCircle size={18} strokeWidth={1.75} className="text-[#B06000] dark:text-[#FDD663] shrink-0 mt-0.5" aria-hidden="true" />
+        <p className="text-xs text-[#3C4043] dark:text-[#BDC1C6] leading-relaxed">
+          <strong className="font-semibold text-[#202124] dark:text-[#E8EAED]">Waktu Terlarang Sholat (Tahrim):</strong> Saat matahari tepat terbit hingga naik setinggi tombak (sekitar 15–20 menit setelah terbit), saat matahari tepat di puncaknya (istiwak), dan saat matahari tenggelam hingga sempurna.
         </p>
       </div>
     </div>

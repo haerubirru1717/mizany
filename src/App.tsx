@@ -1096,7 +1096,7 @@ export default function App() {
     document.documentElement.classList.toggle('dark', isDark)
     const themeColorMeta = document.querySelector('meta[name="theme-color"]')
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDark ? '#0B0F1A' : '#1941B5')
+      themeColorMeta.setAttribute('content', isDark ? '#111317' : '#1A73E8')
     }
   }, [isDark])
 
@@ -1104,6 +1104,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-transparent relative">
+      {/* Masked GDG Editorial dot-grid canvas accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[380px] bg-dots opacity-85 dark:opacity-50 z-0"
+      />
+
       {/* Onboarding Overlay */}
       {showOnboarding && (
         <Onboarding skyTheme={activeSkyTheme} onComplete={handleCompleteOnboarding} />
@@ -1337,7 +1343,7 @@ export default function App() {
           className="fixed bottom-[calc(88px+env(safe-area-inset-bottom))] inset-x-0 z-40 px-4 pointer-events-none"
         >
           <div className="max-w-md mx-auto flex justify-center">
-            <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#101828] dark:bg-[#1E293B] dark:border dark:border-white/10 text-white text-xs font-medium shadow-floating">
+            <div className="pointer-events-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#202124] dark:bg-[#292A2D] border border-white/10 text-white text-xs font-medium shadow-floating">
               <span>{reminderToast.message}</span>
               {reminderToast.showAction && (
                 <button
@@ -1346,7 +1352,7 @@ export default function App() {
                     setReminderToast(null)
                     setActiveTab('prayer')
                   }}
-                  className="text-[#5EEAD4] font-semibold hover:underline cursor-pointer shrink-0"
+                  className="text-[#8AB4F8] font-semibold link-underline cursor-pointer shrink-0"
                 >
                   Atur
                 </button>

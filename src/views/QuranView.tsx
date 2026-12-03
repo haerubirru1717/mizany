@@ -208,10 +208,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
 
   return (
     <div className="space-y-5 pb-28">
-      {/* Rich Living-Sky Khatam Progress Banner */}
+      {/* Rich Living-Sky Khatam Progress Banner (Hybrid Signature + Frosted Glass) */}
       <div
         style={{ background: activeSky.gradient, boxShadow: activeSky.shadow }}
-        className="relative overflow-hidden text-white p-5 rounded-[22px] transition-[box-shadow] duration-500"
+        className="relative overflow-hidden text-white p-5 rounded-2xl transition-[box-shadow] duration-500"
       >
         <HeroSkyScene theme={activeSky} compact />
         <div className="absolute inset-x-0 bottom-0 z-[3] pointer-events-none opacity-45">
@@ -224,23 +224,23 @@ export const QuranView: React.FC<QuranViewProps> = ({
         <div className="relative z-10">
           <h1 className="sr-only">Qur&apos;an &amp; Tilawah</h1>
           <div className="flex items-baseline justify-between gap-2">
-            <div className="text-3xl font-semibold text-white tabular-nums tracking-[-0.015em]">
+            <div className="text-3xl font-bold text-white tabular-nums tracking-[-0.025em]">
               {completedJuz}{' '}
               <span
-                className="text-base font-medium"
+                className="text-base font-normal"
                 style={{ color: activeSky.secondaryTextColor }}
               >
                 / 30 Juz
               </span>
             </div>
-            <span className="px-2.5 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white text-xs font-semibold tabular-nums">
+            <span className="px-3 py-1 rounded-full bg-[#0B1220]/30 backdrop-blur-xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] text-white font-mono text-xs font-semibold tabular-nums">
               {khatamCycle > 1 ? `Khatam ke-${khatamCycle} · ` : ''}
               {khatamPercent}%
             </span>
           </div>
 
           <p
-            className="text-xs font-normal mt-1 tabular-nums"
+            className="font-mono text-xs font-normal mt-1 tabular-nums"
             style={{ color: activeSky.secondaryTextColor }}
           >
             {displayPages} dari {TOTAL_MUSHAF_PAGES} halaman Mushaf
@@ -255,14 +255,14 @@ export const QuranView: React.FC<QuranViewProps> = ({
             {juzSegments.map((fill, i) => (
               <div key={i} className="h-2.5 rounded-[3px] bg-white/20 overflow-hidden">
                 <div
-                  className="w-full h-full bg-[#5EEAD4] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="w-full h-full bg-[#81C995] origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{ transform: `scaleX(${fill})` }}
                 />
               </div>
             ))}
           </div>
           <div
-            className="flex justify-between text-[11px] font-medium mt-1.5 tabular-nums"
+            className="flex justify-between font-mono text-[11px] font-medium mt-1.5 tabular-nums"
             style={{ color: activeSky.secondaryTextColor }}
           >
             <span>Juz 1</span>
@@ -317,14 +317,16 @@ export const QuranView: React.FC<QuranViewProps> = ({
       {/* Today's Tilawah Stepper */}
       <div className="glass-card p-5">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-base font-semibold text-[#101828] dark:text-[#F1F5F9]">Tilawah Hari Ini</h2>
-          <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8] tabular-nums">
-            Target <span className="text-[#0F50BD] dark:text-[#60A5FA] font-semibold">{dailyTarget} hal</span> ({todayPercent}%)
+          <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+            Tilawah Hari Ini
+          </h2>
+          <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+            Target <span className="text-[#1A73E8] dark:text-[#8AB4F8] font-semibold">{dailyTarget} hal</span> ({todayPercent}%)
           </span>
         </div>
 
         <div
-          className="w-full h-2 rounded-full bg-[#EEF2F6] dark:bg-[#1B2336] overflow-hidden mt-3"
+          className="w-full h-1.5 rounded-full bg-[#F1F3F4] dark:bg-[#222630] overflow-hidden mt-3"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
@@ -333,9 +335,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
         >
           <div
             className={`w-full h-full rounded-full origin-left transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              reachedTargetToday
-                ? 'bg-[#0F766E] dark:bg-[#14B8A6]'
-                : 'bg-[#0F50BD] dark:bg-[#3B82F6]'
+              reachedTargetToday ? 'bg-[#34A853]' : 'bg-[#4285F4]'
             }`}
             style={{ transform: `scaleX(${todayPercent / 100})` }}
           />
@@ -346,7 +346,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
             type="button"
             onClick={() => onChangePagesToday(Math.max(0, pagesReadToday - 1))}
             disabled={pagesReadToday <= 0}
-            className="w-12 h-12 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F8FAFC] dark:bg-[#1B2336] flex items-center justify-center text-[#334155] dark:text-[#CBD5E1] hover:bg-[#EEF2F6] dark:hover:bg-[#242F47] disabled:opacity-35 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+            className="w-12 h-12 rounded-full border border-[#E5E7EB] dark:border-white/10 bg-[#F8F9FA] dark:bg-[#222630] flex items-center justify-center text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] disabled:opacity-35 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             aria-label="Kurangi 1 halaman"
           >
             <Minus size={18} strokeWidth={1.75} />
@@ -366,19 +366,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   if (e.key === 'Escape') setEditingPages(false)
                 }}
                 aria-label="Jumlah halaman dibaca hari ini"
-                className="w-[96px] text-4xl font-semibold text-[#0F50BD] dark:text-[#60A5FA] tabular-nums leading-none text-center bg-[#EFF6FF] dark:bg-[#1B2336] rounded-xl py-1 border border-[#BFDBFE] dark:border-[#60A5FA]/40 focus:outline-none focus:ring-2 focus:ring-[#0F50BD]/30"
+                className="w-[96px] text-4xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums leading-none text-center bg-[#E8F0FE] dark:bg-[#222630] rounded-xl py-1 border border-[#D2E3FC] dark:border-[#8AB4F8]/40 focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30"
               />
             ) : (
               <button
                 type="button"
                 onClick={startEditPages}
-                className="text-4xl font-semibold text-[#0F50BD] dark:text-[#60A5FA] tabular-nums leading-none px-3 py-1 rounded-xl hover:bg-[#EFF6FF] dark:hover:bg-[#1B2336] cursor-text transition-colors duration-150"
+                className="text-4xl font-bold text-[#1A73E8] dark:text-[#8AB4F8] tabular-nums leading-none px-3 py-1 rounded-xl hover:bg-[#E8F0FE]/60 dark:hover:bg-[#222630] cursor-text transition-colors duration-150"
                 aria-label={`${pagesReadToday} halaman selesai. Ketuk untuk mengetik jumlah halaman`}
               >
                 {pagesReadToday}
               </button>
             )}
-            <div className="text-xs font-normal text-[#475467] dark:text-[#94A3B8] mt-1.5">
+            <div className="text-xs font-normal text-[#5F6368] dark:text-[#9AA0A6] mt-1.5">
               {editingPages ? 'ketik lalu Enter' : 'halaman selesai'}
             </div>
           </div>
@@ -386,7 +386,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
           <button
             type="button"
             onClick={() => onChangePagesToday(pagesReadToday + 1)}
-            className="w-12 h-12 rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white flex items-center justify-center hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
+            className="w-12 h-12 rounded-full bg-[#1A73E8] text-white flex items-center justify-center hover:bg-[#1557B0] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer"
             aria-label="Tambah 1 halaman"
           >
             <Plus size={18} strokeWidth={1.75} />
@@ -396,8 +396,8 @@ export const QuranView: React.FC<QuranViewProps> = ({
         <p
           className={`text-center text-xs font-normal pb-4 ${
             reachedTargetToday
-              ? 'text-[#0F766E] dark:text-[#2DD4BF] font-medium'
-              : 'text-[#475467] dark:text-[#94A3B8]'
+              ? 'text-[#137333] dark:text-[#81C995] font-medium'
+              : 'text-[#5F6368] dark:text-[#9AA0A6]'
           }`}
         >
           {reachedTargetToday
@@ -407,19 +407,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
               : `Kurang ${dailyTarget - pagesReadToday} hal lagi`}
         </p>
 
-        {/* Quick increment & safe target button */}
-        <div className="grid grid-cols-3 gap-2 pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07]">
+        {/* Quick increment & safe target button — GDG full pills */}
+        <div className="grid grid-cols-3 gap-2 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07]">
           <button
             type="button"
             onClick={() => onChangePagesToday(pagesReadToday + 2)}
-            className="min-h-[40px] py-2 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47] active:scale-[0.97] cursor-pointer transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="min-h-[40px] py-2 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] hover:border-[#DADCE0] active:scale-[0.97] cursor-pointer transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             +2 Hal
           </button>
           <button
             type="button"
             onClick={() => onChangePagesToday(pagesReadToday + 4)}
-            className="min-h-[40px] py-2 rounded-xl bg-[#F1F5F9] dark:bg-[#1B2336] text-xs font-semibold text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47] active:scale-[0.97] cursor-pointer transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="min-h-[40px] py-2 rounded-full bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-xs font-medium text-[#202124] dark:text-[#E8EAED] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D] hover:border-[#DADCE0] active:scale-[0.97] cursor-pointer transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             +4 Hal
           </button>
@@ -427,10 +427,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
             type="button"
             onClick={() => onChangePagesToday(Math.max(pagesReadToday, dailyTarget))}
             disabled={reachedTargetToday}
-            className={`min-h-[40px] py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1 transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
+            className={`min-h-[40px] py-2 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer ${
               reachedTargetToday
-                ? 'bg-[#ECFDF5] dark:bg-[#14B8A6]/15 text-[#0F766E] dark:text-[#2DD4BF] cursor-default'
-                : 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30 active:scale-[0.97]'
+                ? 'bg-[#E6F4EA] dark:bg-[#34A853]/15 text-[#137333] dark:text-[#81C995] cursor-default'
+                : 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 active:scale-[0.97]'
             }`}
           >
             {reachedTargetToday && <Check size={14} strokeWidth={2} aria-hidden="true" />}
@@ -440,8 +440,8 @@ export const QuranView: React.FC<QuranViewProps> = ({
 
         {/* Inline daily target selector */}
         {onChangeDailyTarget && (
-          <div className="mt-4 pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07] flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8] shrink-0">Target harian</span>
+          <div className="mt-4 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07] flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] shrink-0">Target harian</span>
             <div className="flex items-center gap-1.5">
               {TARGET_PRESETS.map((preset) => (
                 <button
@@ -449,10 +449,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   type="button"
                   onClick={() => onChangeDailyTarget(preset)}
                   aria-pressed={dailyTarget === preset}
-                  className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                  className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-medium tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                     dailyTarget === preset
-                      ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                      : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47]'
+                      ? 'bg-[#1A73E8] text-white font-semibold'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                   }`}
                 >
                   {preset} hal
@@ -472,7 +472,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   }}
                   placeholder="hal"
                   aria-label="Target harian khusus (halaman)"
-                  className="w-[56px] min-h-[32px] px-2 py-1 rounded-lg text-xs font-semibold tabular-nums text-center text-[#0F50BD] dark:text-[#60A5FA] bg-[#EFF6FF] dark:bg-[#1B2336] border border-[#BFDBFE] dark:border-[#60A5FA]/40 focus:outline-none focus:ring-2 focus:ring-[#0F50BD]/30"
+                  className="w-[56px] min-h-[32px] px-2 py-1 rounded-full font-mono text-xs font-semibold tabular-nums text-center text-[#1967D2] dark:text-[#8AB4F8] bg-[#E8F0FE] dark:bg-[#222630] border border-[#D2E3FC] dark:border-[#8AB4F8]/40 focus:outline-none focus:ring-2 focus:ring-[#1A73E8]/30"
                 />
               ) : (
                 <button
@@ -483,10 +483,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   }}
                   aria-pressed={isCustomTarget}
                   aria-label="Atur target harian sendiri"
-                  className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
+                  className={`min-h-[32px] px-3 py-1 rounded-full text-xs font-medium tabular-nums whitespace-nowrap cursor-pointer transition-colors duration-150 ${
                     isCustomTarget
-                      ? 'bg-[#0F50BD] dark:bg-[#2563EB] text-white'
-                      : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0] dark:hover:bg-[#242F47]'
+                      ? 'bg-[#1A73E8] text-white font-semibold'
+                      : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10 text-[#3C4043] dark:text-[#BDC1C6] hover:bg-[#F1F3F4] dark:hover:bg-[#292A2D]'
                   }`}
                 >
                   {isCustomTarget ? `${dailyTarget} hal` : 'Lain'}
@@ -498,13 +498,13 @@ export const QuranView: React.FC<QuranViewProps> = ({
 
         {/* Ramadan 30-day Khatam Pace Calculator */}
         {ramadan?.isActive && onChangeDailyTarget && (
-          <div className="mt-4 pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07] space-y-3">
+          <div className="mt-4 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07] space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101828] dark:text-[#F1F5F9]">
-                <Moon size={14} strokeWidth={1.75} className="text-[#475467] dark:text-[#94A3B8]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#202124] dark:text-[#E8EAED]">
+                <Moon size={14} strokeWidth={1.75} className="text-[#5F6368] dark:text-[#9AA0A6]" aria-hidden="true" />
                 <span>Target Khatam Ramadan</span>
               </div>
-              <span className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] tabular-nums">
+              <span className="font-mono text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
                 Sisa {ramadan.daysRemaining} hari
               </span>
             </div>
@@ -541,14 +541,14 @@ export const QuranView: React.FC<QuranViewProps> = ({
                         aria-pressed={active}
                         className={`min-h-[48px] px-2 py-2 rounded-xl border text-center flex flex-col items-center justify-center transition-colors duration-150 cursor-pointer ${
                           active
-                            ? 'bg-[#0F50BD] dark:bg-[#2563EB] border-[#0F50BD] dark:border-[#2563EB] text-white'
-                            : 'bg-[#F8FAFC] dark:bg-[#1B2336] border-[#E2E8F0] dark:border-white/10 text-[#101828] dark:text-[#F1F5F9] hover:border-[#0F50BD]/40 dark:hover:border-[#60A5FA]/50'
+                            ? 'bg-[#1A73E8] border-[#1A73E8] text-white'
+                            : 'bg-[#F8F9FA] dark:bg-[#222630] border-[#E5E7EB] dark:border-white/10 text-[#202124] dark:text-[#E8EAED] hover:border-[#4285F4]/60 dark:hover:border-[#8AB4F8]/50'
                         }`}
                       >
                         <span className="text-[11px] font-medium leading-tight">{plan.label}</span>
                         <span
-                          className={`text-xs font-semibold tabular-nums mt-0.5 ${
-                            active ? 'text-[#5EEAD4]' : 'text-[#0F50BD] dark:text-[#60A5FA]'
+                          className={`font-mono text-xs font-semibold tabular-nums mt-0.5 ${
+                            active ? 'text-[#E8F0FE]' : 'text-[#1A73E8] dark:text-[#8AB4F8]'
                           }`}
                         >
                           {plan.pages} hal/hr
@@ -569,22 +569,24 @@ export const QuranView: React.FC<QuranViewProps> = ({
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-150 ${
               lastRead
-                ? 'bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#60A5FA]'
-                : 'bg-[#F1F5F9] dark:bg-[#1B2336] text-[#475467] dark:text-[#94A3B8]'
+                ? 'bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8]'
+                : 'bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#5F6368] dark:text-[#9AA0A6]'
             }`}
           >
             <Bookmark size={18} strokeWidth={1.75} aria-hidden="true" />
           </div>
           <div className="flex-1 min-w-0">
-            <h2 className="text-base font-semibold text-[#101828] dark:text-[#F1F5F9]">Terakhir Dibaca</h2>
-            <p className="text-xs text-[#475467] dark:text-[#94A3B8] mt-0.5 truncate">
+            <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+              Terakhir Dibaca
+            </h2>
+            <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5 truncate">
               {lastReadMeta
                 ? `${lastReadMeta.meaning} · ${lastReadMeta.ayahCount} ayat · ${lastReadMeta.place}`
                 : 'Tandai surat & ayat terakhir yang kamu baca'}
             </p>
           </div>
           {lastReadLocation && (
-            <span className="px-2.5 py-1 rounded-lg bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-[11px] font-semibold tabular-nums shrink-0">
+            <span className="px-2.5 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] font-mono text-[11px] font-semibold tabular-nums shrink-0">
               Hal. {lastReadLocation.page} · Juz {lastReadLocation.juz}
             </span>
           )}
@@ -592,14 +594,14 @@ export const QuranView: React.FC<QuranViewProps> = ({
 
         <div className="flex items-end gap-2.5 mt-4">
           <div className="flex-1 min-w-0">
-            <label htmlFor="last-read-surah" className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] block mb-1">
+            <label htmlFor="last-read-surah" className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] block mb-1">
               Surat
             </label>
             <select
               id="last-read-surah"
               value={lastRead?.surah ?? ''}
               onChange={(e) => handleSelectSurah(e.target.value)}
-              className="w-full min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1B2336] border border-[#E2E8F0] dark:border-white/15 text-sm font-medium text-[#101828] dark:text-[#F1F5F9] focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA] focus:ring-2 focus:ring-[#0F50BD]/20 cursor-pointer"
+              className="w-full min-h-[44px] px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/15 text-sm font-medium text-[#202124] dark:text-[#E8EAED] focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8] focus:ring-2 focus:ring-[#1A73E8]/20 cursor-pointer"
             >
               <option value="" disabled>
                 Pilih surat…
@@ -612,7 +614,7 @@ export const QuranView: React.FC<QuranViewProps> = ({
             </select>
           </div>
           <div className="w-[84px] shrink-0">
-            <label htmlFor="last-read-ayah" className="text-[11px] font-medium text-[#475467] dark:text-[#94A3B8] block mb-1">
+            <label htmlFor="last-read-ayah" className="text-[11px] font-medium text-[#5F6368] dark:text-[#9AA0A6] block mb-1">
               Ayat
             </label>
             <input
@@ -625,17 +627,17 @@ export const QuranView: React.FC<QuranViewProps> = ({
               disabled={!lastRead}
               placeholder="–"
               aria-describedby="last-read-ayah-range"
-              className="w-full min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#1B2336] border border-[#E2E8F0] dark:border-white/15 text-sm font-semibold text-[#101828] dark:text-[#F1F5F9] text-center tabular-nums focus:outline-none focus:border-[#0F50BD] dark:focus:border-[#60A5FA] focus:ring-2 focus:ring-[#0F50BD]/20 disabled:opacity-50"
+              className="w-full min-h-[44px] px-3 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/15 font-mono text-sm font-semibold text-[#202124] dark:text-[#E8EAED] text-center tabular-nums focus:outline-none focus:border-[#1A73E8] dark:focus:border-[#8AB4F8] focus:ring-2 focus:ring-[#1A73E8]/20 disabled:opacity-50"
             />
           </div>
         </div>
-        <p id="last-read-ayah-range" className="text-[11px] text-[#475467] dark:text-[#94A3B8] mt-1.5 text-right tabular-nums">
+        <p id="last-read-ayah-range" className="font-mono text-[11px] text-[#5F6368] dark:text-[#9AA0A6] mt-1.5 text-right tabular-nums">
           {lastReadMeta ? `Ayat 1–${lastReadMeta.ayahCount}` : ''}
         </p>
 
         {legacyNote && !lastRead && (
-          <p className="text-xs text-[#475467] dark:text-[#94A3B8] mt-1">
-            Catatan lama: <span className="font-semibold text-[#334155] dark:text-[#CBD5E1]">{legacyNote}</span>
+          <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-1">
+            Catatan lama: <span className="font-semibold text-[#3C4043] dark:text-[#BDC1C6]">{legacyNote}</span>
           </p>
         )}
 
@@ -644,10 +646,10 @@ export const QuranView: React.FC<QuranViewProps> = ({
             href={kemenagReaderUrl(lastRead.surah, lastRead.ayah)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 w-full min-h-[44px] rounded-xl bg-[#0F50BD] dark:bg-[#2563EB] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1941B5] dark:hover:bg-[#1D4ED8] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="mt-3 w-full min-h-[44px] rounded-full bg-[#1A73E8] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#1557B0] active:scale-[0.98] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             Lanjut Baca · {lastReadMeta?.name} {lastRead.ayah}
-            <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" />
+            <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
             <span className="sr-only">(membuka Qur&apos;an Kemenag di tab baru)</span>
           </a>
         ) : (
@@ -655,14 +657,14 @@ export const QuranView: React.FC<QuranViewProps> = ({
             href="https://quran.kemenag.go.id/"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 w-full min-h-[44px] rounded-xl bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30 transition-colors duration-150"
+            className="mt-3 w-full min-h-[44px] rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-sm font-semibold inline-flex items-center justify-center gap-2 hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 transition-colors duration-150"
           >
             Buka Qur&apos;an Kemenag
-            <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" />
+            <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
             <span className="sr-only">(tab baru)</span>
           </a>
         )}
-        <p className="text-[11px] text-[#475467] dark:text-[#94A3B8] text-center mt-2">
+        <p className="text-[11px] text-[#5F6368] dark:text-[#9AA0A6] text-center mt-2">
           Bacaan dibuka di Qur&apos;an Kemenag, mushaf resmi Kementerian Agama RI
         </p>
       </div>
@@ -671,9 +673,11 @@ export const QuranView: React.FC<QuranViewProps> = ({
       {last7Pages && last7Pages.length > 0 && (
         <div className="glass-card p-5">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#101828] dark:text-[#F1F5F9]">7 Hari Terakhir</h2>
-            <span className="text-xs font-medium text-[#475467] dark:text-[#94A3B8] tabular-nums">
-              Total <span className="text-[#0F50BD] dark:text-[#60A5FA] font-semibold">{weekTotal} hal</span>
+            <h2 className="text-lg font-normal tracking-tight text-[#202124] dark:text-[#E8EAED]">
+              7 Hari Terakhir
+            </h2>
+            <span className="font-mono text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] tabular-nums">
+              Total <span className="text-[#1A73E8] dark:text-[#8AB4F8] font-semibold">{weekTotal} hal</span>
             </span>
           </div>
 
@@ -692,21 +696,19 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   className="flex flex-col items-center gap-1.5"
                 >
                   <span
-                    className={`text-[11px] font-medium tabular-nums ${
+                    className={`font-mono text-[11px] font-medium tabular-nums ${
                       day.pages > 0
-                        ? 'text-[#334155] dark:text-[#CBD5E1]'
-                        : 'text-[#667085] dark:text-[#64748B]'
+                        ? 'text-[#3C4043] dark:text-[#BDC1C6]'
+                        : 'text-[#70757A] dark:text-[#80868B]'
                     }`}
                     aria-hidden="true"
                   >
                     {day.pages}
                   </span>
-                  <div className="w-full h-16 rounded-lg bg-[#F1F5F9] dark:bg-[#1B2336] flex items-end overflow-hidden" aria-hidden="true">
+                  <div className="w-full h-16 rounded-lg bg-[#F1F3F4] dark:bg-[#222630] flex items-end overflow-hidden" aria-hidden="true">
                     <div
                       className={`w-full rounded-lg transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        reached
-                          ? 'bg-[#0F766E] dark:bg-[#14B8A6]'
-                          : 'bg-[#0F50BD] dark:bg-[#3B82F6]'
+                        reached ? 'bg-[#34A853]' : 'bg-[#4285F4]'
                       }`}
                       style={{ height: `${height}%` }}
                     />
@@ -714,8 +716,8 @@ export const QuranView: React.FC<QuranViewProps> = ({
                   <span
                     className={`text-[11px] ${
                       isToday
-                        ? 'text-[#0F50BD] dark:text-[#60A5FA] font-semibold'
-                        : 'text-[#475467] dark:text-[#94A3B8] font-medium'
+                        ? 'text-[#1A73E8] dark:text-[#8AB4F8] font-semibold'
+                        : 'text-[#5F6368] dark:text-[#9AA0A6] font-medium'
                     }`}
                     aria-hidden="true"
                   >
@@ -726,9 +728,9 @@ export const QuranView: React.FC<QuranViewProps> = ({
             })}
           </div>
 
-          <div className="mt-4 pt-4 border-t border-[#EEF2F6] dark:border-white/[0.07]">
+          <div className="mt-4 pt-4 border-t border-[#F1F3F4] dark:border-white/[0.07]">
             {linkedAmalName ? (
-              <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#0F766E] dark:text-[#2DD4BF]">
+              <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#137333] dark:text-[#81C995]">
                 <Link2 size={14} strokeWidth={1.75} className="shrink-0" aria-hidden="true" />
                 <span>
                   Tercatat otomatis ke checklist: <strong className="font-semibold">{linkedAmalName}</strong>
@@ -736,14 +738,14 @@ export const QuranView: React.FC<QuranViewProps> = ({
               </div>
             ) : (
               <div className="flex items-center justify-between gap-3">
-                <p className="text-xs text-[#475467] dark:text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[#5F6368] dark:text-[#9AA0A6] leading-relaxed">
                   Bacaan otomatis masuk progres khatam &amp; streak. Tampilkan juga di Checklist Beranda?
                 </p>
                 {onAddToChecklist && (
                   <button
                     type="button"
                     onClick={onAddToChecklist}
-                    className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#0F50BD] dark:text-[#93C5FD] text-xs font-semibold hover:bg-[#DBEAFE] dark:hover:bg-[#2563EB]/30 shrink-0 cursor-pointer transition-colors duration-150"
+                    className="min-h-[40px] px-4 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 text-[#1967D2] dark:text-[#8AB4F8] text-xs font-semibold hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 shrink-0 cursor-pointer transition-colors duration-150"
                   >
                     + Checklist
                   </button>
