@@ -6,6 +6,7 @@ import {
   Sparkles,
   ArrowUpRight,
   RefreshCw,
+  History,
 } from 'lucide-react'
 import { AmalItem, DailyLogsByDate, MandatoryPrayerKey } from '../types'
 import {
@@ -38,7 +39,9 @@ interface KalenderViewProps {
   customAmalItems?: AmalItem[]
   effectiveQuranTarget?: number
   skyTheme?: SkyThemeSpec
+  qadhaFastingRemaining?: number
   onOpenChecklistForDate?: (isoDate: string) => void
+  onOpenQadha?: () => void
 }
 
 const WEEKDAY_HEADERS = [
@@ -79,7 +82,9 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
   customAmalItems = [],
   effectiveQuranTarget = 20,
   skyTheme,
+  qadhaFastingRemaining = 0,
   onOpenChecklistForDate,
+  onOpenQadha,
 }) => {
   const activeSky = skyTheme || SKY_THEMES.classic
   const todayIso = useMemo(
@@ -808,41 +813,69 @@ export const KalenderView: React.FC<KalenderViewProps> = ({
             ))}
 
           {/* TAB 3: PUASA SUNNAH — GDG Event History Row Pattern */}
-          {activeSubTab === 'puasa' &&
-            (sunnahFastingDays.length > 0 ? (
-              <div className="divide-y divide-[#F1F3F4] dark:divide-white/[0.07]">
-                {sunnahFastingDays.map((d) => (
+          {activeSubTab === 'puasa' && (
+            <div className="space-y-3">
+              {qadhaFastingRemaining > 0 && onOpenQadha && (
+                <div className="p-3 rounded-xl bg-[#E8F0FE] dark:bg-[#4285F4]/15 border border-[#D2E3FC] dark:border-[#8AB4F8]/25 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#181B22] border border-[#D2E3FC] dark:border-[#8AB4F8]/25 text-[#1A73E8] dark:text-[#8AB4F8] flex items-center justify-center shrink-0">
+                      <History size={16} strokeWidth={1.75} aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-[#1967D2] dark:text-[#8AB4F8] tabular-nums">
+                        Sisa {qadhaFastingRemaining} hari Qadha Puasa
+                      </div>
+                      <div className="text-[11px] text-[#3C4043] dark:text-[#BDC1C6] truncate">
+                        Bisa dibayar di hari Senin/Kamis atau hari halal
+                      </div>
+                    </div>
+                  </div>
                   <button
-                    key={d.gregorian}
                     type="button"
-                    onClick={() => setSelectedIso(d.gregorian)}
-                    className="w-full py-3.5 px-2 -mx-2 first:pt-1.5 last:pb-1.5 flex items-center gap-3 text-left cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-white/[0.03] rounded-xl transition-colors duration-150"
+                    onClick={onOpenQadha}
+                    className="min-h-[34px] px-3 py-1 rounded-full bg-[#1A73E8] text-white text-xs font-semibold hover:bg-[#1557B0] active:scale-[0.97] transition-[background-color,transform] duration-150 shrink-0 cursor-pointer"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-[#FEF7E0] dark:bg-[#F9AB00]/15 border border-[#FDE293] dark:border-[#F9AB00]/25 flex flex-col items-center justify-center shrink-0">
-                      <span className="text-[10px] font-semibold uppercase text-[#8F4B00] dark:text-[#FDD663] leading-none">
-                        {GREGORIAN_MONTH_SHORT_ID[d.gregorianMonth]}
-                      </span>
-                      <span className="text-sm font-bold text-[#B06000] dark:text-[#FDD663] leading-tight mt-0.5 tabular-nums">
-                        {d.gregorianDay}
-                      </span>
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED] leading-snug">
-                        {d.fastingLabels.join(' · ')}
-                      </div>
-                      <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
-                        {d.weekday} {d.pasaran}, {d.gregorianDay} {GREGORIAN_MONTH_SHORT_ID[d.gregorianMonth]} · {d.hijriFullLabel}
-                      </div>
-                    </div>
+                    Buka
                   </button>
-                ))}
-              </div>
-            ) : (
-              <p className="text-xs text-center text-[#5F6368] dark:text-[#9AA0A6] py-4">
-                Tidak ada jadwal puasa sunnah di bulan ini.
-              </p>
-            ))}
+                </div>
+              )}
+
+              {sunnahFastingDays.length > 0 ? (
+                <div className="divide-y divide-[#F1F3F4] dark:divide-white/[0.07]">
+                  {sunnahFastingDays.map((d) => (
+                    <button
+                      key={d.gregorian}
+                      type="button"
+                      onClick={() => setSelectedIso(d.gregorian)}
+                      className="w-full py-3.5 px-2 -mx-2 first:pt-1.5 last:pb-1.5 flex items-center gap-3 text-left cursor-pointer hover:bg-[#F8F9FA] dark:hover:bg-white/[0.03] rounded-xl transition-colors duration-150"
+                    >
+                      <div className="w-12 h-12 rounded-xl bg-[#FEF7E0] dark:bg-[#F9AB00]/15 border border-[#FDE293] dark:border-[#F9AB00]/25 flex flex-col items-center justify-center shrink-0">
+                        <span className="text-[10px] font-semibold uppercase text-[#8F4B00] dark:text-[#FDD663] leading-none">
+                          {GREGORIAN_MONTH_SHORT_ID[d.gregorianMonth]}
+                        </span>
+                        <span className="text-sm font-bold text-[#B06000] dark:text-[#FDD663] leading-tight mt-0.5 tabular-nums">
+                          {d.gregorianDay}
+                        </span>
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED] leading-snug">
+                          {d.fastingLabels.join(' · ')}
+                        </div>
+                        <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] mt-0.5">
+                          {d.weekday} {d.pasaran}, {d.gregorianDay} {GREGORIAN_MONTH_SHORT_ID[d.gregorianMonth]} · {d.hijriFullLabel}
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-center text-[#5F6368] dark:text-[#9AA0A6] py-4">
+                  Tidak ada jadwal puasa sunnah di bulan ini.
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

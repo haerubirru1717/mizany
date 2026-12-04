@@ -33,6 +33,7 @@ import {
   Heart,
   Compass,
   CloudSun,
+  History,
 } from 'lucide-react'
 import {
   NotificationPermissionState,
@@ -82,6 +83,9 @@ interface AturViewProps {
   onChangeAppearanceMode: (mode: AppearanceMode) => void
   tilawahTarget: number
   onChangeTilawahTarget: (newTarget: number) => void
+  qadhaFastingRemaining?: number
+  qadhaPrayersRemaining?: number
+  onOpenQadha?: () => void
   customAmalItems: AmalItem[]
   onOpenAddAmal: () => void
   onEditAmal: (item: AmalItem) => void
@@ -165,6 +169,9 @@ export const AturView: React.FC<AturViewProps> = ({
   onChangeAppearanceMode,
   tilawahTarget,
   onChangeTilawahTarget,
+  qadhaFastingRemaining = 0,
+  qadhaPrayersRemaining = 0,
+  onOpenQadha,
   customAmalItems,
   onOpenAddAmal,
   onEditAmal,
@@ -998,7 +1005,38 @@ export const AturView: React.FC<AturViewProps> = ({
             )}
           </div>
 
-          {/* Row 2B: Amal Tambahan Saya */}
+          {/* Row 2B: Catatan Hutang Sholat & Puasa (Qadha) */}
+          {onOpenQadha && (
+            <button
+              type="button"
+              onClick={onOpenQadha}
+              className="w-full px-4 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F8F9FA] dark:hover:bg-white/[0.02] transition-colors duration-150 cursor-pointer"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#F1F3F4] dark:border-white/[0.06] text-[#1A73E8] dark:text-[#8AB4F8] flex items-center justify-center shrink-0">
+                  <History size={18} strokeWidth={1.75} aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">
+                    Catatan Hutang Sholat & Puasa
+                  </div>
+                  <div className="text-xs text-[#5F6368] dark:text-[#9AA0A6] truncate tabular-nums">
+                    {qadhaFastingRemaining > 0 || qadhaPrayersRemaining > 0
+                      ? `${qadhaFastingRemaining} hr puasa · ${qadhaPrayersRemaining} wkt sholat tersisa`
+                      : 'Catat & cicil qadha secara pribadi'}
+                  </div>
+                </div>
+              </div>
+              <ChevronRight
+                size={17}
+                strokeWidth={1.75}
+                className="text-[#5F6368] dark:text-[#9AA0A6] shrink-0"
+                aria-hidden="true"
+              />
+            </button>
+          )}
+
+          {/* Row 2C: Amal Tambahan Saya */}
           <div>
             <div className="px-4 pt-4 pb-3 flex items-center justify-between gap-2">
               <div className="text-sm font-semibold text-[#202124] dark:text-[#E8EAED]">

@@ -7,6 +7,8 @@ import {
   PrayerChecks,
   DailyLogEntry,
   DailyLogsByDate,
+  QadhaFastingReason,
+  QadhaState,
 } from './types'
 import { HeroPrayer } from './components/HeroPrayer'
 import { PrayerRow } from './components/PrayerRow'
@@ -19,6 +21,7 @@ import { TasbihView } from './views/TasbihView'
 import { KalenderView } from './views/KalenderView'
 import { AturView } from './views/AturView'
 import { PrayerView } from './views/PrayerView'
+import { QadhaView } from './views/QadhaView'
 import { Onboarding } from './components/Onboarding'
 import { StreakCelebration } from './components/StreakCelebration'
 import {
@@ -83,6 +86,26 @@ import {
   resolveIsDarkMode,
   saveAppearanceMode,
 } from './utils/appearance'
+import {
+  addFastingQadha,
+  addFidyahQadha,
+  addFullDayPrayerQadha,
+  addPrayerQadha,
+  createDefaultQadhaState,
+  formatQadhaPrayerName,
+  formatQadhaReasonLabel,
+  getQadhaSummary,
+  loadQadhaState,
+  payFastingQadha,
+  payFidyahQadha,
+  payFullDayPrayerQadha,
+  payPrayerQadha,
+  saveQadhaState,
+  setDailyPrayerPace,
+  setFastingRemaining,
+  setPrayerRemaining,
+  undoQadhaHistoryEntry,
+} from './utils/qadha'
 import { BellRing, X } from 'lucide-react'
 
 interface BeforeInstallPromptEvent extends Event {
@@ -128,6 +151,7 @@ export default function App() {
   const [tilawahTarget, setTilawahTarget] = useState<number>(20)
   const [customAmalItems, setCustomAmalItems] = useState<AmalItem[]>([])
   const [dailyLogs, setDailyLogs] = useState<DailyLogsByDate>({})
+  const [qadhaState, setQadhaState] = useState<QadhaState>(() => createDefaultQadhaState())
   const [showOnboarding, setShowOnboarding] = useState<boolean>(false)
   const [prayerSchedule, setPrayerSchedule] = useState<PrayerSchedule | null>(null)
   const [prayerLoadFailed, setPrayerLoadFailed] = useState<boolean>(false)
@@ -208,6 +232,8 @@ export default function App() {
 
       const storedLogs = localStorage.getItem(DAILY_LOGS_STORAGE_KEY)
       if (storedLogs) setDailyLogs(JSON.parse(storedLogs))
+
+      setQadhaState(loadQadhaState())
 
       const storedRamadanPreview = localStorage.getItem(RAMADAN_PREVIEW_STORAGE_KEY)
       if (storedRamadanPreview === 'true') setRamadanPreview(true)
@@ -1054,6 +1080,138 @@ export default function App() {
     showQuickReminderToast(`${suggestion.name} ditambahkan ke checklist`)
   }
 
+  // Qadha Sholat & Puasa state summary & handlers (strictly opt-in, manual-first)
+  const qadhaSummary = useMemo(() => getQadhaSummary(qadhaState), [qadhaState])
+
+  const commitQadha = (next: QadhaState) => {
+    setQadhaState(next)
+    saveQadhaState(next)
+  }
+
+  const recordQadhaPaymentToday = (paidUnits: number) => {
+    if (paidUnits <= 0) return
+    updateDateEntries(todayIso, (dayLog) => ({
+      ...dayLog,
+      qadha: {
+        value: Math.max(0, (dayLog.qadha?.value || 0) + paidUnits),
+      },
+    }))
+  }
+
+  const handleAddFastingQadha = (days: number, reason?: QadhaFastingReason) => {
+    const next = addFastingQadha(qadhaState, days, todayIso, reason)
+    if (next !== qadhaState) commitQadha(next)
+  }
+
+  const handlePayFastingQadha = (days: number) => {
+    const paid = Math.min(qadhaState.fasting.remainingDays, Math.max(0, Math.floor(days)))
+    if (paid <= 0) return
+    const next = payFastingQadha(qadhaState, paid, todayIso)
+    commitQadha(next)
+    recordQadhaPaymentToday(paid)
+    showQuickReminderToast(`Alhamdulillah, ${paid} hari qadha puasa terbayar`)
+  }
+
+  const handleSetFastingRemaining = (nextDays: number) => {
+    const next = setFastingRemaining(qadhaState, nextDays, todayIso)
+    if (next !== qadhaState) commitQadha(next)
+  }
+
+  const handleAddFidyahQadha = (days: number) => {
+    const next = addFidyahQadha(qadhaState, days, todayIso)
+    if (next !== qadhaState) commitQadha(next)
+  }
+
+  const handlePayFidyahQadha = (days: number) => {
+    const paid = Math.min(qadhaState.fasting.fidyahRemainingDays, Math.max(0, Math.floor(days)))
+    if (paid <= 0) return
+    const next = payFidyahQadha(qadhaState, paid, todayIso)
+    commitQadha(next)
+    recordQadhaPaymentToday(paid)
+    showQuickReminderToast(`Alhamdulillah, ${paid} hari fidyah tertunaikan`)
+  }
+
+  const handleAddPrayerQadha = (prayer: MandatoryPrayerKey, count: number) => {
+    const next = addPrayerQadha(qadhaState, prayer, count, todayIso)
+    if (next !== qadhaState) commitQadha(next)
+  }
+
+  const handlePayPrayerQadha = (prayer: MandatoryPrayerKey, count: number) => {
+    const paid = Math.min(qadhaState.prayers.remaining[prayer], Math.max(0, Math.floor(count)))
+    if (paid <= 0) return
+    const next = payPrayerQadha(qadhaState, prayer, paid, todayIso)
+    commitQadha(next)
+    recordQadhaPaymentToday(paid)
+    showQuickReminderToast(`Alhamdulillah, ${paid}× qadha ${formatQadhaPrayerName(prayer)} terbayar`)
+  }
+
+  const handleSetPrayerRemaining = (prayer: MandatoryPrayerKey, nextCount: number) => {
+    const next = setPrayerRemaining(qadhaState, prayer, nextCount, todayIso)
+    if (next !== qadhaState) commitQadha(next)
+  }
+
+  const handleAddFullDayPrayers = (days: number) => {
+    const next = addFullDayPrayerQadha(qadhaState, days, todayIso)
+    if (next !== qadhaState) commitQadha(next)
+  }
+
+  const handlePayFullDayPrayers = () => {
+    const keys: MandatoryPrayerKey[] = ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya']
+    const payableCount = keys.filter((k) => qadhaState.prayers.remaining[k] > 0).length
+    if (payableCount <= 0) return
+    const next = payFullDayPrayerQadha(qadhaState, todayIso)
+    commitQadha(next)
+    recordQadhaPaymentToday(payableCount)
+    showQuickReminderToast(
+      payableCount === 5
+        ? 'Alhamdulillah, 1 hari penuh (5 waktu) qadha sholat terbayar'
+        : `Alhamdulillah, ${payableCount} waktu qadha sholat terbayar`
+    )
+  }
+
+  const handleChangePrayerPace = (pace: number) => {
+    const next = setDailyPrayerPace(qadhaState, pace)
+    commitQadha(next)
+  }
+
+  const handleUndoQadhaHistory = (entryId: string) => {
+    const targetEntry = qadhaState.history.find((h) => h.id === entryId)
+    if (!targetEntry) return
+    const next = undoQadhaHistoryEntry(qadhaState, entryId)
+    commitQadha(next)
+    if (targetEntry.action === 'pay' && targetEntry.dateIso === todayIso) {
+      const unitsToRevert =
+        targetEntry.kind === 'prayer_full_day'
+          ? targetEntry.prayerKeys?.length || 5
+          : targetEntry.amount
+      updateDateEntries(todayIso, (dayLog) => {
+        const nextVal = Math.max(0, (dayLog.qadha?.value || 0) - unitsToRevert)
+        return {
+          ...dayLog,
+          qadha: { value: nextVal },
+        }
+      })
+    }
+    showQuickReminderToast('Catatan qadha dibatalkan')
+  }
+
+  const handleResetQadha = () => {
+    commitQadha(createDefaultQadhaState())
+    showQuickReminderToast('Seluruh catatan qadha telah direset')
+  }
+
+  const handleLogRamadanExcuse = (reason: QadhaFastingReason) => {
+    if (qadhaState.loggedRamadanExcuseDates.includes(selectedChecklistDate)) return
+    const next = addFastingQadha(qadhaState, 1, todayIso, reason, selectedChecklistDate)
+    if (next !== qadhaState) {
+      commitQadha(next)
+      const label = formatQadhaReasonLabel(reason)
+      showQuickReminderToast(
+        label ? `+1 hari tercatat di Qadha Puasa (${label})` : '+1 hari tercatat di Qadha Puasa'
+      )
+    }
+  }
+
   const handleChangeSkyThemeMode = (mode: SkyThemeMode) => {
     const next: SkyThemePreference = {
       mode,
@@ -1215,6 +1373,7 @@ export default function App() {
                 <QuickActions
                   streakDays={streakDays}
                   last7DaysActive={last7DaysActive}
+                  qadhaRemainingCount={qadhaSummary.totalRemaining}
                   onNavigate={(tab) => setActiveTab(tab)}
                   onScrollToChecklist={() => scrollToSection('checklist-section')}
                   onOpenStreak={() => {
@@ -1235,7 +1394,12 @@ export default function App() {
                   todayIso={todayIso}
                   ramadan={ramadan}
                   ramadanSuggestions={ramadanSuggestions}
+                  isRamadanExcuseLogged={qadhaState.loggedRamadanExcuseDates.includes(
+                    selectedChecklistDate
+                  )}
                   onQuickAddRamadanAmal={handleQuickAddRamadanAmal}
+                  onLogRamadanExcuse={handleLogRamadanExcuse}
+                  onOpenQadha={() => setActiveTab('qadha')}
                   onChangeDate={setSelectedChecklistDate}
                   onTogglePrayer={handleTogglePrayer}
                   onToggleCheck={handleToggleCheck}
@@ -1271,7 +1435,9 @@ export default function App() {
                 customAmalItems={customAmalItems}
                 effectiveQuranTarget={effectiveQuranTarget}
                 skyTheme={activeSkyTheme}
+                qadhaFastingRemaining={qadhaSummary.fastingRemaining}
                 onOpenChecklistForDate={handleOpenChecklistForDate}
+                onOpenQadha={() => setActiveTab('qadha')}
               />
             )}
 
@@ -1302,6 +1468,9 @@ export default function App() {
                 onChangeAppearanceMode={handleChangeAppearanceMode}
                 tilawahTarget={effectiveQuranTarget}
                 onChangeTilawahTarget={handleChangeTilawahTarget}
+                qadhaFastingRemaining={qadhaSummary.fastingRemaining}
+                qadhaPrayersRemaining={qadhaSummary.prayersRemaining}
+                onOpenQadha={() => setActiveTab('qadha')}
                 customAmalItems={customAmalItems}
                 onOpenAddAmal={handleOpenAddAmal}
                 onEditAmal={handleOpenEditAmal}
@@ -1328,6 +1497,31 @@ export default function App() {
                 onChangeLeadMinutes={handleChangeReminderLead}
                 onToggleReminderSound={handleToggleReminderSound}
                 onTestReminder={() => void handleTestReminder()}
+                onBack={() => setActiveTab('beranda')}
+              />
+            )}
+
+            {/* VIEW: QADHA SHOLAT & PUASA */}
+            {activeTab === 'qadha' && (
+              <QadhaView
+                qadha={qadhaState}
+                todayIso={todayIso}
+                hijriData={hijriData}
+                ramadan={ramadan}
+                skyTheme={activeSkyTheme}
+                onAddFasting={handleAddFastingQadha}
+                onPayFasting={handlePayFastingQadha}
+                onSetFastingRemaining={handleSetFastingRemaining}
+                onAddFidyah={handleAddFidyahQadha}
+                onPayFidyah={handlePayFidyahQadha}
+                onAddPrayer={handleAddPrayerQadha}
+                onPayPrayer={handlePayPrayerQadha}
+                onSetPrayerRemaining={handleSetPrayerRemaining}
+                onAddFullDayPrayers={handleAddFullDayPrayers}
+                onPayFullDayPrayers={handlePayFullDayPrayers}
+                onChangePrayerPace={handleChangePrayerPace}
+                onUndoHistory={handleUndoQadhaHistory}
+                onResetAll={handleResetQadha}
                 onBack={() => setActiveTab('beranda')}
               />
             )}
@@ -1365,7 +1559,7 @@ export default function App() {
       {/* Bottom Nav (hidden during Onboarding and full-screen Tasbih mode) */}
       {!showOnboarding && activeTab !== 'tasbih' && (
         <BottomNav
-          activeTab={activeTab === 'prayer' ? 'beranda' : activeTab}
+          activeTab={activeTab === 'prayer' || activeTab === 'qadha' ? 'beranda' : activeTab}
           onSelectTab={(tab) => setActiveTab(tab)}
         />
       )}

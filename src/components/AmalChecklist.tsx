@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { AmalItem, MandatoryPrayerKey } from '../types'
+import { AmalItem, MandatoryPrayerKey, QadhaFastingReason } from '../types'
 import {
   diffIsoDays,
   formatChecklistDateTitle,
@@ -30,7 +30,10 @@ interface AmalChecklistProps {
   todayIso: string
   ramadan?: RamadanContext
   ramadanSuggestions?: RamadanAmalSuggestion[]
+  isRamadanExcuseLogged?: boolean
   onQuickAddRamadanAmal?: (suggestion: RamadanAmalSuggestion) => void
+  onLogRamadanExcuse?: (reason: QadhaFastingReason) => void
+  onOpenQadha?: () => void
   onChangeDate: (nextIso: string) => void
   onTogglePrayer: (prayer: MandatoryPrayerKey) => void
   onToggleCheck: (id: string) => void
@@ -114,7 +117,10 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
   todayIso,
   ramadan,
   ramadanSuggestions,
+  isRamadanExcuseLogged = false,
   onQuickAddRamadanAmal,
+  onLogRamadanExcuse,
+  onOpenQadha,
   onChangeDate,
   onTogglePrayer,
   onToggleCheck,
@@ -123,6 +129,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
   onOpenAddAmal,
 }) => {
   const [expandedItemId, setExpandedItemId] = useState<string | null>(null)
+  const [showRamadanExcusePicker, setShowRamadanExcusePicker] = useState<boolean>(false)
 
   const totalCount = items.length
   const progressPercent =
@@ -150,6 +157,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
     if (nextIso > todayIso) return
     if (diffIsoDays(nextIso, todayIso) > MAX_BACKFILL_DAYS) return
     setExpandedItemId(null)
+    setShowRamadanExcusePicker(false)
     onChangeDate(nextIso)
   }
 
@@ -235,6 +243,7 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
               type="button"
               onClick={() => {
                 setExpandedItemId(null)
+                setShowRamadanExcusePicker(false)
                 onChangeDate(todayIso)
               }}
               className="px-3 py-1.5 rounded-full bg-[#1A73E8] text-white text-[11px] font-semibold hover:bg-[#1557B0] cursor-pointer shrink-0 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -646,6 +655,83 @@ export const AmalChecklist: React.FC<AmalChecklistProps> = ({
                       </button>
                     )}
                   </div>
+                </div>
+              )}
+              {/* Optional non-judgmental Ramadan excuse Qadha logging strip */}
+              {item.id === 'puasa' && !isDone && onLogRamadanExcuse && (
+                <div className="mt-3 pt-2.5 border-t border-[#F1F3F4] dark:border-white/[0.07]">
+                  {isRamadanExcuseLogged ? (
+                    <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#222630] border border-[#E5E7EB] dark:border-white/10">
+                      <div className="flex items-center gap-2 text-xs text-[#3C4043] dark:text-[#BDC1C6] min-w-0">
+                        <History
+                          size={14}
+                          strokeWidth={1.75}
+                          className="text-[#1A73E8] dark:text-[#8AB4F8] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="truncate font-medium">Tercatat di Qadha Puasa</span>
+                      </div>
+                      {onOpenQadha && (
+                        <button
+                          type="button"
+                          onClick={onOpenQadha}
+                          className="text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline shrink-0 cursor-pointer"
+                        >
+                          Lihat
+                        </button>
+                      )}
+                    </div>
+                  ) : showRamadanExcusePicker ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6]">
+                          Pilih udzur untuk dicatat (+1 hari Qadha):
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowRamadanExcusePicker(false)}
+                          className="text-xs font-medium text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white cursor-pointer"
+                        >
+                          Batal
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(
+                          [
+                            { key: 'haid', label: 'Haid / Nifas' },
+                            { key: 'sakit', label: 'Sakit' },
+                            { key: 'safar', label: 'Safar' },
+                          ] as { key: QadhaFastingReason; label: string }[]
+                        ).map((opt) => (
+                          <button
+                            key={opt.key}
+                            type="button"
+                            onClick={() => {
+                              onLogRamadanExcuse(opt.key)
+                              setShowRamadanExcusePicker(false)
+                            }}
+                            className="min-h-[34px] px-3 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#4285F4]/20 border border-[#D2E3FC] dark:border-[#8AB4F8]/30 text-xs font-semibold text-[#1967D2] dark:text-[#8AB4F8] hover:bg-[#D2E3FC] dark:hover:bg-[#4285F4]/30 active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer"
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-[#5F6368] dark:text-[#9AA0A6]">
+                        Sedang berhalangan puasa hari ini?
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setShowRamadanExcusePicker(true)}
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1A73E8] dark:text-[#8AB4F8] hover:underline cursor-pointer shrink-0"
+                      >
+                        <History size={13} strokeWidth={1.75} aria-hidden="true" />
+                        <span>Catat ke Qadha</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
